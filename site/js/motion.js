@@ -160,7 +160,9 @@
     }
     /* Machine cut-outs and inner-page figures: restrained depth. */
     gsap.utils.toArray('.machine-stage .machine, .section-figure img').forEach(img => {
-      gsap.fromTo(img, { y: 36 }, { y: -36, ease: 'none', scrollTrigger: { trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } });
+      /* T2.3b: the caption rides with its photo, so the photo never slides over it (Quinn Q-1). */
+      const t = [img, ...img.parentElement.querySelectorAll(':scope > .img-caption')];
+      gsap.fromTo(t, { y: 36 }, { y: -36, ease: 'none', scrollTrigger: { trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } });
     });
     gsap.utils.toArray('.machine-grid .giant').forEach(h => {
       /* Drift inward only, so the heading never crosses the page gutter. */

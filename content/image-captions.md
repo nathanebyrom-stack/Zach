@@ -14,7 +14,7 @@ Words: Zach (humanize with the Dave Ogden profile, then slop-gate 5/5), 30 Nov 2
 | drums-tipper | ATISmirus 100 tipping gripper holding a stainless steel beer keg in its cradle | ATISmirus 100 with a tipping gripper for kegs. Photo: ATIS. |
 | frames-linear | ATIS manipulator fitted with a pneumatic frame clamp, with no load attached | ATIS manipulator with a pneumatic clamp for frames. Photo: ATIS. |
 | frames-windows | Ceiling-mounted ATISmirus rigid-arm manipulator holding a glazed PVC window frame | ATISmirus rigid-arm manipulator, ceiling-mounted, lifting a window frame. Photo: ATIS. |
-| kegs-in-situ | ATISmirus 100 on a floor column beside a keg filler, with pallets of kegs nearby | ATISmirus 100 with a tipping gripper on an ATIS customer's keg line. Photo: ATIS. |
+| kegs-in-situ | ATISmirus 100 on a floor column beside a keg filler, with pallets of kegs nearby | An ATIS set-up: ATISmirus 100 with a tipping gripper beside a keg filler. Photo: ATIS. |
 | plates-mirus200 | ATISmirus rigid-arm manipulator with an edge clamp holding a round toothed metal disc | ATISmirus rigid-arm manipulator with a clamp, lifting a toothed metal disc. Photo: ATIS. |
 | sacks-acer150 | ATISacer double-rope manipulator with its gripper head on top of a sack | ATISacer double-rope manipulator lifting a sack. Photo: ATIS. |
 | sheets-mirus300 | ATISmirus 300 with adjustable suction cups on telescopic arms, holding a metal sheet | ATISmirus 300 with adjustable suction cups, lifting a metal sheet. Photo: ATIS. |
