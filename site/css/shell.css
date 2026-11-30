@@ -121,7 +121,7 @@ p { margin: var(--space-0) var(--space-0) var(--space-5); }
   .footer-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); align-items: start; }
   .site-footer nav .nav-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--space-6); }
   .footer-contact, .copyright { grid-column: 1 / -1; }
-  .footer-contact { grid-template-columns: 2fr 1fr 1.4fr; }
+  .footer-contact { grid-template-columns: 2fr 1.4fr 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }

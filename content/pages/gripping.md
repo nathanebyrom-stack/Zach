@@ -40,9 +40,9 @@ The ATISmirus 200 VT uses them for windows: the cups adjust for different sizes 
 Image: doors-vacuum | ATISmirus rigid-arm manipulator with a vacuum-cup frame under a flat, framed metal panel
 
 ## CTA
-Tell us what you're lifting and we'll tell you what should hold it. Call 07771 873177.
+Tell us what you're lifting and we'll tell you what should hold it. Book a free consultation.
 
-Or email davidogden@aoeengineering.com.
+Or send the details to davidogden@aoeengineering.com.
 
 Button: Book a free consultation
 
@@ -70,4 +70,4 @@ Button: Book a free consultation
 | ATISmirus 200 VT windows; adjustable cups; safety valves | I-01, I-06, I-07 |
 | Large glass panes, panels, metal sheets, bags and sacks | J-11, K-06, J-23 |
 | UK agent for ATIS | A-05 |
-| Contact | D-01, D-02 |
+| Contact | D-02 |

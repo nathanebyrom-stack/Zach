@@ -19,7 +19,6 @@ And if your workshop needs changing to take the new kit, we do that too.
 **Live (T6.2a, Nathan 30 Nov):** Nathan's 360 Process emblem replaces the Option C lettering. The h1 is the emblem image; its alt text is the heading: "Design, Supply, Fit, Service: AOE's 360 process. We will even adapt the workshop where needed." The lead line above is removed from the page because the emblem's own tagline says the same thing (Zach, 30 Nov).
 
 Button: Book a free consultation
-Button: Call 07771 873177
 Under buttons: Tell us what you're lifting. The first conversation is free.
 
 ## Section: What we do
@@ -85,15 +84,13 @@ Button: See services
 ## CTA
 Got a lift nobody wants to do?
 
-Book a free consultation. Tell us the load and the problem, and we'll tell you straight what we'd do about it. Or just call us.
+Book a free consultation. Tell us the load and the problem, and we'll tell you straight what we'd do about it. Rather put it in writing? Email davidogden@aoeengineering.com.
 
 Button: Book a free consultation
-Button: Call 07771 873177
 
 ## Section: Footer details
 <!-- Shared footer, exactly as Dave Ogden's email footer (Nathan, 17 Oct evening, item 7). Carla: same on every page. -->
 AOE Engineering Ltd, Dorney House, 46-48a High Street, Burnham, Berkshire, SL1 7JP
-T: 07771 873177
 E: davidogden@aoeengineering.com
 W: www.aoeengineering.com
 Registered in England. Registered number: 6716033
@@ -140,7 +137,6 @@ Registered in England. Registered number: 6716033
 | Defence: past work includes military and civil aerospace process equipment; not confidential | J-31, C-09, J-33 |
 | Services all makes of manipulators and lifting equipment | B-11 |
 | Support packages tailored to the customer: scheduled maintenance, statutory inspections, training | B-08, B-09 |
-| Phone 07771 873177 | D-01 |
 | Email davidogden@aoeengineering.com | D-02 |
 | Address | D-03 |
 | Website | D-07 |

@@ -22,7 +22,7 @@ We'd rather work with you for years than sell you one machine.
 - Special-purpose industrial machinery
 
 ## CTA
-Call us on 07771 873177.
+Book a free consultation and tell us about the lift.
 
 Or email davidogden@aoeengineering.com.
 
