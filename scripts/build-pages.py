@@ -19,6 +19,8 @@ PAGES = [
 BUILD = ["manipulators", "gripping", "solutions", "services", "industries", "about", "contact"]
 # Sections held back from the live page until checked (see report).
 HOLD = {("manipulators", "Mounting")}
+# Sections shown without a section number (F-12: "Not your industry?" is not one of the four industries).
+UNNUMBERED = {("industries", "Not your industry?")}
 figures = []
 # Full-frame photographs (not cut-outs): framed rather than floated on a light pool.
 PHOTOS = {"kegs-in-situ"}
@@ -352,6 +354,7 @@ def build(slug):
         name = name[len("Section: "):]
         if (slug, name) in HOLD:
             continue
+        numbered = (slug, name) not in UNNUMBERED
         n += 1
         sid = slugify(name)
         if slug == "contact" and name == "Book a free consultation":
@@ -368,7 +371,7 @@ def build(slug):
         tint = ("tint-a", "tint-b", "tint-c")[(n - 1) % 3]
         parts.append(f'''  <section class="home-section inner-section {tint} {kind}" id="{sid}-section" aria-labelledby="{sid}">
     <div class="container inner-grid">
-      <div class="section-head"><p class="sec-num" aria-hidden="true">{n:02d}</p><h2 id="{sid}">{html.escape(name)}</h2></div>
+      <div class="section-head">{f'<p class="sec-num" aria-hidden="true">{n:02d}</p>' if numbered else ''}<h2 id="{sid}">{html.escape(name)}</h2></div>
       <div class="section-copy">{content}</div>{fig}
     </div>
   </section>''')

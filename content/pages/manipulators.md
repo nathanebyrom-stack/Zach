@@ -19,7 +19,7 @@ The rigid arm. Six models, from 115 kg right up to 1,000 kg, which makes it the 
 
 What does that look like on the floor? ATIS has set up ATISmirus arms to tilt bushings, move boilers off a conveyor onto a trolley, stack taped boxes on a pallet three at a time and feed metal sheets into a machine.
 
-Take the ATISmirus 200 VT, set up for windows. It picks each window out of its container and puts it down on a forklift. Suction cups adjust for different sizes and thicknesses. A brake holds the load still while the operator grips and lets go. And if the vacuum drops suddenly, safety valves keep hold of the window.
+One of those set-ups is an ATISmirus 200 with covered forks. It takes boilers off a roller conveyor and onto an assembly trolley.
 Image: boilers-forks | ATISmirus 200 rigid-arm manipulator with covered forks, holding a boiler
 
 ## Section: ATISacer: double rope
@@ -96,7 +96,7 @@ Button: Book a free consultation
 | Services afterwards; every make | A-06, B-11 |
 | ATISmirus rigid arm; six models and their figures; widest capacity spread (derived) | E-03, E-04 to E-09, compared with E-11 to E-16 |
 | ATISmirus applications: bushings tilted; boilers conveyor to trolley; taped boxes three at a time onto pallets; metal sheets into a machine (all ATIS applications) | K-05, K-03, K-04, K-06 |
-| ATISmirus 200 VT: windows from container to forklift; adjustable suction cups; brake holds load; safety valves on vacuum loss | I-01, I-02, I-05, I-06, I-07 |
+| ATISmirus 200 with covered forks: boilers from a roller conveyor to an assembly trolley (ATIS application) | K-03 |
 | ATISacer double rope; three models and their figures | E-10, E-11 to E-13 |
 | ATISacer 55 with shaped hook, paint drums line to pallet (ATIS application) | K-02 |
 | ATISferax lever; 80 kg, 4,000 mm, 1,500 mm; low inertia (attributed to ATIS) | E-14, E-15 |
