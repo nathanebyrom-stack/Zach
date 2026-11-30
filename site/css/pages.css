@@ -107,3 +107,8 @@
   .enquiry-form { grid-template-columns: 1fr 1fr; padding: var(--space-7) var(--space-6); }
   .field-wide, .enquiry-form .home-button, .form-note, .enquiry-form > p { grid-column: 1 / -1; }
 }
+
+/* T2.3b: visible image caption (model per Red's registry, "Photo: ATIS."). Sits under the photo, inside the light pool. */
+.img-caption { margin: var(--space-3) auto 0; max-width: 26rem; font-size: var(--text-label); line-height: 1.45; letter-spacing: 0.01em; color: var(--color-muted); text-align: center; }
+.figure-photo .img-caption { max-width: none; }
+.page-hero-art .img-caption { max-width: 20rem; }

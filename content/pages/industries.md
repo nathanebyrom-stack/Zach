@@ -14,11 +14,11 @@ We also design and build bespoke automotive manipulators ourselves.
 Glass is heavy and it breaks. Frames are long and they flex. ATIS has set-ups for glass panes, window frames, doors and gates, packaged doors and armoured doors.
 
 The ATISmirus 200 VT is a good example. It takes a window out of its container and puts it down on a forklift. The suction cups adjust for size and thickness, and safety valves keep hold if the vacuum drops.
-Image: frames-windows | ATIS manipulator with a suction gripper lifting a window frame
+Image: frames-windows | Ceiling-mounted ATISmirus rigid-arm manipulator holding a glazed PVC window frame
 
 ## Section: Food & Beverage
 Sacks, drums, kegs and boxes, often lifted all day long. ATIS has set-ups for food sacks, 200-litre drums, beer kegs and barrels, bins and containers, cheese, water bottles, and boxes and cartons at the end of the line.
-Image: kegs-in-situ | ATISmirus 100 with a drum tipper next to pallets of kegs
+Image: kegs-in-situ | ATISmirus 100 on a floor column beside a keg filler, with pallets of kegs nearby
 
 ## Section: Defence
 We supply and install lifting equipment for the defence industry. Our work includes process equipment for military and civil aerospace.
