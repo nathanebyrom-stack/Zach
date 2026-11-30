@@ -1,7 +1,9 @@
 # Industries
 
 ## Section: Intro
-We work in four industries: Automotive, Windows & Doors, Food & Beverage and Defence. The examples written under each industry below are set-ups ATIS has built. They show what the equipment can do.
+We work in four industries: Automotive, Windows & Doors, Food & Beverage and Defence. The ATIS examples under the first three show what the equipment can do.
+
+<!-- Under the panels (built from SECTOR_NOTE in scripts/build-pages.py): The four pictures above are illustrations, not real installations. -->
 
 ## Section: Automotive
 Heavy parts, high volumes and tight cycle times. ATIS manipulators have been set up for car seats, engine heads, filters, drive shafts and axles, chassis and frames, wheel rims, battery trays and windscreens.
@@ -36,6 +38,7 @@ Button: Book a free consultation
 - Meta description: Lifting and handling equipment for automotive, windows and doors, food and beverage and defence. Supplied, fitted and serviced by AOE Engineering.
 
 ## Alt text
+- Industries panels: Nathan's four Sector Placeholder illustrations, decorative (alt=""); not ATIS, not AOE installations.
 - Alt text is set on each `Image:` line in the sections above (real ATIS photos, see image register in sources.md).
 
 ## Claims

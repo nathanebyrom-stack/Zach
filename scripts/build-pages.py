@@ -38,7 +38,7 @@ INDUSTRY_PANELS = [  # (section heading, anchor, sector placeholder image, panel
     ("Food & Beverage", "food-beverage", "food-beverage", "ind-food"),
     ("Defence", "defence", "defence", "ind-defence"),
 ]
-SECTOR_NOTE = "These pictures are illustrations, not real installations."
+SECTOR_NOTE = "The four pictures above are illustrations, not real installations."
 TEL = '<a href="tel:07771873177">07771 873177</a>'
 MAIL = '<a href="mailto:davidogden@aoeengineering.com">davidogden@aoeengineering.com</a>'
 

@@ -69,7 +69,7 @@ Button: See solutions
 
 ## Section: Industries
 Automotive. Windows & Doors. Food & Beverage. Defence.
-Under the panels: These pictures are illustrations, not real installations.
+Under the panels: The four pictures above are illustrations, not real installations.
 
 In Defence we supply and install lifting equipment. Past work includes process equipment for military and civil aerospace.
 
