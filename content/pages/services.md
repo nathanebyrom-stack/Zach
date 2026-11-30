@@ -32,7 +32,7 @@ Want to talk through a project? Call 07771 873177.
 
 Or email davidogden@aoeengineering.com.
 
-Button: Contact us
+Button: Book a free consultation
 
 ## Meta
 - Title tag: Engineering Services & Manipulator Servicing | AOE

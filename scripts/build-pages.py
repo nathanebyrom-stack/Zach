@@ -116,7 +116,12 @@ def blocks(lines):
             continue
         if s.startswith("Button:"):
             flush()
-            out.append(f'<a class="home-button" href="/contact/">{inline(s[7:].strip())}</a>')
+            label = s[7:].strip()
+            if label.lower().startswith("call "):  # phone stays secondary (T4.1)
+                out.append(f'<a class="home-button button-ghost" href="tel:07771873177">{inline(label)}</a>')
+            else:
+                href = "/contact/#consultation" if "consultation" in label.lower() else "/contact/"
+                out.append(f'<a class="home-button" href="{href}">{inline(label)}</a>')
         elif s.startswith("- "):
             if para or rows: flush()
             items.append(s[2:])
@@ -314,7 +319,8 @@ def build(slug):
             continue
         n += 1
         sid = slugify(name)
-        if slug == "contact" and name == "Send us a message":
+        if slug == "contact" and name == "Book a free consultation":
+            sid = "consultation"  # site-wide CTA target: /contact/#consultation (T4.1)
             lines = [l for l in lines if not l.startswith(("Fields:", "Button:", "Note under form:"))]
             content = blocks(lines) + "\n" + contact_form()
         else:

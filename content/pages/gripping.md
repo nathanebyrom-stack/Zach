@@ -44,7 +44,7 @@ Tell us what you're lifting and we'll tell you what should hold it. Call 07771 8
 
 Or email davidogden@aoeengineering.com.
 
-Button: Contact us
+Button: Book a free consultation
 
 ## Meta
 - Title tag: Gripping Systems for Manipulators | AOE Engineering

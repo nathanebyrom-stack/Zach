@@ -48,7 +48,7 @@ Got a load that's hard to handle? Call 07771 873177.
 
 Or email davidogden@aoeengineering.com.
 
-Button: Contact us
+Button: Book a free consultation
 
 ## Meta
 - Title tag: Handling Solutions: Glass, Drums, Sheet & More | AOE

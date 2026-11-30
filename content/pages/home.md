@@ -16,7 +16,9 @@ We supply the equipment, fit it, adapt your workshop and service it afterwards. 
 Design. Supply. Fit. Service.
 And if your workshop needs changing to take the new kit, we do that too.
 
+Button: Book a free consultation
 Button: Call 07771 873177
+Under buttons: Tell us what you're lifting. The first conversation is free.
 
 ## Section: What we do
 Heavy, awkward or easy to damage? That's the kind of load we deal with. AOE Engineering supplies the lifting equipment and takes repetitive handling off your people.
@@ -25,12 +27,14 @@ We design manipulators, build them, install them and commission them. If your wo
 
 We're the UK agent for ATIS and supply its manipulators. We also supply manipulators and equipment from other makers, and pick whatever suits your process.
 
-## Section: Honest about automation
-Automation isn't right for every company. If it isn't right for yours, we'll say so.
+## Section: Is automation right for you?
+Not every lift needs a manipulator.
 
-Where it would make a serious difference, we lay out the options and show you which one gives the best return. Then it's your call.
+It's worth a closer look if the lift takes two people, or one person struggles with it. If parts get damaged on the way. If it happens many times a shift, or people find ways to avoid doing it.
 
-We'd rather work with you for years than sell you one machine.
+Tell us what you move and where it hurts. We'll say honestly whether automating it is worth the money. Sometimes the answer isn't a manipulator, and you'll hear that from us.
+
+Button: Book a free consultation
 
 ## Section: Manipulators
 ATIS makes four families of pneumatic manipulator. ATISmirus has a rigid arm. ATISacer runs on a double rope, ATISferax works on a lever, and ATISlinear moves up and down on linear guides. Between them they lift from 55 kg to 1,000 kg.
@@ -76,10 +80,11 @@ For equipment we supply, we'll put together a support package to suit you: sched
 Button: See services
 
 ## CTA
-Got a load that's hard to handle? Just call us on 07771 873177.
+Got a lift nobody wants to do?
 
-Or email davidogden@aoeengineering.com.
+Book a free consultation. Tell us the load and the problem, and we'll tell you straight what we'd do about it. Or just call us.
 
+Button: Book a free consultation
 Button: Call 07771 873177
 
 ## Section: Footer details

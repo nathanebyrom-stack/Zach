@@ -71,7 +71,7 @@ Not sure which manipulator fits your load? Call us on 07771 873177 and talk it t
 
 Or email davidogden@aoeengineering.com.
 
-Button: Contact us
+Button: Book a free consultation
 
 ## Meta
 - Title tag: Industrial Manipulators | UK Agent for ATIS | AOE

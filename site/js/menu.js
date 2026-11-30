@@ -36,3 +36,6 @@ navigation.addEventListener('click', (event) => {
 
 desktop.addEventListener('change', syncLayout);
 syncLayout();
+
+/* Footer year stays current without a rebuild (T4.3b). The HTML carries a fallback year. */
+document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = String(new Date().getFullYear()); });
