@@ -1,7 +1,7 @@
 # Industries
 
 ## Section: Intro
-We work in four industries: Automotive, Windows & Doors, Food & Beverage and Defence. The examples below are set-ups ATIS has built for each. They show what the equipment can do.
+We work in four industries: Automotive, Windows & Doors, Food & Beverage and Defence. The examples written under each industry below are set-ups ATIS has built. They show what the equipment can do.
 
 ## Section: Automotive
 Heavy parts, high volumes and tight cycle times. ATIS manipulators have been set up for car seats, engine heads, filters, drive shafts and axles, chassis and frames, wheel rims, battery trays and windscreens.
