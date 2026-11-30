@@ -16,6 +16,8 @@ We supply the equipment, fit it, adapt your workshop and service it afterwards. 
 Design. Supply. Fit. Service.
 And if your workshop needs changing to take the new kit, we do that too.
 
+**Live (T6.2a, Nathan 30 Nov):** Nathan's 360 Process emblem replaces the Option C lettering. The h1 is the emblem image; its alt text is the heading: "Design, Supply, Fit, Service: AOE's 360 process. We will even adapt the workshop where needed." The lead line above is removed from the page because the emblem's own tagline says the same thing (Zach, 30 Nov).
+
 Button: Book a free consultation
 Button: Call 07771 873177
 Under buttons: Tell us what you're lifting. The first conversation is free.
@@ -67,6 +69,7 @@ Button: See solutions
 
 ## Section: Industries
 Automotive. Windows & Doors. Food & Beverage. Defence.
+Under the panels: The four pictures above are illustrations, not real installations.
 
 In Defence we supply and install lifting equipment. Past work includes process equipment for military and civil aerospace.
 
@@ -104,7 +107,8 @@ Registered in England. Registered number: 6716033
 - Manipulators section image: none yet (TODO-IMAGE).
 - Gripping section image: none yet (TODO-IMAGE).
 - Solutions section image: none yet (TODO-IMAGE).
-- Industries section image: none yet (TODO-IMAGE).
+- Industries panels: Nathan's four Sector Placeholder illustrations, decorative (alt=""); not ATIS, not AOE installations.
+- Hero emblem: Design, Supply, Fit, Service: AOE's 360 process. We will even adapt the workshop where needed.
 
 ## Claims
 | Claim on page | Source line in sources.md |

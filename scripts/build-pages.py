@@ -31,12 +31,14 @@ HERO_IMAGE = {
 # Each page's hero takes a different tint from the brand range.
 HERO_TINT = {"manipulators": "cobalt", "gripping": "teal", "solutions": "steel", "services": "cobalt",
              "industries": "teal", "about": "steel", "contact": "cobalt"}
-INDUSTRY_PANELS = [  # (section heading, anchor, image or None, panel class)
-    ("Automotive", "automotive", None, "ind-automotive"),
-    ("Windows & Doors", "windows-doors", "frames-windows", "ind-windows"),
-    ("Food & Beverage", "food-beverage", "kegs-in-situ", "ind-food"),
-    ("Defence", "defence", None, "ind-defence"),
+INDUSTRY_PANELS = [  # (section heading, anchor, sector placeholder image, panel class)
+    # T3.1/T3.2 (Nathan, 30 Nov): Nathan's four "Sector Placeholder" illustrations, not ATIS photos or real installations.
+    ("Automotive", "automotive", "automotive", "ind-automotive"),
+    ("Windows & Doors", "windows-doors", "windows-doors", "ind-windows"),
+    ("Food & Beverage", "food-beverage", "food-beverage", "ind-food"),
+    ("Defence", "defence", "defence", "ind-defence"),
 ]
+SECTOR_NOTE = "The four pictures above are illustrations, not real installations."
 TEL = '<a href="tel:07771873177">07771 873177</a>'
 MAIL = '<a href="mailto:davidogden@aoeengineering.com">davidogden@aoeengineering.com</a>'
 
@@ -209,14 +211,11 @@ def page_hero(slug, title, intro_html, tall=False):
 def industry_panels():
     out = []
     for i, (name, anchor, img, cls) in enumerate(INDUSTRY_PANELS, 1):
-        frame = ""
-        if img:
-            w, h = image_size(img)
-            frame = f'<span class="ind-frame"><img src="/assets/atis/{img}.webp" width="{w}" height="{h}" alt="" loading="lazy" decoding="async"></span>'
-        photo = " has-photo" if img else ""
-        out.append(f'<li class="ind-panel {cls}{photo}"><a href="#{anchor}"><span class="ind-num" aria-hidden="true">{i:02d}</span>{frame}<span class="ind-name">{html.escape(name)}</span></a></li>')
+        frame = f'<span class="ind-frame"><img src="/assets/sectors/{img}-720.webp" width="720" height="405" alt="" loading="lazy" decoding="async"></span>'
+        out.append(f'<li class="ind-panel {cls} has-photo has-sector"><a href="#{anchor}"><span class="ind-num" aria-hidden="true">{i:02d}</span>{frame}<span class="ind-name">{html.escape(name)}</span></a></li>')
     return '''  <section class="ind-panels-band" aria-label="Industries">
-    <div class="container"><ul class="ind-panels">''' + "".join(out) + '''</ul></div>
+    <div class="container"><ul class="ind-panels">''' + "".join(out) + f'''</ul>
+    <p class="ind-note">{SECTOR_NOTE}</p></div>
   </section>'''
 
 
