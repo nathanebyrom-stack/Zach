@@ -32,7 +32,7 @@ Or email davidogden@aoeengineering.com.
 Button: Contact us
 
 ## Meta
-- Title tag: Industries: Automotive, Glazing, Food, Defence | AOE
+- Title tag: Industries: Automotive, Windows & Doors, Food, Defence
 - Meta description: Lifting and handling equipment for automotive, windows and doors, food and beverage and defence. Supplied, fitted and serviced by AOE Engineering.
 
 ## Alt text
