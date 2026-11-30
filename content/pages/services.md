@@ -28,9 +28,9 @@ For equipment we supply, we'll put together a care package around you. It can co
 Image: drums-tipper | ATISmirus 100 tipping gripper holding a stainless steel beer keg in its cradle
 
 ## CTA
-Want to talk through a project? Call 07771 873177.
+Want to talk through a project? Book a free consultation.
 
-Or email davidogden@aoeengineering.com.
+You can also email davidogden@aoeengineering.com.
 
 Button: Book a free consultation
 
@@ -54,4 +54,4 @@ Button: Book a free consultation
 | Project management; own projects and standalone | B-06, B-07 |
 | Services all makes | B-11 |
 | Support package: maintenance, statutory inspections, training | B-08, B-09 |
-| Contact | D-01, D-02 |
+| Contact | D-02 |

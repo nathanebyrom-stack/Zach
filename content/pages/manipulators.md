@@ -67,7 +67,7 @@ For kit we supply, we'll put together a support package around you: scheduled ma
 Image: strips-arm | ATISmirus rigid-arm manipulator on a floor column, its multi-arm suction gripper on a curved dark sheet
 
 ## CTA
-Not sure which manipulator fits your load? Call us on 07771 873177 and talk it through.
+Not sure which manipulator fits your load? Book a free consultation and we'll talk it through.
 
 Or email davidogden@aoeengineering.com.
 
@@ -108,5 +108,4 @@ Button: Book a free consultation
 | Equipment from other makers (none named) | A-10 |
 | Workshop adaptations; customer doesn't organise it | B-10 |
 | Support package: scheduled maintenance, statutory inspections, training | B-08, B-09 |
-| Phone 07771 873177 | D-01 |
 | Email davidogden@aoeengineering.com | D-02 |

@@ -44,7 +44,7 @@ Image: bushings-pneumatic | ATISmirus 100 on a floor column, its tilting pneumat
 Not always. Automation isn't right for every company, and we'll tell you if it isn't right for yours. Where it would make a serious difference, we'll show you the options and which one gives the best return.
 
 ## CTA
-Got a load that's hard to handle? Call 07771 873177.
+Got a load that's hard to handle? Tell us about it on the consultation form.
 
 Or email davidogden@aoeengineering.com.
 
@@ -74,4 +74,4 @@ Button: Book a free consultation
 | Coils paper/plastic/metal; core or OD, pneumatic clamp | H-08 |
 | Boilers, bushings, frames | K-03, K-05, K-07 |
 | Honest about automation | A-04 |
-| Contact | D-01, D-02 |
+| Contact | D-02 |

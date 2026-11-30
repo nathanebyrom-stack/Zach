@@ -223,7 +223,7 @@ Confirmed by Nathan, 17 Oct: use the details from Dave Ogden's email signature (
 
 | ID | Item | Value | Source |
 |---|---|---|---|
-| D-01 | Phone | 07771 873177 (footer shows 07771873177; display with the space) | Nathan Byrom, answers to Jenny, 17 Oct 2026 (`content/source/nathan-answers-2026-10-17.md`), item 1; Nathan Byrom, answers to Jenny, 17 Oct 2026 (evening) (`content/source/nathan-answers-2026-10-17.md`), item 7 |
+| D-01 | Phone | **Withdrawn 30 Nov 2026:** Dave's mobile removed from the site on Nathan's instruction (`claude/jenny/decisions/2026-11-30-aoe-remove-dave-mobile.md`). No replacement number. Do not use. | Nathan Byrom, answers to Jenny, 17 Oct 2026 (`content/source/nathan-answers-2026-10-17.md`), item 1; Nathan Byrom, answers to Jenny, 17 Oct 2026 (evening) (`content/source/nathan-answers-2026-10-17.md`), item 7 |
 | D-02 | Email | davidogden@aoeengineering.com | Nathan Byrom, answers to Jenny, 17 Oct 2026 (`content/source/nathan-answers-2026-10-17.md`), item 1 |
 | D-03 | Postal address | AOE Engineering Ltd, Dorney House, 46-48a High Street, Burnham, Berkshire, SL1 7JP | Nathan Byrom, answers to Jenny, 17 Oct 2026 (`content/source/nathan-answers-2026-10-17.md`), item 1 |
 | D-04 | Company registration | Registered in England. Registered number: 6716033 (exactly as Dave's footer shows it; this settles the 06716033 question, so don't add a leading zero) | Nathan Byrom, answers to Jenny, 17 Oct 2026 (`content/source/nathan-answers-2026-10-17.md`), item 1; Nathan Byrom, answers to Jenny, 17 Oct 2026 (evening) (`content/source/nathan-answers-2026-10-17.md`), item 7 |

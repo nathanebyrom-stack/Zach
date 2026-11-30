@@ -24,10 +24,10 @@ Image: kegs-in-situ | ATISmirus 100 on a floor column beside a keg filler, with 
 We supply and install lifting equipment for the defence industry. Our work includes process equipment for military and civil aerospace.
 
 ## Section: Not your industry?
-Moving heavy, awkward or fragile loads isn't limited to four industries. If you've got a handling problem, call us.
+Moving heavy, awkward or fragile loads isn't limited to four industries. If you've got a handling problem, tell us about it.
 
 ## CTA
-Call us on 07771 873177.
+Tell us what you handle. The consultation is free.
 
 Or email davidogden@aoeengineering.com.
 
@@ -52,4 +52,4 @@ Button: Book a free consultation
 | F&B: sacks, drums, kegs, bins, cheese, water bottles, boxes | H-06, J-24, J-20, J-22, J-25, J-26, J-27 |
 | Defence: supply/install; military and civil aerospace process equipment | J-32, J-31 |
 | Heavy, awkward, fragile | A-01 |
-| Contact | D-01, D-02 |
+| Contact | D-02 |

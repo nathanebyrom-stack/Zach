@@ -59,7 +59,6 @@ INDUSTRY_PANELS = [  # (section heading, anchor, sector placeholder image, panel
     ("Defence", "defence", "defence", "ind-defence"),
 ]
 SECTOR_NOTE = "The four pictures above are illustrations, not real installations."
-TEL = '<a href="tel:07771873177">07771 873177</a>'
 MAIL = '<a href="mailto:davidogden@aoeengineering.com">davidogden@aoeengineering.com</a>'
 
 
@@ -85,7 +84,7 @@ def navigation(current):
 
 def inline(text):
     text = html.escape(text, quote=False)
-    text = text.replace("07771 873177", TEL).replace("davidogden@aoeengineering.com", MAIL)
+    text = text.replace("davidogden@aoeengineering.com", MAIL)
     return re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
 
 
@@ -142,11 +141,9 @@ def blocks(lines):
         if s.startswith("Button:"):
             flush()
             label = s[7:].strip()
-            if label.lower().startswith("call "):  # phone stays secondary (T4.1)
-                out.append(f'<a class="home-button button-ghost" href="tel:07771873177">{inline(label)}</a>')
-            else:
-                href = "/contact/#consultation" if "consultation" in label.lower() else "/contact/"
-                out.append(f'<a class="home-button" href="{href}">{inline(label)}</a>')
+            # No phone buttons: Dave's mobile removed from the site (Nathan, 30 Nov).
+            href = "/contact/#consultation" if "consultation" in label.lower() else "/contact/"
+            out.append(f'<a class="home-button" href="{href}">{inline(label)}</a>')
         elif s.startswith("- "):
             if para or rows: flush()
             items.append(s[2:])
@@ -441,7 +438,7 @@ if __name__ == "__main__":
                  '<p>Try the menu above, or head back to the home page.</p><a class="home-button" href="/">Back to home</a>',
                  "Page not found.", "404.html")
     build_simple("contact/thanks", "Thanks | AOE Engineering", "Thanks. We've got your message.",
-                 f'<p>We\'ll get back to you soon. If it\'s urgent, call us on {TEL}.</p><a class="home-button" href="/">Back to home</a>',
+                 f'<p>We\'ll get back to you soon. If it\'s urgent, email {MAIL}.</p><a class="home-button" href="/">Back to home</a>',
                  "Enquiry sent.", "contact/thanks/index.html")
     refresh_home()
     pages = [""] + BUILD
