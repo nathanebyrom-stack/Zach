@@ -22,10 +22,28 @@ HOLD = {("manipulators", "Mounting")}
 # Sections shown without a section number (F-12: "Not your industry?" is not one of the four industries).
 UNNUMBERED = {("industries", "Not your industry?")}
 figures = []
+
+
+def load_captions():
+    """T2.3b/WS11a: one alt and one visible caption per ATIS photo, from content/image-captions.md (Zach's words,
+    model names per Red's image registry). Every page uses the same pair, so pages stop disagreeing."""
+    out = {}
+    for line in (ROOT / "content/image-captions.md").read_text().splitlines():
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if line.startswith("|") and len(cells) == 3 and cells[0] not in ("image", "") and not set(cells[0]) <= set("-: "):
+            out[cells[0]] = (cells[1], cells[2])
+    return out
+
+
+CAPTIONS = load_captions()
+
+
+def figcaption(name):
+    return f'<figcaption class="img-caption">{html.escape(CAPTIONS[name][1])}</figcaption>' if name in CAPTIONS else ""
 # Full-frame photographs (not cut-outs): framed rather than floated on a light pool.
 PHOTOS = {"kegs-in-situ"}
-# Hero light-stage image per page: real ATIS cut-outs already in site/assets/atis, decorative here (alt="")
-# because each page's own figures carry the described images. Chosen so the hero doesn't repeat a figure on the same page.
+# Hero light-stage image per page: real ATIS cut-outs already in site/assets/atis, with alt and caption from
+# content/image-captions.md (WS11a: no longer decorative). Chosen so the hero doesn't repeat a figure on the same page.
 HERO_IMAGE = {
     "manipulators": "sheets-mirus300", "gripping": "strips-wide", "solutions": "doors-vacuum",
     "services": "bushings-pneumatic", "industries": "drums-mirus300", "about": "boilers-forks",
@@ -113,11 +131,13 @@ def blocks(lines):
         if s.startswith("Image:"):
             flush()
             name, alt = [x.strip() for x in s[6:].split("|", 1)]
+            alt = CAPTIONS.get(name, (alt, ""))[0]
+            cap = figcaption(name)
             w, h = image_size(name)
             if name in PHOTOS:
-                figures.append(f'<figure class="section-figure figure-photo"><img src="/assets/atis/{name}.webp" width="{w}" height="{h}" alt="{html.escape(alt)}" loading="lazy" decoding="async"></figure>')
+                figures.append(f'<figure class="section-figure figure-photo"><img src="/assets/atis/{name}.webp" width="{w}" height="{h}" alt="{html.escape(alt)}" loading="lazy" decoding="async">{cap}</figure>')
             else:
-                figures.append(f'<figure class="section-figure machine-stage" data-tilt><img class="machine" src="/assets/atis/{name}.webp" width="{w}" height="{h}" alt="{html.escape(alt)}" loading="lazy" decoding="async"></figure>')
+                figures.append(f'<figure class="section-figure machine-stage" data-tilt><img class="machine" src="/assets/atis/{name}.webp" width="{w}" height="{h}" alt="{html.escape(alt)}" loading="lazy" decoding="async">{cap}</figure>')
             continue
         if s.startswith("Button:"):
             flush()
@@ -197,7 +217,7 @@ def page_hero(slug, title, intro_html, tall=False):
     if img:
         w, h = image_size(img)
         art = f'''
-    <div class="page-hero-art machine-stage" aria-hidden="true" data-tilt><img class="machine" src="/assets/atis/{img}.webp" width="{w}" height="{h}" alt="" fetchpriority="high" decoding="async"></div>'''
+    <figure class="page-hero-art machine-stage" data-tilt><img class="machine" src="/assets/atis/{img}.webp" width="{w}" height="{h}" alt="{html.escape(CAPTIONS[img][0])}" fetchpriority="high" decoding="async">{figcaption(img)}</figure>'''
     cls = f"page-hero tint-{tint}" + (" has-art" if img else "") + (" page-hero-tall" if tall else "")
     intro = f'\n      <div class="page-intro">{intro_html}</div>' if intro_html else ""
     return f'''  <section class="{cls}" aria-labelledby="page-title">
