@@ -6,6 +6,7 @@ Home (site/index.html) is hand-built and is not touched. Only these sections are
 """
 from pathlib import Path
 import html
+import json
 import re
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -294,6 +295,41 @@ def head(title, description, slug, extra=""):
 '''
 
 
+LABELS = {"manipulators": "Manipulators", "gripping": "Gripping", "solutions": "Solutions", "services": "Services",
+          "industries": "Industries", "about": "About", "contact": "Contact"}
+PAGE_TYPE = {"about": "AboutPage", "contact": "ContactPage", "manipulators": "CollectionPage"}
+
+
+def json_ld(slug, title, description, section_names):
+    """WS11c (F-21): Organization + WebPage + BreadcrumbList on every inner page; services and ATIS ranges listed
+    from the page's own section headings only (no new claims). Home carries the full Organization (hand-built)."""
+    url = f"{SITE}/{slug}/"
+    org = {"@id": f"{SITE}/#organization"}
+    graph = [
+        {"@type": "Organization", "@id": f"{SITE}/#organization", "name": "AOE Engineering", "url": f"{SITE}/",
+         "logo": f"{SITE}/assets/brand/aoe-logo.png"},
+        {"@type": PAGE_TYPE.get(slug, "WebPage"), "@id": url + "#webpage", "url": url, "name": title,
+         "description": description, "inLanguage": "en-GB", "isPartOf": {"@id": f"{SITE}/#website"},
+         "publisher": org, "breadcrumb": {"@id": url + "#breadcrumb"}},
+        {"@type": "BreadcrumbList", "@id": url + "#breadcrumb", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/"},
+            {"@type": "ListItem", "position": 2, "name": LABELS[slug], "item": url}]},
+    ]
+    if slug == "services":
+        names = [n for n in section_names if n not in ("How to start",)]
+        graph.append({"@type": "ItemList", "@id": url + "#services", "name": "AOE Engineering services",
+                      "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": {
+                          "@type": "Service", "name": n, "provider": org}} for i, n in enumerate(names)]})
+    if slug == "manipulators":
+        ranges = [n.split(":", 1) for n in section_names if n.startswith("ATIS") and ":" in n]
+        graph.append({"@type": "ItemList", "@id": url + "#ranges", "name": "ATIS manipulator ranges supplied by AOE Engineering",
+                      "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": {
+                          "@type": "Product", "name": n.strip(), "category": f"Industrial manipulator ({k.strip()})",
+                          "brand": {"@type": "Brand", "name": "ATIS"}}} for i, (n, k) in enumerate(ranges)]})
+    body = json.dumps({"@context": "https://schema.org", "@graph": graph}, indent=2, ensure_ascii=False).replace("</", "<\\/")
+    return '\n  <script type="application/ld+json">\n' + body + "\n  </script>"
+
+
 def shell(slug):
     header = (ROOT / "scripts/partials/header.html").read_text().replace("{{NAV}}", navigation(slug))
     footer = (ROOT / "scripts/partials/footer.html").read_text().replace("{{NAV}}", navigation(slug))
@@ -340,7 +376,9 @@ def build(slug):
     if cta:
         parts.append(f'  <section class="home-section home-cta" aria-label="Contact"><div class="container">{blocks(cta[1])}</div></section>')
     parts.append("</main>")
-    doc = head(meta.get("title", f"{title} | AOE Engineering"), meta.get("description", ""), slug) + header + "\n\n" + "\n".join(parts) + "\n" + footer + "\n\n</body>\n</html>\n"
+    names = [n[len("Section: "):] for n, _ in rest if (slug, n[len("Section: "):]) not in HOLD]
+    page_title, page_desc = meta.get("title", f"{title} | AOE Engineering"), meta.get("description", "")
+    doc = head(page_title, page_desc, slug, json_ld(slug, page_title, page_desc, names)) + header + "\n\n" + "\n".join(parts) + "\n" + footer + "\n\n</body>\n</html>\n"
     target = ROOT / "site" / slug / "index.html"
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(doc)
