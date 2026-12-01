@@ -486,6 +486,8 @@ def approved_articles():
         if path.name.lower() == "readme.md":
             continue
         a = read_article(path)
+        if a["date"] > _date.today():
+            continue  # future-dated: held until a build on or after its date (Quinn Q-2)
         if a["status"].lower() == "approved" and a.get("approved_by"):
             out.append(a)
     slugs = [a["slug"] for a in out]
