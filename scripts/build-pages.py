@@ -244,10 +244,18 @@ def industry_panels():
   </section>'''
 
 
+def prefill_note():
+    """WS9c prefill: note shown above the enquiry form once selector answers are copied in (preview only)."""
+    if SELECTOR != "preview":
+        return ""
+    note = md_table(ROOT / "content/selector/selector-page.md")["prefill_note"]
+    return f'\n  <p class="form-note" id="f-prefill-note" role="status" hidden>{html.escape(note)}</p>'
+
+
 def contact_form():
     return '''<form class="enquiry-form" name="enquiry" method="POST" action="/contact/thanks/" data-netlify="true" netlify-honeypot="company-website">
   <input type="hidden" name="form-name" value="enquiry">
-  <p class="visually-hidden" aria-hidden="true"><label>Leave this empty <input name="company-website" tabindex="-1" autocomplete="off"></label></p>
+  <p class="visually-hidden" aria-hidden="true"><label>Leave this empty <input name="company-website" tabindex="-1" autocomplete="off"></label></p>''' + prefill_note() + '''
   <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
   <div class="field"><label for="f-company">Company</label><input id="f-company" name="company" autocomplete="organization"></div>
   <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
@@ -403,7 +411,10 @@ def build(slug):
     parts.append("</main>")
     names = [n[len("Section: "):] for n, _ in rest if (slug, n[len("Section: "):]) not in HOLD]
     page_title, page_desc = meta.get("title", f"{title} | AOE Engineering"), meta.get("description", "")
-    doc = head(page_title, page_desc, slug, json_ld(slug, page_title, page_desc, names)) + header + "\n\n" + "\n".join(parts) + "\n" + footer + "\n\n</body>\n</html>\n"
+    extra = json_ld(slug, page_title, page_desc, names)
+    if slug == "contact" and SELECTOR == "preview":
+        extra += '\n  <script src="/js/contact-prefill.js" defer></script>'  # WS9c prefill (consented copy only)
+    doc = head(page_title, page_desc, slug, extra) + header + "\n\n" + "\n".join(parts) + "\n" + footer + "\n\n</body>\n</html>\n"
     target = ROOT / "site" / slug / "index.html"
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(doc)
@@ -685,6 +696,7 @@ def build_selector():
         <h2 id="sel-results-heading">{e("results_heading")}</h2>
         <p class="sel-caveat"><strong>{html.escape(caveat)}</strong></p>
         <div id="sel-output" class="sel-output" aria-live="polite" tabindex="-1"></div>
+        <p class="sel-prefill" id="sel-prefill" hidden><button class="sel-toggle" type="button" id="sel-prefill-button" aria-describedby="sel-prefill-hint">{e("prefill_button")}</button> <span class="sel-hint" id="sel-prefill-hint">{e("prefill_hint")}</span></p>
         <p class="sel-cta"><a class="home-button" href="/contact/#consultation">{html.escape(cta_book)}</a> <span>{inline(cta_mail)}</span></p>
       </div>
     </div>

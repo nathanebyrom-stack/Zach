@@ -8,7 +8,9 @@
   if (!form || !out || !blob || !window.AOESelector) return;
   var D = JSON.parse(blob.textContent);
   var P = D.page, R = D.rules, S = window.AOESelector;
-  var checked = false, expanded = false, timer = null;
+  var checked = false, expanded = false, timer = null, last = null;
+  var KEY = 'aoe-selector-prefill';  // sessionStorage; read once and removed by contact-prefill.js
+  var prefill = document.getElementById('sel-prefill');
   form.hidden = false;
   document.getElementById('sel-results').hidden = false;
 
@@ -148,15 +150,42 @@
     if (Object.keys(urls).length) out.appendChild(sources(urls));
   }
 
+  // WS9c prefill: plain-text summary of the visitor's answers and the guide's result, built from page words only.
+  function summary(v, r) {
+    var lines = [P.prefill_intro];
+    var pair = function (label, value) { lines.push(label + (/[?]$/.test(label) ? ' ' : ': ') + value); };
+    NUMS.forEach(function (k) {
+      var x = v[k] === 'unknown' ? P.unknown_label : String(v[k]).trim();
+      if (x) pair(P[k + '_label'], x);
+    });
+    CHOICES.forEach(function (k) { if (v[k]) pair(P[k + '_label'], P[k + '_' + v[k]]); });
+    lines.push('');
+    pair(P.results_heading, R[r.state + ' label']);
+    if (r.candidates.length) pair(P.col_model, r.candidates.map(function (c) { return c.model + (c.near ? ' (' + R.NEAR_LIMIT.replace(/\.$/, '').replace(/^./, function (x) { return x.toLowerCase(); }) + ')' : ''); }).join(', '));
+    if (r.linear) lines.push(R['Linear panel label']);
+    if (r.reasons.length) pair(P.reasons_heading, r.reasons.map(function (k) { return R[k]; }).join(' '));
+    if (r.flags.length) pair(P.missing_heading, r.flags.map(function (k) { return R[k]; }).join(' '));
+    return lines.join('\n');
+  }
+
   function run(focus) {
-    var r = S.evaluate(read(), D.data);
+    var v = read();
+    var r = S.evaluate(v, D.data);
     showErrors(r.errors);
     render(r);
+    last = r.state === 'CHECK' ? null : summary(v, r);
+    if (prefill) prefill.hidden = !last;
     if (focus) {
       var bad = r.state === 'CHECK' && form.querySelector('[aria-invalid="true"]');
       if (bad) bad.focus(); else { document.getElementById('sel-results').scrollIntoView({ block: 'start' }); out.focus({ preventScroll: true }); }
     }
   }
+
+  if (prefill) document.getElementById('sel-prefill-button').addEventListener('click', function () {
+    if (!last) return;
+    try { sessionStorage.setItem(KEY, last); } catch (e) { /* storage blocked: go to the form anyway */ }
+    window.location.href = '/contact/#consultation';
+  });
 
   form.addEventListener('submit', function (ev) { ev.preventDefault(); checked = true; run(true); });
   // Live update after the first submit, debounced so typing doesn't rebuild the results on every key (Quinn Q-5).

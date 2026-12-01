@@ -51,6 +51,10 @@
 | show_fewer | Show fewer |
 | figures_note | Figures are ATIS's published maximums for each model. ATIS's own pages: |
 | not_held | Not published |
+| prefill_button | Copy my answers to the consultation form |
+| prefill_hint | Your answers go into the contact form's message box, and nothing is sent until you press Send there. |
+| prefill_intro | My answers from the AOE manipulator selector: |
+| prefill_note | Your selector answers are in the message box below. Check them, change anything you like, then add your details and press Send. |
 
 ## Claims
 
@@ -67,3 +71,7 @@
 | Figures are ATIS's published maximums per model, with ATIS page links (figures_note) | selector-data.json `source_url` per family; `units_note` ("Max capacity as published"); content/sources.md E-04 to E-16 |
 | "Not published" where ATIS gives no figure (not_held) | selector-data.json ATISlinear radius/stroke null; content/pages/manipulators.md line 49 (existing wording) |
 | Radius = horizontal distance from the manipulator's centre to the load (radius_hint) | Plain-words description set in the brief for this task; no technical definition added. Not in a source file: for Nathan/Dave to confirm |
+| Button copies the visitor's answers to the consultation form (prefill_button) | Behaviour of the WS9c prefill (site/js/selector.js, site/js/contact-prefill.js); no factual claim |
+| Answers go into the contact form's message box; nothing is sent until the visitor presses Send (prefill_hint) | Behaviour of the WS9c prefill (site/js/selector.js, site/js/contact-prefill.js); "Send" is the submit label in site/contact/index.html; no factual claim |
+| First line of the copied message, in the visitor's words (prefill_intro) | Behaviour of the WS9c prefill (site/js/selector.js); no factual claim |
+| Answers are in the message box below; check, change, add details, press Send (prefill_note) | Behaviour of the WS9c prefill (site/js/contact-prefill.js); the note sits above the enquiry form on site/contact/index.html; no factual claim |
