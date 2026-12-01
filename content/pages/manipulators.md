@@ -35,10 +35,20 @@ ATIS has used an ATISacer 55 with a shaped hook to lift paint drums off a produc
 Image: sacks-acer150 | ATISacer double-rope manipulator with its gripper head on top of a sack
 
 ## Section: ATISferax: lever
-The lever manipulator. Just the one model: up to 80 kg, 4,000 mm of reach and 1,500 mm of vertical stroke. ATIS describes it as low inertia.
+The lever manipulator. Just the one model. ATIS describes it as low inertia.
+
+| Model | Max capacity | Radius | Vertical stroke |
+|---|---|---|---|
+| ATISferax | 80 kg | 4,000 mm | 1,500 mm |
 
 ## Section: ATISlinear: linear guides
-Straight up and down on linear guides, hung from an overhead rail. Up to 800 kg.
+Straight up and down on linear guides, hung from an overhead rail.
+
+| Model | Max capacity | Radius | Vertical stroke |
+|---|---|---|---|
+| ATISlinear | 800 kg | Not published | Not published |
+
+ATIS doesn't publish a radius or stroke for it. Tell us about your layout and we'll work it through with you.
 
 ATIS has run an ATISlinear on a runway with a pneumatic clamp to carry frames from a production line to a bench.
 Image: frames-linear | ATIS manipulator fitted with a pneumatic frame clamp, with no load attached
@@ -99,8 +109,9 @@ Button: Book a free consultation
 | ATISmirus 200 with covered forks: boilers from a roller conveyor to an assembly trolley (ATIS application) | K-03 |
 | ATISacer double rope; three models and their figures | E-10, E-11 to E-13 |
 | ATISacer 55 with shaped hook, paint drums line to pallet (ATIS application) | K-02 |
-| ATISferax lever; 80 kg, 4,000 mm, 1,500 mm; low inertia (attributed to ATIS) | E-14, E-15 |
-| ATISlinear linear guides, overhead rail, 800 kg | E-16, E-17 |
+| ATISferax lever; one model; table: 80 kg, 4,000 mm, 1,500 mm; low inertia (attributed to ATIS) | E-14, E-15 |
+| ATISlinear linear guides, overhead rail; table: 800 kg | E-16, E-17 |
+| ATISlinear radius and vertical stroke not published by ATIS (absence: E-16 gives capacity only; catalogue card has no radius or stroke) | E-16, E-17 |
 | ATISlinear on a runway with pneumatic clamp, frames line to bench (ATIS application) | K-07 |
 | Mounting options [VERIFY] | F-01 to F-09 |
 | Not every job needs automation; options with best return | A-04 |
