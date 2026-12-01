@@ -13,11 +13,11 @@ We also design and build bespoke automotive manipulators ourselves.
 ## Section: Windows & Doors
 Glass is heavy and it breaks. Frames are long and they flex. ATIS has set-ups for glass panes, window frames, doors and gates, packaged doors and armoured doors.
 
-The ATISmirus 200 VT is a good example. It takes a window out of its container and puts it down on a forklift. The suction cups adjust for size and thickness, and safety valves keep hold if the vacuum drops.
-Image: frames-windows | Ceiling-mounted ATISmirus rigid-arm manipulator holding a glazed PVC window frame
+The ATISmirus 200 VT is a good example. It takes a window out of its container and puts it down on a forklift. The suction cups adjust for size and thickness, and safety valves keep hold if the vacuum drops. The photo shows a different ATIS set-up: an ATISmirus 300 lifting window frames.
+Image: frames-windows | ATISmirus 300 rigid-arm manipulator with suction cups holding a glazed PVC window frame
 
 ## Section: Food & Beverage
-Sacks, drums, kegs and boxes, often lifted all day long. ATIS has set-ups for food sacks, 200-litre drums, beer kegs and barrels, bins and containers, cheese, water bottles, and boxes and cartons at the end of the line.
+Sacks, drums, kegs and boxes, often lifted all day long. ATIS has set-ups for food sacks, 200-litre drums, beer kegs and barrels, bins and containers, cheese, and boxes and cartons at the end of the line.
 Image: kegs-in-situ | ATISmirus 100 on a floor column beside a keg filler, with pallets of kegs nearby
 
 ## Section: Defence
@@ -49,7 +49,8 @@ Button: Book a free consultation
 | Bespoke automotive manipulators (AOE) | C-03 |
 | W&D: glass, frames, doors, gates, packaged, armoured | H-01, H-02, J-12, J-13 |
 | ATISmirus 200 VT | I-01, I-02, I-06, I-07 |
-| F&B: sacks, drums, kegs, bins, cheese, water bottles, boxes | H-06, J-24, J-20, J-22, J-25, J-26, J-27 |
+| F&B: sacks, drums, kegs, bins, cheese, boxes | H-06, J-24, J-20, J-22, J-25, J-27 |
+| Photo below the 200 VT text is a different set-up: ATISmirus 300 with suction cups lifting window frames (caption and alt) | P-01 |
 | Defence: supply/install; military and civil aerospace process equipment | J-32, J-31 |
 | Heavy, awkward, fragile | A-01 |
 | Contact | D-02 |
