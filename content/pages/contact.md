@@ -8,7 +8,7 @@ Fill in the form below or email us. Tell us what you're lifting and where, and w
 - Address: AOE Engineering Ltd, Dorney House, 46-48a High Street, Burnham, Berkshire, SL1 7JP
 
 ## Section: Book a free consultation
-Tell us what you need to lift or move, what it weighs and how often it happens. A photo helps. If you've got one, email it to davidogden@aoeengineering.com. We'll come back to you and talk it through, and it won't cost you anything.
+Tell us what you need to lift or move, what it weighs and how often it happens. A photo helps. If you've got one, email it to davidogden@aoeengineering.com as well. We'll come back to you and talk it through, and it won't cost you anything.
 
 If it isn't worth automating, we'll tell you that too.
 Fields: Name, Company, Email, Phone (optional), What do you need to lift or move?, Approx. weight (kg) (optional), Free consultation tick-box; uploads held until Legal's wording
