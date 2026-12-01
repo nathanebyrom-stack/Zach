@@ -2,7 +2,7 @@
 title: Test article one
 slug: test-article-one
 description: Fixture for the engine test. Never built into the real site.
-date: 2026-12-10
+date: 2026-11-10
 author: AOE Engineering
 status: approved
 approved_by: TEST FIXTURE

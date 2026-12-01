@@ -54,6 +54,7 @@ def main():
     check((ins / "index.html").exists(), "index built")
     check((ins / "test-article-one/index.html").exists() and (ins / "test-article-two/index.html").exists(), "2 approved articles built")
     check(not (ins / "test-draft").exists(), "draft not built")
+    check(not (ins / "test-future").exists(), "future-dated approved article not built yet")
     idx = (ins / "index.html").read_text()
     check(idx.index("test-article-two") < idx.index("test-article-one"), "index lists newest first")
     for page in ["index.html", "about/index.html", "insights/index.html", "insights/test-article-one/index.html"]:
@@ -67,7 +68,7 @@ def main():
     types = {g["@type"] for g in graph}
     check({"Article", "BreadcrumbList", "Organization"} <= types, f"article JSON-LD types {sorted(types)}")
     a = next((g for g in graph if g["@type"] == "Article"), {})
-    check(a.get("headline") == "Test article one" and a.get("datePublished") == "2026-12-10", "Article headline/date")
+    check(a.get("headline") == "Test article one" and a.get("datePublished") == "2026-11-10", "Article headline/date")
     crumbs = next((g for g in graph if g["@type"] == "BreadcrumbList"), {}).get("itemListElement", [])
     check([c["name"] for c in crumbs] == ["Home", "Insights", "Test article one"], "breadcrumb Home > Insights > article")
     check("<h2" in art and "<table>" in art and "tick-list" in art and "<strong>bold</strong>" in art, "body renders h2, list, table, bold")
@@ -75,7 +76,7 @@ def main():
     items = feed.findall("./channel/item")
     check(len(items) == 2 and items[0].find("link").text.endswith("/test-article-two/"), "RSS valid XML, 2 items, newest first")
     sm = (site / "sitemap.xml").read_text()
-    check(sm.count("/insights/") == 3 and "<lastmod>2026-12-15</lastmod>" in sm, "sitemap has index + 2 articles, lastmod uses updated")
+    check(sm.count("/insights/") == 3 and "<lastmod>2026-11-15</lastmod>" in sm, "sitemap has index + 2 articles, lastmod uses updated")
     ET.fromstring(sm)
     r = subprocess.run([sys.executable, str(tmp / "scripts/csp.py"), "--check"], capture_output=True, text=True)
     check(r.returncode == 0, "CSP --check passes with Insights pages")
