@@ -19,6 +19,8 @@
 .sel-form .home-button { justify-self: start; cursor: pointer; }
 .sel-results { min-width: 0; }
 .sel-results[hidden] { display: none; }
+.sel-results, .sel-output { scroll-margin-top: calc(var(--header-height) + 1rem); }
+.sel-cta a, .sel-sources a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 .table-wrap .sel-table th[scope="row"] { white-space: normal; }
 .sel-results h2 { margin-top: 0; font-size: clamp(1.75rem, 3vw, 2.5rem); }
 .sel-caveat { padding: var(--space-4); border-left: 3px solid var(--color-accent); background: var(--color-panel); }

@@ -89,6 +89,8 @@ eq('X3 trim', S.parseNumber('  365 '), { value: 365 });
 eq('X4 mm', [S.toMm(2.1), S.toMm(4.0005), S.toMm(0.0015)], [2100, 4001, 2]);
 r = run(Object.assign({}, ok, { tooling: '0' }));
 eq('X5 tooling 0 known', r.flags, []);
+eq('X8 rounds to 0 mm', err({ radius: '0.0004' }, 'radius'), ['CHECK', 'NOT_POSITIVE']);
+eq('X9 1 mm ok', run(Object.assign({}, ok, { travel: '0.001' })).state, 'CANDIDATES');
 // Limits come from the data, not hard-coded (RULES §3.2).
 eq('X6 limits', r.limits, { MAX_CAP: 1000, MAX_R: 5000, MAX_V: 2250 });
 // Linear never a candidate, at any load.

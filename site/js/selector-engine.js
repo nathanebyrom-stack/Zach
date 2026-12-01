@@ -75,6 +75,8 @@
     num('tooling', { unit: 'kg', unknown: true, zeroOk: true });
     num('radius', { unit: 'm', unknown: true });
     num('travel', { unit: 'm', unknown: true });
+    // Quinn Q-3: a distance that rounds to 0 mm is not above zero.
+    ['radius', 'travel'].forEach(function (k) { if (v[k] != null && toMm(v[k]) < 1) { delete v[k]; errors[k] = 'NOT_POSITIVE'; } });
     Object.keys(OPTIONS).forEach(function (k) {
       if (OPTIONS[k].indexOf(input[k]) === -1) errors[k] = 'REQUIRED';
       else v[k] = input[k];

@@ -8,7 +8,7 @@
   if (!form || !out || !blob || !window.AOESelector) return;
   var D = JSON.parse(blob.textContent);
   var P = D.page, R = D.rules, S = window.AOESelector;
-  var checked = false;
+  var checked = false, expanded = false, timer = null;
   form.hidden = false;
   document.getElementById('sel-results').hidden = false;
 
@@ -82,7 +82,7 @@
     var tb = el('tbody');
     cands.forEach(function (c, i) {
       var tr = el('tr');
-      if (i >= top) { tr.className = 'sel-extra'; tr.hidden = true; }
+      if (i >= top) { tr.className = 'sel-extra'; tr.hidden = !expanded; }
       var th = el('th'); th.scope = 'row';
       th.appendChild(el('span', 'sel-model', c.model));
       if (c.near) th.appendChild(el('span', 'sel-near', R.NEAR_LIMIT));
@@ -94,11 +94,12 @@
     var box = el('div');
     box.appendChild(wrap);
     if (cands.length > top) {
-      var btn = el('button', 'sel-toggle', P.show_all.replace('{n}', cands.length));
+      var btn = el('button', 'sel-toggle', expanded ? P.show_fewer : P.show_all.replace('{n}', cands.length));
       btn.type = 'button';
-      btn.setAttribute('aria-expanded', 'false');
+      btn.setAttribute('aria-expanded', String(expanded));
       btn.addEventListener('click', function () {
         var open = btn.getAttribute('aria-expanded') !== 'true';
+        expanded = open;
         Array.prototype.forEach.call(tb.querySelectorAll('.sel-extra'), function (r) { r.hidden = !open; });
         btn.setAttribute('aria-expanded', String(open));
         btn.textContent = open ? P.show_fewer : P.show_all.replace('{n}', cands.length);
@@ -153,11 +154,13 @@
     render(r);
     if (focus) {
       var bad = r.state === 'CHECK' && form.querySelector('[aria-invalid="true"]');
-      (bad || out).focus();
+      if (bad) bad.focus(); else { document.getElementById('sel-results').scrollIntoView({ block: 'start' }); out.focus({ preventScroll: true }); }
     }
   }
 
   form.addEventListener('submit', function (ev) { ev.preventDefault(); checked = true; run(true); });
-  form.addEventListener('input', function () { if (checked) run(false); });
-  form.addEventListener('change', function () { if (checked) run(false); });
+  // Live update after the first submit, debounced so typing doesn't rebuild the results on every key (Quinn Q-5).
+  function later() { if (!checked) return; clearTimeout(timer); timer = setTimeout(function () { run(false); }, 400); }
+  form.addEventListener('input', later);
+  form.addEventListener('change', later);
 })();
