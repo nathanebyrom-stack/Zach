@@ -13,6 +13,8 @@ body {
 img, video { max-width: 100%; }
 a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-color: var(--color-accent-hi); }
+/* Email links break after the @ (<wbr>) only on narrow screens; from 30rem the address moves as one piece. */
+@media (min-width: 30rem) { a[href^="mailto"] { white-space: nowrap; } a[href^="mailto"] wbr { display: none; } }
 ::selection { background: var(--color-accent); color: #fff; }
 
 /* Focus: a crisp electric-blue ring with a dark keyline, so it reads on footage, cobalt and black alike. */

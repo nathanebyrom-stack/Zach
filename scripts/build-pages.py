@@ -61,7 +61,7 @@ INDUSTRY_PANELS = [  # (section heading, anchor, sector placeholder image, panel
     ("Defence", "defence", "defence", "ind-defence"),
 ]
 SECTOR_NOTE = "The four pictures above are illustrations, not real installations."
-MAIL = '<a href="mailto:davidogden@aoeengineering.com">davidogden@aoeengineering.com</a>'
+MAIL = '<a href="mailto:davidogden@aoeengineering.com" aria-label="davidogden@aoeengineering.com">davidogden@<wbr>aoeengineering.com</a>'
 
 
 PREPAINT = """<script>/* Set the header's mobile/desktop state before first paint so the menu swap never shifts the layout. */
