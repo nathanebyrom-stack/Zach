@@ -28,7 +28,7 @@ For equipment we supply, we'll put together a care package around you. It can co
 Image: drums-tipper | ATISmirus 100 with a gripper that turns drums upside down
 
 ## CTA
-Want to talk through a project? Call 07771 873177.
+Want to talk through a project? Book a free consultation.
 
 Or email davidogden@aoeengineering.com.
 
