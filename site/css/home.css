@@ -217,10 +217,11 @@
 .ind-panel a:hover .ind-num, .ind-panel a:focus-visible .ind-num { color: #fff; transform: scale(1.06); }
 .ind-panel a:hover .ind-frame img, .ind-panel a:focus-visible .ind-frame img { transform: scale(1.05); }
 /* T3.1 Quinn note (run 16): below the desktop row, every name box holds two lines, so a wrapped name ("Windows & Doors") no longer shrinks its picture. */
-@media (max-width: 63.99rem) { .ind-name { min-height: calc(2.04em + var(--space-3) + var(--border-width)); } }
+@media (max-width: 71.99rem) { .ind-name { min-height: calc(2.04em + var(--space-3) + var(--border-width)); } }
+@media (max-width: 22.49rem) { .ind-name { font-size: 1.1rem; } }
 @media (min-width: 64rem) {
   .ind-panels { display: flex; gap: var(--space-2); height: clamp(28rem, 64vh, 38rem); }
-  .ind-panel { flex: 1 1 0; min-width: 15rem; transition: flex-grow 0.8s var(--ease-machined); }
+  .ind-panel { flex: 1 1 0; min-width: min(15rem, calc((100% - 3 * var(--space-2)) / 4)); transition: flex-grow 0.8s var(--ease-machined); }
   .ind-name { font-size: clamp(1.3rem, 1.6vw, 1.6rem); }
   .ind-panels:hover .ind-panel, .ind-panels:focus-within .ind-panel { flex-grow: 0.8; }
   .ind-panels .ind-panel:hover, .ind-panels .ind-panel:focus-within { flex-grow: 2.2; }
