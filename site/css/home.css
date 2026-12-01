@@ -23,7 +23,9 @@
 .hero-title .mask > span { display: inline-block; }
 .hero-title .mask:nth-child(2) > span, .hero-title .mask:nth-child(4) > span { color: var(--color-ice); }
 /* T6.2a emblem hero: Nathan's 360 Process emblem (keyed WebP) replaces the lettering. A soft dark pool (no grid) keeps the see-through centre readable over the video. Sized to fit the first screen. */
-.hero-emblem { position: relative; max-width: none; width: min(100%, 38rem, calc((100svh - var(--header-height) - 20rem) * 1.333)); min-width: min(100%, 18rem); margin: 0 0 var(--space-5) calc(var(--space-3) * -1); line-height: 0; }
+/* T6.2a-fix (Nathan, 1 Dec): smaller, and kept off the operator and the load. Phones: below the subject, bottom left (the hanging roll swings through the bottom right). From 48rem: top right, clear of the subject and of the actions. */
+/* Phones: the subject fills the top half of the portrait loop, so the emblem's height is capped to sit below it on short screens too (Quinn, 320/375). */
+.hero-emblem { position: relative; max-width: none; width: max(9.5rem, min(58vw, 15rem, calc((52svh - 10.5rem) * 1.333))); min-width: 0; margin: 0 0 var(--space-4) calc(var(--space-3) * -1); line-height: 0; }
 .hero-emblem::before { content: ""; position: absolute; inset: -6% -8% 0; z-index: -1; background: radial-gradient(closest-side, rgb(5 8 13 / 72%), rgb(5 8 13 / 40%) 60%, transparent); pointer-events: none; }
 .hero-emblem picture, .hero-emblem img { display: block; width: 100%; height: auto; }
 .motion .hero-emblem img { animation: aoe-fade-up 1s var(--ease-machined) 0.05s both; }
@@ -267,16 +269,18 @@
   .hero-foot .home-button { justify-self: end; }
   .hero-actions { justify-items: end; text-align: right; }
   .hero-actions .button-row { justify-content: flex-end; }
+  /* Emblem top right (the wall behind the subject in every frame of the loop), actions bottom right. */
+  .home-hero { align-items: stretch; }
+  .hero-content { display: grid; grid-template-rows: auto 1fr auto; padding-top: calc(var(--header-height) + var(--space-4)); }
+  .hero-emblem { grid-row: 1; justify-self: end; width: min(19rem, 30vw, calc((40svh - var(--header-height) - var(--space-4)) * 1.333)); min-width: 12rem; margin: 0 calc(var(--space-3) * -1) 0 0; }
+  .hero-content .hero-foot { grid-row: 3; }
 }
 @media (min-width: 64rem) {
-  /* Emblem left, actions bottom right, so the emblem can take the screen height. */
-  .hero-content { display: grid; grid-template-columns: minmax(0, 1fr) max-content; align-items: end; column-gap: var(--space-6); }
-  .hero-emblem { width: min(100%, 46rem, calc((100svh - var(--header-height) - 13rem) * 1.333)); margin-bottom: 0; }
   .hero-content .hero-foot { display: block; justify-self: end; max-width: none; min-width: max-content; padding-bottom: var(--space-6); }
 }
 @media (max-width: 47.99rem) {
   .scroll-cue { display: none; }
-  .hero-content { padding-bottom: var(--space-8); }
+  .hero-content { padding-bottom: var(--space-6); }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-media video, .cta-media video { display: none; }
