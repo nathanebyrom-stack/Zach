@@ -101,7 +101,8 @@
       const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
       list.forEach((v, i) => {
         const p = parts(v);
-        tl.to(p.img, { yPercent: -6, duration: 1, ease: 'none' }, i);
+        // T2.2 (Iris): no parallax on the framed in-situ photo, or it slides out of its frame and tint.
+        if (!p.media.classList.contains('verb-photo')) tl.to(p.img, { yPercent: -6, duration: 1, ease: 'none' }, i);
         if (i === list.length - 1) return;
         const n = parts(list[i + 1]);
         const at = i + 0.62;

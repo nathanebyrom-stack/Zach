@@ -252,15 +252,51 @@ def prefill_note():
     return f'\n  <p class="form-note" id="f-prefill-note" role="status" hidden>{html.escape(note)}</p>'
 
 
+# T5.1 (WS5): upload fields are built but held until Legal's warning line (T5.2, Remmi) is in content/contact-form.md
+# and Nathan releases them. "off" = no upload fields; "preview" = upload fields on (refuses to build without the warning).
+UPLOADS = "off"
+UPLOAD_MAX_BYTES = 7 * 1024 * 1024  # Netlify Forms: 8 MB per request (docs.netlify.com/manage/forms/setup/); 1 MB left for the text
+
+
+def form_words():
+    """T5.1: the form's extra labels and messages (Zach's words) from content/contact-form.md."""
+    return md_table(ROOT / "content/contact-form.md")
+
+
+def upload_fields(w):
+    if UPLOADS != "preview":
+        return ""
+    warning = w.get("upload_warning", "").strip()
+    if not warning or warning == "PENDING-REMMI":
+        sys.exit("build-pages: UPLOADS is on but content/contact-form.md has no upload_warning from Legal (T5.2). Not building.")
+    e = html.escape
+    files = "".join(
+        f'<div class="field"><label for="f-file-{i}">{e(w[f"upload_label_{i}"])}</label>'
+        f'<input id="f-file-{i}" name="attachment-{i}" type="file" accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf" aria-describedby="f-upload-hint f-upload-error"></div>'
+        for i in (1, 2, 3))
+    return (f'\n  <fieldset class="field-wide upload-group" id="f-uploads" data-max-bytes="{UPLOAD_MAX_BYTES}" '
+            f'data-error-type="{e(w["upload_error_type"])}" data-error-size="{e(w["upload_error_size"])}">'
+            f'<legend>{e(w["upload_legend"])}</legend>'
+            f'<p class="upload-warning">{e(warning)}</p>'
+            f'<p class="form-note" id="f-upload-hint">{e(w["upload_hint"])}</p>'
+            f'<div class="upload-files">{files}</div>'
+            f'<p class="upload-error" id="f-upload-error" role="alert" hidden></p></fieldset>')
+
+
 def contact_form():
-    return '''<form class="enquiry-form" name="enquiry" method="POST" action="/contact/thanks/" data-netlify="true" netlify-honeypot="company-website">
+    w = form_words()
+    e = html.escape
+    enctype = ' enctype="multipart/form-data"' if UPLOADS == "preview" else ""
+    return f'''<form class="enquiry-form" name="enquiry" method="POST" action="/contact/thanks/"{enctype} data-netlify="true" netlify-honeypot="company-website">
   <input type="hidden" name="form-name" value="enquiry">
-  <p class="visually-hidden" aria-hidden="true"><label>Leave this empty <input name="company-website" tabindex="-1" autocomplete="off"></label></p>''' + prefill_note() + '''
+  <p class="visually-hidden" aria-hidden="true"><label>Leave this empty <input name="company-website" tabindex="-1" autocomplete="off"></label></p>''' + prefill_note() + f'''
   <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
   <div class="field"><label for="f-company">Company</label><input id="f-company" name="company" autocomplete="organization"></div>
   <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
   <div class="field"><label for="f-phone">Phone <span>(optional)</span></label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
   <div class="field field-wide"><label for="f-load">What do you need to lift or move?</label><textarea id="f-load" name="message" rows="5" required></textarea></div>
+  <div class="field field-wide"><label for="f-weight">{e(w["weight_label"])} <span>(optional)</span></label><input id="f-weight" name="weight-kg" inputmode="decimal" autocomplete="off" aria-describedby="f-weight-hint"><p class="form-note" id="f-weight-hint">{e(w["weight_hint"])}</p></div>''' + upload_fields(w) + f'''
+  <div class="field-wide field-check"><input id="f-consult" name="consultation" type="checkbox" value="Yes"><label for="f-consult">{e(w["consult_label"])}</label></div>
   <button class="home-button" type="submit">Send</button>
   <p class="form-note">We'll only use your details to reply to your enquiry. See our <a href="/privacy/">privacy policy</a>.</p>
 </form>'''
@@ -414,6 +450,8 @@ def build(slug):
     extra = json_ld(slug, page_title, page_desc, names)
     if slug == "contact" and SELECTOR == "preview":
         extra += '\n  <script src="/js/contact-prefill.js" defer></script>'  # WS9c prefill (consented copy only)
+    if slug == "contact" and UPLOADS == "preview":
+        extra += '\n  <script src="/js/contact-upload.js" defer></script>'  # T5.1 upload type/size check
     doc = head(page_title, page_desc, slug, extra) + header + "\n\n" + "\n".join(parts) + "\n" + footer + "\n\n</body>\n</html>\n"
     target = ROOT / "site" / slug / "index.html"
     target.parent.mkdir(parents=True, exist_ok=True)

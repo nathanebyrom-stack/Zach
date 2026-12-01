@@ -96,7 +96,7 @@
 .verb-media .machine { height: 22rem; }
 .verb-photo { position: relative; padding: 0; justify-self: center; width: min(100%, 26rem); }
 .verb-photo img { display: block; width: 100%; height: auto; aspect-ratio: 759 / 791; object-fit: cover; filter: saturate(0.85) contrast(1.05); border: var(--border-width) solid var(--color-line-strong); }
-.verb-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(160deg, rgb(11 53 64 / 30%), rgb(7 20 52 / 45%)); mix-blend-mode: multiply; pointer-events: none; }
+.verb-photo::after { content: ""; position: absolute; inset: 0 0 auto 0; aspect-ratio: 759 / 791; /* image box only, not the caption (T2.2, Iris) */ background: linear-gradient(160deg, rgb(11 53 64 / 30%), rgb(7 20 52 / 45%)); mix-blend-mode: multiply; pointer-events: none; }
 .verb-photo::before { content: ""; position: absolute; inset: -12%; z-index: -1; background: radial-gradient(closest-side, rgb(46 170 200 / 30%), transparent); }
 .verb-copy { min-width: 0; container-type: inline-size; }
 .verb-num { margin: 0 0 var(--space-3); color: var(--color-ice); font: var(--weight-label) var(--text-label) / 1 var(--font-body); letter-spacing: var(--tracking-label); }
