@@ -1,0 +1,98 @@
+"""WS10a engine test: python3 scripts/tests/test-insights.py [--keep]
+
+Copies the repo's scripts/, content/ and site/ to a throwaway folder and builds twice there:
+1. with no approved articles -> no /insights/, no nav link, sitemap unchanged;
+2. with the fixtures in scripts/tests/insights-fixtures -> index, 2 articles, feed, JSON-LD, nav, sitemap, CSP.
+The real site/ is never touched. --keep prints the folder and keeps it (for screenshots).
+"""
+from pathlib import Path
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import xml.etree.ElementTree as ET
+
+ROOT = Path(__file__).resolve().parents[2]
+FIX = ROOT / "scripts/tests/insights-fixtures"
+fails = []
+
+
+def check(cond, msg):
+    print(("PASS " if cond else "FAIL ") + msg)
+    if not cond:
+        fails.append(msg)
+
+
+def build(tmp, insights_dir):
+    env = dict(os.environ, AOE_INSIGHTS_DIR=str(insights_dir))
+    r = subprocess.run([sys.executable, str(tmp / "scripts/build-pages.py")], env=env, capture_output=True, text=True)
+    check(r.returncode == 0, f"build exits 0 ({r.stderr.strip()[-200:]})")
+
+
+def main():
+    keep = "--keep" in sys.argv
+    tmp = Path(tempfile.mkdtemp(prefix="aoe-insights-"))
+    for d in ("scripts", "content", "site"):
+        shutil.copytree(ROOT / d, tmp / d)
+    site = tmp / "site"
+
+    # 1. Nothing approved
+    empty = tmp / "empty"; empty.mkdir()
+    shutil.copy(FIX / "test-draft.md", empty)
+    build(tmp, empty)
+    check(not (site / "insights").exists(), "no approved article -> no site/insights/")
+    check("/insights/" not in (site / "index.html").read_text(), "no approved article -> no nav link on Home")
+    check("/insights/" not in (site / "about/index.html").read_text(), "no approved article -> no nav link on inner pages")
+    check("insights" not in (site / "sitemap.xml").read_text(), "no approved article -> sitemap unchanged")
+
+    # 2. Fixtures
+    build(tmp, FIX)
+    ins = site / "insights"
+    check((ins / "index.html").exists(), "index built")
+    check((ins / "test-article-one/index.html").exists() and (ins / "test-article-two/index.html").exists(), "2 approved articles built")
+    check(not (ins / "test-draft").exists(), "draft not built")
+    idx = (ins / "index.html").read_text()
+    check(idx.index("test-article-two") < idx.index("test-article-one"), "index lists newest first")
+    for page in ["index.html", "about/index.html", "insights/index.html", "insights/test-article-one/index.html"]:
+        check('href="/insights/"' in (site / page).read_text(), f"nav has Insights on {page}")
+    art = (ins / "test-article-one/index.html").read_text()
+    check('aria-current="true"' in art and 'href="/insights/" aria-current="true"' in art, "article page marks Insights as current section")
+    check('<meta property="og:type" content="article">' in art, "article og:type")
+    check('<link rel="canonical" href="https://www.aoeengineering.com/insights/test-article-one/">' in art, "article canonical")
+    ld = [json.loads(b) for b in re.findall(r'<script type="application/ld\+json">\s*(.*?)\s*</script>', art, re.S)]
+    graph = ld[0]["@graph"] if ld else []
+    types = {g["@type"] for g in graph}
+    check({"Article", "BreadcrumbList", "Organization"} <= types, f"article JSON-LD types {sorted(types)}")
+    a = next((g for g in graph if g["@type"] == "Article"), {})
+    check(a.get("headline") == "Test article one" and a.get("datePublished") == "2026-12-10", "Article headline/date")
+    crumbs = next((g for g in graph if g["@type"] == "BreadcrumbList"), {}).get("itemListElement", [])
+    check([c["name"] for c in crumbs] == ["Home", "Insights", "Test article one"], "breadcrumb Home > Insights > article")
+    check("<h2" in art and "<table>" in art and "tick-list" in art and "<strong>bold</strong>" in art, "body renders h2, list, table, bold")
+    feed = ET.parse(ins / "feed.xml").getroot()
+    items = feed.findall("./channel/item")
+    check(len(items) == 2 and items[0].find("link").text.endswith("/test-article-two/"), "RSS valid XML, 2 items, newest first")
+    sm = (site / "sitemap.xml").read_text()
+    check(sm.count("/insights/") == 3 and "<lastmod>2026-12-15</lastmod>" in sm, "sitemap has index + 2 articles, lastmod uses updated")
+    ET.fromstring(sm)
+    r = subprocess.run([sys.executable, str(tmp / "scripts/csp.py"), "--check"], capture_output=True, text=True)
+    check(r.returncode == 0, "CSP --check passes with Insights pages")
+    check(not any("style=" in p.read_text() for p in ins.rglob("*.html")), "no inline style attributes")
+
+    # 3. Back to none: output removed again
+    build(tmp, empty)
+    check(not (site / "insights").exists(), "withdrawing the last article removes /insights/")
+    build(tmp, FIX)  # leave the fixture build in place for screenshots
+
+    if keep:
+        print("kept:", tmp)
+    else:
+        shutil.rmtree(tmp)
+    print(f"\n{'FAIL' if fails else 'PASS'}: {len(fails)} failure(s)")
+    sys.exit(1 if fails else 0)
+
+
+if __name__ == "__main__":
+    main()

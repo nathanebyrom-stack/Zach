@@ -23,6 +23,7 @@ HOLD = {("manipulators", "Mounting")}
 # Sections shown without a section number (F-12: "Not your industry?" is not one of the four industries).
 UNNUMBERED = {("industries", "Not your industry?")}
 figures = []
+HAS_INSIGHTS = False  # set in __main__ once the approved articles are known (WS10a)
 
 
 def load_captions():
@@ -75,9 +76,12 @@ PREPAINT = """<script>/* Set the header's mobile/desktop state before first pain
 
 def navigation(current):
     links = []
-    for slug, label in PAGES:
+    pages = PAGES[:-1] + [("insights", "Insights"), PAGES[-1]] if HAS_INSIGHTS else PAGES
+    for slug, label in pages:
         href = f"/{slug}/" if slug else "/"
         active = ' aria-current="page"' if current == slug else ""
+        if slug == "insights" and current.startswith("insights") and current != "insights":
+            active = ' aria-current="true"'  # article pages sit under Insights
         style = ' class="contact-link"' if slug == "contact" else ""
         links.append(f'<li><a href="{href}"{style}{active}>{label}</a></li>')
     return '<ul class="nav-list">' + "".join(links) + '</ul>'
@@ -200,6 +204,7 @@ def refresh_home():
     desc = html.unescape(re.search(r'<meta name="description" content="(.*?)">', doc).group(1))
     block = "<!-- meta:start (scripts/build-pages.py) -->\n  " + meta_block(title, desc, f"{SITE}/") + "\n  <!-- meta:end -->"
     doc = re.sub(r"<!-- meta:start.*?<!-- meta:end -->", lambda m: block, doc, flags=re.S)
+    doc = re.sub(r'<ul class="nav-list">.*?</ul>', lambda m: navigation(""), doc)
     path.write_text(doc)
 
 
@@ -431,7 +436,168 @@ def build_simple(slug, title, h1, copy, description, path, noindex=True):
     (ROOT / "site" / path).write_text(doc + header + "\n\n" + body + "\n" + footer + "\n\n</body>\n</html>\n")
 
 
+# ---------- WS10a: /insights/ engine ----------
+# Articles live in content/insights/<slug>.md with a front-matter block (see content/insights/README.md).
+# Only articles with `status: approved` AND an `approved_by:` line are built (Nathan approves each one; plan WS10b).
+# With no approved article, nothing is emitted: no /insights/ page, no nav link, no feed, no sitemap entry
+# (truth rule: no promise of content we don't hold). AOE_INSIGHTS_DIR overrides the folder (tests only).
+import os
+from datetime import date as _date
+from email.utils import format_datetime
+from datetime import datetime, timezone
+
+INSIGHTS_DIR = Path(os.environ.get("AOE_INSIGHTS_DIR", ROOT / "content/insights"))
+INSIGHTS_LABEL = "Insights"
+INSIGHTS_TITLE = "Insights | AOE Engineering"
+INSIGHTS_DESC = "Articles from AOE Engineering on manipulators, lifting and handling."
+INSIGHTS_INTRO = "<p>Articles from AOE Engineering on manipulators, lifting and handling.</p>"
+REQUIRED = ("title", "slug", "description", "date", "status")
+
+
+def read_article(path):
+    text = path.read_text(encoding="utf-8")
+    m = re.match(r"---\n(.*?)\n---\n(.*)", text, re.S)
+    if not m:
+        raise SystemExit(f"insights: {path.name} has no front matter")
+    meta = {}
+    for line in m.group(1).splitlines():
+        if ":" in line:
+            k, v = line.split(":", 1)
+            meta[k.strip().lower()] = v.strip()
+    missing = [k for k in REQUIRED if not meta.get(k)]
+    if missing:
+        raise SystemExit(f"insights: {path.name} is missing {', '.join(missing)}")
+    if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", meta["slug"]):
+        raise SystemExit(f"insights: {path.name} slug must be lower-case words joined by hyphens")
+    meta["date"] = _date.fromisoformat(meta["date"])
+    if meta.get("updated"):
+        meta["updated"] = _date.fromisoformat(meta["updated"])
+    if len(meta["description"]) > 155:
+        raise SystemExit(f"insights: {path.name} description is over 155 characters")
+    meta["body"] = m.group(2)
+    return meta
+
+
+def approved_articles():
+    if not INSIGHTS_DIR.is_dir():
+        return []
+    out = []
+    for path in sorted(INSIGHTS_DIR.glob("*.md")):
+        if path.name.lower() == "readme.md":
+            continue
+        a = read_article(path)
+        if a["status"].lower() == "approved" and a.get("approved_by"):
+            out.append(a)
+    slugs = [a["slug"] for a in out]
+    if len(slugs) != len(set(slugs)):
+        raise SystemExit("insights: two approved articles share a slug")
+    return sorted(out, key=lambda a: (a["date"], a["slug"]), reverse=True)
+
+
+def nice_date(d):
+    return f"{d.day} {d.strftime('%B %Y')}"
+
+
+def article_html(body):
+    """Body markdown: `## ` headings, paragraphs, `- ` lists, tables (same renderer as the pages)."""
+    out, chunk = [], []
+    for line in body.splitlines():
+        if line.startswith("## "):
+            out.append(blocks(chunk)); chunk = []
+            out.append(f'<h2 id="{slugify(line[3:])}">{html.escape(line[3:].strip())}</h2>')
+        elif line.startswith("# "):
+            continue  # the title comes from front matter
+        else:
+            chunk.append(line)
+    out.append(blocks(chunk))
+    return "\n".join(x for x in out if x)
+
+
+def insights_json_ld(url, name, description, crumbs, article=None):
+    graph = [
+        {"@type": "Organization", "@id": f"{SITE}/#organization", "name": "AOE Engineering", "url": f"{SITE}/",
+         "logo": f"{SITE}/assets/brand/aoe-logo.png"},
+        {"@type": "BreadcrumbList", "@id": url + "#breadcrumb", "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(crumbs)]},
+    ]
+    if article:
+        a = article
+        graph.append({"@type": "Article", "@id": url + "#article", "headline": a["title"], "description": a["description"],
+                      "datePublished": a["date"].isoformat(), "dateModified": (a.get("updated") or a["date"]).isoformat(),
+                      "inLanguage": "en-GB", "mainEntityOfPage": url, "image": OG_IMAGE,
+                      "author": {"@id": f"{SITE}/#organization"} if not a.get("author") or a["author"] == "AOE Engineering"
+                      else {"@type": "Person", "name": a["author"]},
+                      "publisher": {"@id": f"{SITE}/#organization"}})
+    else:
+        graph.append({"@type": "CollectionPage", "@id": url + "#webpage", "url": url, "name": name,
+                      "description": description, "inLanguage": "en-GB", "breadcrumb": {"@id": url + "#breadcrumb"}})
+    body = json.dumps({"@context": "https://schema.org", "@graph": graph}, indent=2, ensure_ascii=False).replace("</", "<\\/")
+    return '\n  <script type="application/ld+json">\n' + body + "\n  </script>"
+
+
+FEED_LINK = f'\n  <link rel="alternate" type="application/rss+xml" title="AOE Engineering Insights" href="{SITE}/insights/feed.xml">'
+
+
+def build_insights(articles):
+    import shutil
+    out_dir = ROOT / "site/insights"
+    if out_dir.exists():
+        shutil.rmtree(out_dir)  # generated output only; rebuilt from content/insights every time
+    if not articles:
+        return []
+    header, footer = shell("insights")
+    index_url = f"{SITE}/insights/"
+    # Article pages
+    for a in articles:
+        url = f"{index_url}{a['slug']}/"
+        title = f"{a['title']} | AOE Engineering"
+        crumbs = [("Home", f"{SITE}/"), (INSIGHTS_LABEL, index_url), (a["title"], url)]
+        byline = f'<p class="article-meta"><time datetime="{a["date"].isoformat()}">{nice_date(a["date"])}</time>'
+        if a.get("author"):
+            byline += f" · {html.escape(a['author'])}"
+        byline += "</p>"
+        body = f'''<main class="page-main" id="main" tabindex="-1">
+{page_hero("insights", a["title"], byline + f"<p>{html.escape(a['description'])}</p>")}
+  <section class="home-section prose-section"><div class="container prose"><article>{article_html(a["body"])}</article>
+  <p class="article-back"><a href="/insights/">Back to {INSIGHTS_LABEL}</a></p></div></section>
+</main>'''
+        doc = head(title, a["description"], f"insights/{a['slug']}", insights_json_ld(url, a["title"], a["description"], crumbs, a) + FEED_LINK)
+        doc = doc.replace('<meta property="og:type" content="website">', '<meta property="og:type" content="article">')
+        target = out_dir / a["slug"] / "index.html"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        a_header, a_footer = shell(f"insights/{a['slug']}")
+        target.write_text(doc + a_header + "\n\n" + body + "\n" + a_footer + "\n\n</body>\n</html>\n")
+    # Index page
+    items = "".join(
+        f'<li class="insight-item"><h2><a href="/insights/{a["slug"]}/">{html.escape(a["title"])}</a></h2>'
+        f'<p class="article-meta"><time datetime="{a["date"].isoformat()}">{nice_date(a["date"])}</time></p>'
+        f'<p>{html.escape(a["description"])}</p></li>' for a in articles)
+    body = f'''<main class="page-main" id="main" tabindex="-1">
+{page_hero("insights", INSIGHTS_LABEL, INSIGHTS_INTRO)}
+  <section class="home-section prose-section"><div class="container prose"><ul class="insight-list">{items}</ul></div></section>
+</main>'''
+    crumbs = [("Home", f"{SITE}/"), (INSIGHTS_LABEL, index_url)]
+    doc = head(INSIGHTS_TITLE, INSIGHTS_DESC, "insights", insights_json_ld(index_url, INSIGHTS_LABEL, INSIGHTS_DESC, crumbs) + FEED_LINK)
+    (out_dir / "index.html").write_text(doc + header + "\n\n" + body + "\n" + footer + "\n\n</body>\n</html>\n")
+    # RSS 2.0
+    def rfc822(d):
+        return format_datetime(datetime(d.year, d.month, d.day, 9, 0, tzinfo=timezone.utc))
+    esc = lambda t: html.escape(t, quote=False)
+    entries = "".join(
+        f"    <item>\n      <title>{esc(a['title'])}</title>\n      <link>{index_url}{a['slug']}/</link>\n"
+        f"      <guid isPermaLink=\"true\">{index_url}{a['slug']}/</guid>\n      <pubDate>{rfc822(a['date'])}</pubDate>\n"
+        f"      <description>{esc(a['description'])}</description>\n    </item>\n" for a in articles)
+    feed = ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n  <channel>\n'
+            f"    <title>AOE Engineering Insights</title>\n    <link>{index_url}</link>\n    <description>{esc(INSIGHTS_DESC)}</description>\n"
+            f"    <language>en-gb</language>\n    <lastBuildDate>{rfc822(articles[0]['date'])}</lastBuildDate>\n"
+            f'    <atom:link href="{index_url}feed.xml" rel="self" type="application/rss+xml"/>\n{entries}  </channel>\n</rss>\n')
+    (out_dir / "feed.xml").write_text(feed)
+    return [("insights", articles[0]["date"])] + [(f"insights/{a['slug']}", a.get("updated") or a["date"]) for a in articles]
+
+
 if __name__ == "__main__":
+    ARTICLES = approved_articles()
+    HAS_INSIGHTS = bool(ARTICLES)
     for slug in BUILD:
         build(slug)
     build_privacy()
@@ -442,10 +608,13 @@ if __name__ == "__main__":
                  f'<p>We\'ll get back to you soon. If it\'s urgent, email {MAIL}.</p><a class="home-button" href="/">Back to home</a>',
                  "Enquiry sent.", "contact/thanks/index.html")
     refresh_home()
+    insight_urls = build_insights(ARTICLES)
     pages = [""] + BUILD
     urls = "".join(f"  <url><loc>{SITE}/{p + '/' if p else ''}</loc></url>\n" for p in pages)
+    urls += "".join(f"  <url><loc>{SITE}/{p}/</loc><lastmod>{d.isoformat()}</lastmod></url>\n" for p, d in insight_urls)
     (ROOT / "site/sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
     (ROOT / "site/robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
-    print("built:", ", ".join(BUILD + ["privacy", "404", "contact/thanks", "sitemap.xml", "robots.txt"]))
+    print("built:", ", ".join(BUILD + ["privacy", "404", "contact/thanks", "sitemap.xml", "robots.txt"]),
+          f"· insights: {len(ARTICLES)} approved article(s)")
     import subprocess
     subprocess.run([sys.executable, str(ROOT / "scripts/csp.py")], check=True)
