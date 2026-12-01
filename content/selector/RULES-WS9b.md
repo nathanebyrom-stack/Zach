@@ -33,7 +33,7 @@ A model's peak capacity may only apply close in, so passing on peak capacity and
 | I8 | Headroom restricted | Yes / No | one option | Yes | CHECK |
 | I9 | Centre of gravity | Known, centred · Off-centre · Unknown | one option | Yes | CHECK |
 
-**Number parsing (I1–I4).** Trim spaces. Accept digits with at most one full stop as the decimal point (`2.1`, `365`, `0.5`). Reject commas (`2,1` and `1,000`: the error is COMMA), signs other than a leading minus (a minus is parsed, then fails the range check), letters, exponents, `NaN`, `Infinity` and blank. Metres convert to millimetres as `round(m × 1000)` to match the published mm (selector-data.json `other.*_mm_as_published`).
+**Number parsing (I1–I4).** Trim spaces. Accept digits with at most one full stop as the decimal point (`2.1`, `365`, `0.5`). Reject commas (`2,1` and `1,000`: the error is COMMA), signs other than a leading minus (a minus is parsed, then fails the range check), letters, exponents, `NaN`, `Infinity` and blank. Metres convert to millimetres as `round(m × 1000)`, rounding halves up to match the published mm (selector-data.json `other.*_mm_as_published`).
 
 **Proposed parameters (Nathan to set; not facts):**
 - `INPUT_MAX_KG` = 50,000 kg. Above this the entry is treated as a typo (CHECK, TOO_LARGE). Anything between the range maximum and this cap is a real but heavy load, so it goes to SPECIALIST (OVERLOAD).
@@ -48,7 +48,7 @@ Fields used, per model: `capacity_kg`, `other.radius_mm_as_published`, `other.ve
 1. **Screening mass** `M = load + tooling`. If tooling is "Unknown", `M = load`, which is a **lower bound only**. Unknown tooling is never taken as zero: it adds flag TOOLING_UNKNOWN, which makes the result at best CONDITIONAL. Customers are told the list may shrink.
 2. **Range limits** are calculated from the data at run time, not hard-coded: `MAX_CAP` = the highest `capacity_kg` (today 1,000 kg, ATISmirus 800); `MAX_R` = the highest published radius (today 5,000 mm, ATISacer 150); `MAX_V` = the highest published stroke (today 2,250 mm).
 3. **Candidate pool** = models with published radius **and** stroke. ATISlinear (both null) is never in the candidate list. It goes in the Linear panel (§6).
-4. A model **passes** when all three of these hold: `capacity_kg ≥ M`; `radius_mm ≥ R` (skipped if radius is unknown); `stroke_mm ≥ V` (skipped if travel is unknown). Being exactly at the limit counts as a pass, with NEAR_LIMIT.
+4. A model **passes** when all three of these hold: `capacity_kg ≥ M`; `radius_mm ≥ R` (skipped if radius is unknown); `stroke_mm ≥ V` (skipped if travel is unknown). Being exactly at the limit counts as a pass; NEAR_LIMIT is set only by the rule below.
 5. **No interpolation.** No capacity-at-radius figure is calculated, shown or implied. The unsourced Handover figures ("radius m", "capacity at max radius") are not used (REPORT-WS9a).
 6. Every family is screened the same way. In the V2 prototype Acer and Ferax went to technical review. Here every candidate is "for specialist review" anyway, so treating them separately adds nothing (open question Q2).
 
@@ -93,7 +93,7 @@ All reasons that apply are listed, not just the first.
 Order of precedence: **CHECK → SPECIALIST → CONDITIONAL → CANDIDATES**.
 
 1. **CHECK** — any input invalid (§2). No screening runs. Field errors are shown on the fields.
-2. **SPECIALIST** — any specialist reason applies. No candidates are shown. The reasons are listed, then the consultation CTA. The Linear panel may still show (§6).
+2. **SPECIALIST** — any specialist reason applies. No candidates are shown. The reasons are listed, then the consultation CTA. The Linear panel shows when §6 holds.
 3. **CONDITIONAL** — at least one model passes and at least one input flag is set. Candidates are shown under the conditional label, with every flag listed above the list.
 4. **CANDIDATES** — at least one model passes and no input flags are set. Candidates are shown under the specialist-review label.
 5. **LEADING** (V2 "Leading options", max 2) — **disabled**. It needs load curves and Nathan's approval. If it is ever switched on, it still carries "a specialist confirms".
@@ -119,8 +119,8 @@ Humanized (Dave Ogden profile), then slop-gated: 5/5 clean. Never "suitable", ne
 |---|---|
 | CANDIDATES label | Candidates for specialist review |
 | CANDIDATES message | On published capacity, radius and stroke, these are worth a closer look. But the published capacity is a maximum, not the capacity at your radius. A specialist has to check your job before anything is decided. |
-| CONDITIONAL label | Candidates, with details missing |
-| CONDITIONAL message | These models could be worth a look, but we're missing some details. Treat the list as a starting point until we have them. |
+| CONDITIONAL label | Candidates for specialist review, with details missing |
+| CONDITIONAL message | These models could be worth a look, but we're missing some details. Treat the list as a starting point. A specialist has to check your job before anything is decided. |
 | SPECIALIST label | Specialist consultation |
 | SPECIALIST message | This one needs a proper conversation, not a selector. Book a free consultation and we'll go through it with you. |
 | CHECK label | Check your inputs |
@@ -136,7 +136,7 @@ Humanized (Dave Ogden profile), then slop-gated: 5/5 clean. Never "suitable", ne
 | TOOLING_UNKNOWN | Tooling weight unknown. The tooling adds to the load, so this list may get shorter once we know it. |
 | COG_UNKNOWN | Centre of gravity unknown. Where the weight sits matters, and we can't check it here. |
 | COG_OFF_CENTRE | Off-centre load. How it sits on the tooling needs checking. |
-| RADIUS_UNKNOWN | Radius unknown. We've only checked capacity. |
+| RADIUS_UNKNOWN | Radius unknown. We haven't checked reach. |
 | TRAVEL_UNKNOWN | Vertical travel unknown. We haven't checked stroke. |
 | HEADROOM | Restricted headroom. We'd need to check the height you've got. |
 | MOVE_ROTATE | Rotating the load isn't covered by the published figures. That needs confirming. |
