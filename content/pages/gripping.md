@@ -20,7 +20,7 @@ Image: bushings-pneumatic | ATISmirus 100 on a floor column, its tilting pneumat
 
 ## Section: Magnets
 Permanent magnets for steel sheets, plates and tubes. ATIS says they leave no mark on the surface.
-Image: coil-magnet | ATIS rigid-arm manipulator with a double pneumatic magnet holding a roll of metal strip
+Image: coil-magnet | ATIS rigid-arm manipulator with a double magnet holding a roll of metal strip
 
 ## Section: Integrated forks
 Pallets and boxes. Sheets. Big, bulky components. The forks can be made to the size you need.
@@ -69,7 +69,7 @@ Button: Book a free consultation
 | Vacuum: glass, marble, wood, metal; tilt 180°, rotate 360° | G-10, G-11 |
 | ATISmirus 200 VT windows; adjustable cups; safety valves | I-01, I-06, I-07 |
 | Large glass panes, panels, metal sheets, bags and sacks | J-11, K-06, J-23 |
-| Photo caption: ATIS rigid-arm manipulator with double pneumatic magnet, roll of metal strip | P-03 |
+| Photo caption: ATIS rigid-arm manipulator with double magnet, roll of metal strip | P-03 |
 | Photo caption: ATISmirus 100 with suction cups, metal door | P-04 |
 | UK agent for ATIS | A-05 |
 | Contact | D-02 |

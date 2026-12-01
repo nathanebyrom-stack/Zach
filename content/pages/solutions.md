@@ -18,7 +18,7 @@ Image: sheets-mirus300 | ATISmirus 300 with adjustable suction cups on telescopi
 
 ## Section: Steel plates, tubes and profiles
 Ferrous loads held on magnetic gripping tools.
-Image: coil-magnet | ATIS rigid-arm manipulator with a double pneumatic magnet holding a roll of metal strip
+Image: coil-magnet | ATIS rigid-arm manipulator with a double magnet holding a roll of metal strip
 
 ## Section: Cardboard boxes
 Palletising and depalletising at the end of the line, where the cycles are high. An ATISmirus 200 with multiple suction cups moves taped boxes three at a time from a roller conveyor onto a pallet.
@@ -76,5 +76,5 @@ Button: Book a free consultation
 | Photo captions: ATISmirus 300 with suction cups, window frame | P-01 |
 | Photo captions: ATISmirus 300 with pneumatic clamp, drum by its rim | P-05 |
 | Photo captions: ATISacer 150 double-rope with pneumatic gripper, sack | P-07 |
-| Photo captions: ATIS rigid-arm manipulator with double pneumatic magnet, roll of metal strip (shown under ferrous loads) | P-03 |
+| Photo captions: ATIS rigid-arm manipulator with double magnet, roll of metal strip (shown under ferrous loads) | P-03 |
 | Contact | D-02 |

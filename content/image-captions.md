@@ -8,7 +8,7 @@ Words: Zach (humanize with the Dave Ogden profile, then slop-gate 5/5), 30 Nov 2
 | boilers-forks | ATISmirus 200 rigid-arm manipulator on a self-supporting column, lifting a boiler on covered forks | ATISmirus 200 with covered forks, lifting a boiler. Photo: ATIS. |
 | boxes-mirus200 | ATISmirus 200 VT on a floor column, its suction cups holding several taped cardboard boxes | ATISmirus 200 VT with a multi-box suction-cup frame. Photo: ATIS. |
 | bushings-pneumatic | ATISmirus 100 on a floor column, its tilting pneumatic gripper holding a bushing | ATISmirus 100 with a tilting pneumatic gripper for bushings. Photo: ATIS. |
-| coil-magnet | ATIS rigid-arm manipulator with a double pneumatic magnet holding a roll of metal strip | ATIS rigid-arm manipulator with a double pneumatic magnet, lifting a roll of metal strip. Photo: ATIS. |
+| coil-magnet | ATIS rigid-arm manipulator with a double magnet holding a roll of metal strip | ATIS rigid-arm manipulator with a double magnet, lifting a roll of metal strip. Photo: ATIS. |
 | doors-vacuum | ATISmirus 100 rigid-arm manipulator with a suction-cup frame under a metal door | ATISmirus 100 with suction cups, lifting a metal door. Photo: ATIS. |
 | drums-mirus300 | ATISmirus 300 rigid-arm manipulator with a pneumatic clamp gripping the rim of a lubricant drum | ATISmirus 300 with a pneumatic clamp, lifting a drum by its rim. Photo: ATIS. |
 | drums-tipper | ATISmirus 100 tipping gripper holding a stainless steel beer keg in its cradle | ATISmirus 100 with a tipping gripper for kegs. Photo: ATIS. |

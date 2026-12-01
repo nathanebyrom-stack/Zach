@@ -13,7 +13,7 @@ We also design and build bespoke automotive manipulators ourselves.
 ## Section: Windows & Doors
 Glass is heavy and it breaks. Frames are long and they flex. ATIS has set-ups for glass panes, window frames, doors and gates, packaged doors and armoured doors.
 
-The ATISmirus 200 VT is a good example. It takes a window out of its container and puts it down on a forklift. The suction cups adjust for size and thickness, and safety valves keep hold if the vacuum drops. The photo below is a different ATIS set-up: an ATISmirus 300 lifting window frames.
+The ATISmirus 200 VT is a good example. It takes a window out of its container and puts it down on a forklift. The suction cups adjust for size and thickness, and safety valves keep hold if the vacuum drops. The photo shows a different ATIS set-up: an ATISmirus 300 lifting window frames.
 Image: frames-windows | ATISmirus 300 rigid-arm manipulator with suction cups holding a glazed PVC window frame
 
 ## Section: Food & Beverage
