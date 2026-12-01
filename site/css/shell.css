@@ -100,7 +100,7 @@ p { margin: var(--space-0) var(--space-0) var(--space-5); }
 .site-footer nav .nav-list a { padding-inline: 0; color: var(--color-muted); font-size: 0.95rem; }
 .site-footer nav .nav-list a::after { left: 0; right: auto; width: 100%; }
 .site-footer nav .nav-list a:hover, .site-footer nav .nav-list a[aria-current="page"] { color: var(--color-text); }
-.site-footer nav .contact-link { justify-content: flex-start; background: none; box-shadow: none; padding-inline: 0; }
+.site-footer nav .contact-link { justify-content: flex-start; background: none; box-shadow: none; padding-inline: 0; margin-left: 0; }
 .site-footer nav .contact-link:hover { background: none; box-shadow: none; }
 .site-footer nav > a { display: inline-flex; align-items: center; min-height: var(--target-size); color: var(--color-muted); font-size: var(--text-small); }
 .footer-contact { color: var(--color-muted); overflow-wrap: anywhere; font-size: 0.95rem; border-top: var(--border-width) solid var(--color-line); padding-top: var(--space-6); }

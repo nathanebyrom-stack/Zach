@@ -1,5 +1,5 @@
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-OoVFmTdbZOd2yfursWQ1AZ7BwW4BmYxgJrCYaaQgYUE=' 'sha256-e9YcaUpv4hHLQTlhakwyXMZy9T+HFuAGKkTFh8S1qq0='; style-src 'self' 'sha256-hr4ie+9JDUil7BSrrUFVSwCr0zaT49SM3iNqilXgQb0='; img-src 'self'; font-src 'self'; media-src 'self'; connect-src 'self'; manifest-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-OoVFmTdbZOd2yfursWQ1AZ7BwW4BmYxgJrCYaaQgYUE=' 'sha256-e9YcaUpv4hHLQTlhakwyXMZy9T+HFuAGKkTFh8S1qq0='; style-src 'self' 'sha256-8Paz9gkg/pvvyZGiz8IkVr6BCinJzQSmtiLwxAEqctg='; img-src 'self'; font-src 'self'; media-src 'self'; connect-src 'self'; manifest-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
