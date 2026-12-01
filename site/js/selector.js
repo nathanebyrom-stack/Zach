@@ -182,6 +182,7 @@
   }
 
   if (prefill) document.getElementById('sel-prefill-button').addEventListener('click', function () {
+    clearTimeout(timer); run(false);  // Quinn Q-1: copy the answers as they are now, not as of the last debounce
     if (!last) return;
     try { sessionStorage.setItem(KEY, last); } catch (e) { /* storage blocked: go to the form anyway */ }
     window.location.href = '/contact/#consultation';
