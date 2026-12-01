@@ -70,6 +70,8 @@ main:focus-visible { outline: none; box-shadow: none; }
 .theme-switch button[aria-pressed="true"] { color: #fff; background: rgb(0 67 254 / 30%); border-color: var(--color-accent-hi); }
 .theme-switch svg { width: 1.125rem; height: 1.125rem; }
 @media (max-width: 47.99rem) { .theme-switch button[aria-pressed="true"] { display: none; } }
+/* Smallest phones (320–359px): the brand + switch + Menu row needs 354px, so tighten it (Quinn F-1). */
+@media (max-width: 22.49rem) { .header-inner { gap: var(--space-2); } .brand img { width: 7.5rem; } }
 .menu-toggle::before { content: ""; width: 1rem; height: 7px; border-block: 2px solid currentColor; transition: transform 0.3s var(--ease-out); }
 .menu-toggle[aria-expanded="true"]::before { transform: scaleY(0.4); }
 

@@ -11,6 +11,7 @@
   if (!group) return;
   var buttons = Array.prototype.slice.call(group.querySelectorAll('button[data-theme-set]'));
   var os = window.matchMedia('(prefers-color-scheme: light)');
+  var picked = false; // a click this page view counts as a choice even if storage is blocked (Quinn Q-1)
 
   function stored() {
     try { var t = localStorage.getItem(KEY); return t === 'light' || t === 'dark' ? t : null; } catch (e) { return null; }
@@ -25,6 +26,7 @@
   buttons.forEach(function (b) {
     b.addEventListener('click', function () {
       var t = b.getAttribute('data-theme-set');
+      picked = true;
       apply(t);
       try { localStorage.setItem(KEY, t); } catch (e) { /* storage blocked: the choice lasts for this page only */ }
       // Narrow screens hide the pressed button; hand focus to the one that replaced it.
@@ -35,7 +37,7 @@
     });
   });
 
-  function onOs() { if (!stored()) apply(os.matches ? 'light' : 'dark'); }
+  function onOs() { if (!picked && !stored()) apply(os.matches ? 'light' : 'dark'); }
   if (os.addEventListener) os.addEventListener('change', onOs); else if (os.addListener) os.addListener(onOs);
   if (!root.hasAttribute('data-theme')) apply(stored() || (os.matches ? 'light' : 'dark'));
   sync();

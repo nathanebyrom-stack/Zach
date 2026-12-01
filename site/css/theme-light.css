@@ -71,3 +71,8 @@
 /* Framed photos on light (Iris, T2.2): a firmer hairline, a soft shadow instead of the dark glow. */
 :root[data-theme="light"] .figure-photo::before { background: none; }
 :root[data-theme="light"] .figure-photo img { border-color: rgb(11 21 36 / 30%); box-shadow: 0 0 0 1px rgb(11 21 36 / 6%), 0 14px 34px -18px rgb(11 21 36 / 45%); filter: none; }
+
+/* Selector page: its banner starts below the header, so the see-through header would sit on the light body (Quinn F-2). */
+:root[data-theme="light"] body:has(.sel-banner) .site-header:not(.is-scrolled) { background: rgb(6 10 17 / 86%); }
+/* Form field borders at 3:1 against white (WCAG 1.4.11, Quinn Q-3). */
+:root[data-theme="light"] :is(.field input, .field textarea, .sel-form input[type="text"], .sel-form input[type="number"], .upload-group) { border-color: rgb(11 21 36 / 55%); }
