@@ -5,6 +5,7 @@ Home (site/index.html) is hand-built and is not touched. Only these sections are
 `## Alt text` and `## Claims` are for the record and never reach the page.
 """
 from pathlib import Path
+import sys
 import html
 import json
 import re
@@ -446,3 +447,5 @@ if __name__ == "__main__":
     (ROOT / "site/sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
     (ROOT / "site/robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
     print("built:", ", ".join(BUILD + ["privacy", "404", "contact/thanks", "sitemap.xml", "robots.txt"]))
+    import subprocess
+    subprocess.run([sys.executable, str(ROOT / "scripts/csp.py")], check=True)
