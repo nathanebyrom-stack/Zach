@@ -8,21 +8,24 @@
   var max = Number(group.getAttribute("data-max-bytes")) || 7340032;
   var inputs = group.querySelectorAll('input[type="file"]');
   var okType = /\.(jpe?g|png|pdf)$/i;
+  var okMime = /^(image\/(jpeg|png)|application\/pdf)$/;
 
   function problem() {
-    var total = 0;
+    var total = 0, first = null;
     for (var i = 0; i < inputs.length; i++) {
       var f = inputs[i].files && inputs[i].files[0];
       if (!f) continue;
-      if (!okType.test(f.name)) return { msg: group.getAttribute("data-error-type"), el: inputs[i] };
+      if (!first) first = inputs[i];
+      if (!okType.test(f.name) || (f.type && !okMime.test(f.type))) return { msg: group.getAttribute("data-error-type"), el: inputs[i] };
       total += f.size;
     }
-    if (total > max) return { msg: group.getAttribute("data-error-size"), el: inputs[0] };
+    if (total > max) return { msg: group.getAttribute("data-error-size"), el: first };
     return null;
   }
   function show(p) {
-    out.textContent = p ? p.msg : "";
+    out.textContent = "";
     out.hidden = !p;
+    if (p) setTimeout(function () { out.textContent = p.msg; }, 50); // re-announce a repeated error
     for (var i = 0; i < inputs.length; i++) inputs[i].setAttribute("aria-invalid", p && p.el === inputs[i] ? "true" : "false");
   }
   for (var i = 0; i < inputs.length; i++) inputs[i].addEventListener("change", function () { show(problem()); });

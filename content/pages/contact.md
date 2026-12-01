@@ -11,7 +11,7 @@ Fill in the form below or email us. Tell us what you're lifting and where, and w
 Tell us what you need to lift or move, what it weighs and how often it happens. A photo helps. We'll come back to you and talk it through, and it won't cost you anything.
 
 If it isn't worth automating, we'll tell you that too.
-Fields: Name, Company, Email, Phone (optional), What do you need to lift or move?, Approx. weight (optional), Free consultation tick-box; uploads held until Legal's wording
+Fields: Name, Company, Email, Phone (optional), What do you need to lift or move?, Approx. weight (kg) (optional), Free consultation tick-box; uploads held until Legal's wording
 Button: Send
 Note under form: We'll only use your details to reply to your enquiry. See our privacy policy.
 

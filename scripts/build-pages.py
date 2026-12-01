@@ -295,7 +295,7 @@ def contact_form():
   <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
   <div class="field"><label for="f-phone">Phone <span>(optional)</span></label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
   <div class="field field-wide"><label for="f-load">What do you need to lift or move?</label><textarea id="f-load" name="message" rows="5" required></textarea></div>
-  <div class="field"><label for="f-weight">{e(w["weight_label"])} <span>(optional)</span></label><input id="f-weight" name="weight-kg" inputmode="decimal" autocomplete="off" aria-describedby="f-weight-hint"><p class="form-note" id="f-weight-hint">{e(w["weight_hint"])}</p></div>''' + upload_fields(w) + f'''
+  <div class="field field-wide"><label for="f-weight">{e(w["weight_label"])} <span>(optional)</span></label><input id="f-weight" name="weight-kg" inputmode="decimal" autocomplete="off" aria-describedby="f-weight-hint"><p class="form-note" id="f-weight-hint">{e(w["weight_hint"])}</p></div>''' + upload_fields(w) + f'''
   <div class="field-wide field-check"><input id="f-consult" name="consultation" type="checkbox" value="Yes"><label for="f-consult">{e(w["consult_label"])}</label></div>
   <button class="home-button" type="submit">Send</button>
   <p class="form-note">We'll only use your details to reply to your enquiry. See our <a href="/privacy/">privacy policy</a>.</p>

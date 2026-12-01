@@ -10,6 +10,6 @@ Contact form words for /contact/ (T5.1). Written by Zach, 2026-12-01. Humanize (
 | upload_label_1 | File 1 |
 | upload_label_2 | File 2 |
 | upload_label_3 | File 3 |
-| upload_error_type | That file isn't a JPG, PNG or PDF. Try another. |
+| upload_error_type | One of your files isn't a JPG, PNG or PDF. Please swap it for one that is. |
 | upload_error_size | Your files add up to more than 7 MB. Take one out or send smaller ones. |
 | upload_warning | PENDING-REMMI |
