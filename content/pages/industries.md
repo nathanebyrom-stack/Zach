@@ -22,10 +22,10 @@ Image: kegs-in-situ | ATISmirus 100 with a drum tipper next to pallets of kegs
 We supply and install lifting equipment for the defence industry. Our work includes process equipment for military and civil aerospace.
 
 ## Section: Not your industry?
-Moving heavy, awkward or fragile loads isn't limited to four industries. If you've got a handling problem, call us.
+Moving heavy, awkward or fragile loads isn't limited to four industries. If you've got a handling problem, tell us about it.
 
 ## CTA
-Call us on 07771 873177.
+Book a free consultation and tell us about the lift.
 
 Or email davidogden@aoeengineering.com.
 

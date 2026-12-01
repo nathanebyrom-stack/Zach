@@ -36,7 +36,6 @@ INDUSTRY_PANELS = [  # (section heading, anchor, image or None, panel class)
     ("Food & Beverage", "food-beverage", "kegs-in-situ", "ind-food"),
     ("Defence", "defence", None, "ind-defence"),
 ]
-TEL = '<a href="tel:07771873177">07771 873177</a>'
 MAIL = '<a href="mailto:davidogden@aoeengineering.com">davidogden@aoeengineering.com</a>'
 
 
@@ -62,7 +61,7 @@ def navigation(current):
 
 def inline(text):
     text = html.escape(text, quote=False)
-    text = text.replace("07771 873177", TEL).replace("davidogden@aoeengineering.com", MAIL)
+    text = text.replace("davidogden@aoeengineering.com", MAIL)
     return re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
 
 
@@ -375,7 +374,7 @@ if __name__ == "__main__":
                  '<p>Try the menu above, or head back to the home page.</p><a class="home-button" href="/">Back to home</a>',
                  "Page not found.", "404.html")
     build_simple("contact/thanks", "Thanks | AOE Engineering", "Thanks. We've got your message.",
-                 f'<p>We\'ll get back to you soon. If it\'s urgent, call us on {TEL}.</p><a class="home-button" href="/">Back to home</a>',
+                 f'<p>We\'ll get back to you soon. If it\'s urgent, email {MAIL}.</p><a class="home-button" href="/">Back to home</a>',
                  "Enquiry sent.", "contact/thanks/index.html")
     refresh_home()
     pages = [""] + BUILD

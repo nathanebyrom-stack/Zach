@@ -44,7 +44,7 @@ Image: bushings-pneumatic | ATISmirus 100 with a tilting pneumatic gripper for b
 Not always. Automation isn't right for every company, and we'll tell you if it isn't right for yours. Where it would make a serious difference, we'll show you the options and which one gives the best return.
 
 ## CTA
-Got a load that's hard to handle? Call 07771 873177.
+Got a load that's hard to handle? Tell us about it.
 
 Or email davidogden@aoeengineering.com.
 

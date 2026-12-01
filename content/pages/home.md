@@ -16,7 +16,7 @@ We supply the equipment, fit it, adapt your workshop and service it afterwards. 
 Design. Supply. Fit. Service.
 And if your workshop needs changing to take the new kit, we do that too.
 
-Button: Call 07771 873177
+Button: Send us a message
 
 ## Section: What we do
 Heavy, awkward or easy to damage? That's the kind of load we deal with. AOE Engineering supplies the lifting equipment and takes repetitive handling off your people.
@@ -76,16 +76,15 @@ For equipment we supply, we'll put together a support package to suit you: sched
 Button: See services
 
 ## CTA
-Got a load that's hard to handle? Just call us on 07771 873177.
+Got a load that's hard to handle? Tell us about it.
 
 Or email davidogden@aoeengineering.com.
 
-Button: Call 07771 873177
+Button: Send us a message
 
 ## Section: Footer details
 <!-- Shared footer, exactly as Dave Ogden's email footer (Nathan, 17 Oct evening, item 7). Carla: same on every page. -->
 AOE Engineering Ltd, Dorney House, 46-48a High Street, Burnham, Berkshire, SL1 7JP
-T: 07771 873177
 E: davidogden@aoeengineering.com
 W: www.aoeengineering.com
 Registered in England. Registered number: 6716033
@@ -131,7 +130,6 @@ Registered in England. Registered number: 6716033
 | Defence: past work includes military and civil aerospace process equipment; not confidential | J-31, C-09, J-33 |
 | Services all makes of manipulators and lifting equipment | B-11 |
 | Support packages tailored to the customer: scheduled maintenance, statutory inspections, training | B-08, B-09 |
-| Phone 07771 873177 | D-01 |
 | Email davidogden@aoeengineering.com | D-02 |
 | Address | D-03 |
 | Website | D-07 |

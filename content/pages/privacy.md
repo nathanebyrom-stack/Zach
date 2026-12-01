@@ -3,7 +3,7 @@
 DRAFT: standard UK GDPR template. Nathan/Dave to confirm before go-live. Not legal advice.
 
 ## Who we are
-AOE Engineering Ltd, Dorney House, 46-48a High Street, Burnham, Berkshire, SL1 7JP. Registered in England. Registered number: 6716033. Contact: davidogden@aoeengineering.com, 07771 873177.
+AOE Engineering Ltd, Dorney House, 46-48a High Street, Burnham, Berkshire, SL1 7JP. Registered in England. Registered number: 6716033. Contact: davidogden@aoeengineering.com.
 
 ## What we collect
 If you use our contact form or email us, we collect what you send: your name, company, email address, phone number and the details of your enquiry.

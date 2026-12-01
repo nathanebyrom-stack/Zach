@@ -40,7 +40,7 @@ The ATISmirus 200 VT uses them for windows: the cups adjust for different sizes 
 Image: doors-vacuum | ATISmirus 100 with a vacuum-cup frame lifting a metal door
 
 ## CTA
-Tell us what you're lifting and we'll tell you what should hold it. Call 07771 873177.
+Tell us what you're lifting and we'll tell you what should hold it. Book a free consultation.
 
 Or email davidogden@aoeengineering.com.
 
