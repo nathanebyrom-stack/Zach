@@ -11,3 +11,6 @@
 
 /assets/*
   Cache-Control: public, max-age=604800
+
+/manipulators/selector/*
+  X-Robots-Tag: noindex, nofollow
