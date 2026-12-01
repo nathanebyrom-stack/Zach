@@ -84,7 +84,7 @@ THEME_HEAD = ("<!-- theme:start (scripts/build-pages.py) --><script>(function ()
               "document.documentElement.setAttribute('data-theme', t); })();</script>\n  <script src=\"/js/theme.js\" defer></script><!-- theme:end -->")
 SUN = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.5v2.2M10 16.3v2.2M1.5 10h2.2M16.3 10h2.2M4 4l1.6 1.6M14.4 14.4 16 16M4 16l1.6-1.6M14.4 5.6 16 4"/></svg>'
 MOON = '<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.6 2.2a7.9 7.9 0 1 0 5.2 12.6A6.6 6.6 0 0 1 12.6 2.2z"/></svg>'
-THEME_LABELS = {"group": "Colour theme", "dark": "Dark", "light": "Light"}  # Zach's words (WS7a)
+THEME_LABELS = {"group": "Colour theme", "dark": "Dark theme", "light": "Light theme"}  # Zach's words (WS7a, 1 Dec)
 THEME_SWITCH = ('<!-- theme-switch:start --><div class="theme-switch" role="group" aria-label="' + THEME_LABELS["group"] + '">'
                 '<button type="button" data-theme-set="dark" aria-pressed="false" aria-label="' + THEME_LABELS["dark"] + '">' + MOON + '</button>'
                 '<button type="button" data-theme-set="light" aria-pressed="false" aria-label="' + THEME_LABELS["light"] + '">' + SUN + '</button>'
