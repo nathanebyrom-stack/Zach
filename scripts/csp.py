@@ -29,17 +29,17 @@ def sha(text):
 def collect():
     scripts, styles = set(), set()
     for page in sorted(SITE.rglob("*.html")):
-        doc = page.read_text(encoding="utf-8")
+        doc = page.open(encoding="utf-8", newline="").read()  # hash the bytes as served (no CRLF folding)
         for attrs, body in re.findall(r"<script([^>]*)>(.*?)</script>", doc, re.S):
-            if "src=" in attrs:
+            if re.search(r"(?:^|\s)src\s*=", attrs):
                 continue
-            kind = re.search(r'type="([^"]+)"', attrs)
+            kind = re.search(r'(?:^|\s)type\s*=\s*["\']?([^"\'\s>]+)', attrs)
             if kind and kind.group(1) in DATA_TYPES:
                 continue
             scripts.add(sha(body))
         for body in re.findall(r"<style[^>]*>(.*?)</style>", doc, re.S):
             styles.add(sha(body))
-        if re.search(r"\sstyle=\"", doc) or re.search(r"\son[a-z]+=\"", doc):
+        if re.search(r"<[a-zA-Z][^>]*\s(?:style|on[a-z]+)\s*=", doc):
             sys.exit(f"csp.py: {page.relative_to(ROOT)} has an inline style= or on*= attribute; move it to CSS/JS")
     return sorted(scripts), sorted(styles)
 
