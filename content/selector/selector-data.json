@@ -1,0 +1,215 @@
+{
+  "version": "0.1.0 (WS9a, 2026-12-01)",
+  "status": "provisional — values sourced, rules not yet written; not for publication until Nathan signs off",
+  "caveat": "A guide only, not a final specification. Speak to a consultant.",
+  "units_note": "Radius and stroke published in mm; _m fields are exact mm/1000 conversions, no rounding. Capacities are 'Max capacity' as published.",
+  "source_snapshot": "atis-catalogue.html, scraped from atismanipolatori.com, 'Catalogue updated October 2026'",
+  "families": [
+    {
+      "id": "mirus",
+      "name": "ATISmirus",
+      "range_type": "Rigid arm, pneumatic",
+      "source_url": "https://www.atismanipolatori.com/en/industrial-manipulators/atismirus/",
+      "models": [
+        {
+          "model": "ATISmirus 80",
+          "capacity_kg": 115,
+          "reach_or_radius_m": 3.1,
+          "vertical_stroke_m": 1.5,
+          "other": {
+            "radius_mm_as_published": 3100,
+            "vertical_stroke_mm_as_published": 1500,
+            "catalogue_lines": "214"
+          },
+          "source_url": "https://www.atismanipolatori.com/en/industrial-manipulators/atismirus/",
+          "source_file": "content/source/atis-catalogue.html (cross-checked: content/source/atis_images_catalog.csv)",
+          "confidence": "High"
+        },
+        {
+          "model": "ATISmirus 100",
+          "capacity_kg": 180,
+          "reach_or_radius_m": 4.0,
+          "vertical_stroke_m": 2.25,
+          "other": {
+            "radius_mm_as_published": 4000,
+            "vertical_stroke_mm_as_published": 2250,
+            "catalogue_lines": "227"
+          },
+          "source_url": "https://www.atismanipolatori.com/en/industrial-manipulators/atismirus/",
+          "source_file": "content/source/atis-catalogue.html (cross-checked: content/source/atis_images_catalog.csv)",
+          "confidence": "High"
+        },
+        {
+          "model": "ATISmirus 200",
+          "capacity_kg": 260,
+          "reach_or_radius_m": 3.25,
+          "vertical_stroke_m": 2.25,
+          "other": {
+            "radius_mm_as_published": 3250,
+            "vertical_stroke_mm_as_published": 2250,
+            "catalogue_lines": "240"
+          },
+          "source_url": "https://www.atismanipolatori.com/en/industrial-manipulators/atismirus/",
+          "source_file": "content/source/atis-catalogue.html (cross-checked: content/source/atis_images_catalog.csv)",
+          "confidence": "High"
+        },
+        {
+          "model": "ATISmirus 300",
+          "capacity_kg": 440,
+          "reach_or_radius_m": 4.4,
+          "vertical_stroke_m": 2.25,
+          "other": {
+            "radius_mm_as_published": 4400,
+            "vertical_stroke_mm_as_published": 2250,
+            "catalogue_lines": "253"
+          },
+          "source_url": "https://www.atismanipolatori.com/en/industrial-manipulators/atismirus/",
+          "source_file": "content/source/atis-catalogue.html (cross-checked: content/source/atis_images_catalog.csv)",
+          "confidence": "High"
+        },
+        {
+          "model": "ATISmirus 500",
+          "capacity_kg": 600,
+          "reach_or_radius_m": 4.0,
+          "vertical_stroke_m": 2.1,
+          "other": {
+            "radius_mm_as_published": 4000,
+            "vertical_stroke_mm_as_published": 2100,
+            "catalogue_lines": "266"
+          },
+          "source_url": "https://www.atismanipolatori.com/en/industrial-manipulators/atismirus/",
+          "source_file": "content/source/atis-catalogue.html (cross-checked: content/source/atis_images_catalog.csv)",
+          "confidence": "High"
+        },
+        {
+          "model": "ATISmirus 800",
+          "capacity_kg": 1000,
+          "reach_or_radius_m": 4.2,
+          "vertical_stroke_m": 2.25,
+          "other": {
+            "radius_mm_as_published": 4200,
+            "vertical_stroke_mm_as_published": 2250,
+            "catalogue_lines": "279",
+            "note": "Values in catalogue; product image (uploads/2026/09/mirus-800.png) not in atis_images_catalog.csv, so page URL is inferred from the family section, not confirmed."
+          },
+          "source_url": "https://www.atismanipolatori.com/en/industrial-manipulators/atismirus/",
+          "source_file": "content/source/atis-catalogue.html (cross-checked: content/source/atis_images_catalog.csv)",
+          "confidence": "Medium"
+        }
+      ]
+    },
+    {
+      "id": "acer",
+      "name": "ATISacer",
+      "range_type": "Double-rope, pneumatic",
+      "source_url": "https://www.atismanipolatori.com/en/industrial-manipulators/acer/",
+      "models": [
+        {
+          "model": "ATISacer 55",
+          "capacity_kg": 55,
+          "reach_or_radius_m": 4.0,
+          "vertical_stroke_m": 1.6,
+          "other": {
+            "radius_mm_as_published": 4000,
+            "vertical_stroke_mm_as_published": 1600,
+            "catalogue_lines": "300"
+          },
+          "source_url": "https://www.atismanipolatori.com/en/industrial-manipulators/acer/",
+          "source_file": "content/source/atis-catalogue.html (cross-checked: content/source/atis_images_catalog.csv)",
+          "confidence": "High"
+        },
+        {
+          "model": "ATISacer 80",
+          "capacity_kg": 95,
+          "reach_or_radius_m": 4.1,
+          "vertical_stroke_m": 1.8,
+          "other": {
+            "radius_mm_as_published": 4100,
+            "vertical_stroke_mm_as_published": 1800,
+            "catalogue_lines": "313",
+            "note": "Capacity 95 kg per catalogue. '80' is the model name, not the capacity. Handover's 90 kg is not in any local source."
+          },
+          "source_url": "https://www.atismanipolatori.com/en/industrial-manipulators/acer/",
+          "source_file": "content/source/atis-catalogue.html (cross-checked: content/source/atis_images_catalog.csv)",
+          "confidence": "High"
+        },
+        {
+          "model": "ATISacer 150",
+          "capacity_kg": 150,
+          "reach_or_radius_m": 5.0,
+          "vertical_stroke_m": 1.8,
+          "other": {
+            "radius_mm_as_published": 5000,
+            "vertical_stroke_mm_as_published": 1800,
+            "catalogue_lines": "326"
+          },
+          "source_url": "https://www.atismanipolatori.com/en/industrial-manipulators/acer/",
+          "source_file": "content/source/atis-catalogue.html (cross-checked: content/source/atis_images_catalog.csv)",
+          "confidence": "High"
+        }
+      ]
+    },
+    {
+      "id": "ferax",
+      "name": "ATISferax",
+      "range_type": "Lever, pneumatic",
+      "source_url": "https://www.atismanipolatori.com/en/industrial-manipulators/ferax/",
+      "models": [
+        {
+          "model": "ATISferax",
+          "capacity_kg": 80,
+          "reach_or_radius_m": 4.0,
+          "vertical_stroke_m": 1.5,
+          "other": {
+            "radius_mm_as_published": 4000,
+            "vertical_stroke_mm_as_published": 1500,
+            "catalogue_lines": "347",
+            "features": [
+              "Low inertia"
+            ]
+          },
+          "source_url": "https://www.atismanipolatori.com/en/industrial-manipulators/ferax/",
+          "source_file": "content/source/atis-catalogue.html (cross-checked: content/source/atis_images_catalog.csv)",
+          "confidence": "High"
+        }
+      ]
+    },
+    {
+      "id": "linear",
+      "name": "ATISlinear",
+      "range_type": "Vertical sliding (linear guide), pneumatic; overhead rail installation",
+      "source_url": "https://www.atismanipolatori.com/en/industrial-manipulators/linear/",
+      "models": [
+        {
+          "model": "ATISlinear",
+          "capacity_kg": 800,
+          "reach_or_radius_m": null,
+          "vertical_stroke_m": null,
+          "other": {
+            "radius_mm_as_published": null,
+            "vertical_stroke_mm_as_published": null,
+            "catalogue_lines": "368",
+            "features": [
+              "Linear-guide vertical movement",
+              "Overhead rail installation"
+            ],
+            "note": "No radius or stroke published in source; Handover routes Linear to specialist assessment."
+          },
+          "source_url": "https://www.atismanipolatori.com/en/industrial-manipulators/linear/",
+          "source_file": "content/source/atis-catalogue.html (cross-checked: content/source/atis_images_catalog.csv)",
+          "confidence": "High"
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "ATISlinear: radius/reach not in source (null).",
+    "ATISlinear: vertical stroke not in source (null).",
+    "All 11 models: capacity at a given radius (capacity curve / load chart) not in source. Catalogue gives max capacity only; the radius at which it applies is not stated.",
+    "ATISmirus (6 models): Handover 'radius m' (2.1/2.9/2.45/2.45/2.7/2.8) and 'capacity at max radius kg' (60/100/180/200/300/500) not in source; not used.",
+    "All models: minimum radius, tooling mass allowance, air pressure, duty cycle, centre-of-gravity limits, mounting options, environmental/ATEX ratings not in source (Handover production rules require them).",
+    "Model-specific movement options (rotation/tilt) not in source per model; only gripper/solution pages mention 180 deg tilt / 360 deg rotation generally.",
+    "ATISmirus 800: page attribution inferred (image not in CSV).",
+    "atismirus-200-vt-datasheet.pdf has no numeric specifications (application sheet only)."
+  ]
+}
