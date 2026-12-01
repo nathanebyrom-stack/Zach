@@ -7,6 +7,9 @@
 .page-hero::after { content: ""; position: absolute; left: 0; bottom: -1px; width: min(16rem, 40%); height: 2px; background: var(--color-accent); box-shadow: 0 0 24px var(--color-glow-strong); }
 .tint-cobalt::before { background: radial-gradient(70% 90% at 85% 30%, rgb(44 103 255 / 42%), transparent 60%), linear-gradient(150deg, #0A2470 0%, #071434 50%, #05080D 100%); }
 .tint-teal::before { background: radial-gradient(70% 90% at 85% 30%, rgb(46 170 200 / 26%), transparent 60%), linear-gradient(150deg, #0B3540 0%, #08262F 45%, #05080D 100%); }
+/* Teal tints lift to rgb(20 83 99) at their lightest: brighter label and caption tints keep 4.5:1 (Quinn Q-4). */
+.tint-teal .label { color: #C7D7FF; }
+.tint-teal .img-caption { color: #D3D8DE; }
 .tint-steel::before { background: radial-gradient(70% 90% at 85% 30%, rgb(0 67 254 / 30%), transparent 60%), linear-gradient(150deg, #12305A 0%, #0E1A2B 45%, #05080D 100%); }
 .page-hero-grid { display: grid; gap: var(--space-6); align-items: center; }
 .page-hero-copy { min-width: 0; }
@@ -98,7 +101,7 @@
 .field { display: grid; gap: var(--space-2); }
 .field label { font-weight: var(--weight-label); font-size: var(--text-small); letter-spacing: 0.02em; }
 .field label span { color: var(--color-muted); font-weight: var(--weight-body); }
-.field input, .field textarea { width: 100%; min-height: 3.25rem; padding: var(--space-3) var(--space-4); background: var(--color-ink); color: var(--color-text); border: var(--border-width) solid var(--color-line-strong); border-radius: var(--radius); font: inherit; transition: border-color 0.3s, box-shadow 0.3s; }
+.field input, .field textarea { width: 100%; min-height: 3.25rem; padding: var(--space-3) var(--space-4); background: var(--color-ink); color: var(--color-text); border: var(--border-width) solid var(--color-field-line); border-radius: var(--radius); font: inherit; transition: border-color 0.3s, box-shadow 0.3s; }
 .field input:hover, .field textarea:hover { border-color: var(--color-muted); }
 .field input:focus-visible, .field textarea:focus-visible { outline: none; border-color: var(--color-accent-hi); box-shadow: 0 0 0 3px rgb(0 67 254 / 40%); }
 .enquiry-form .home-button { justify-self: start; cursor: pointer; }
@@ -109,7 +112,7 @@
 .field-check label { font-weight: var(--weight-label); cursor: pointer; }
 .field-check input:focus-visible { outline: 2px solid var(--color-accent-hi); outline-offset: 3px; }
 /* T5.1 uploads (held: UPLOADS = "off" until Legal's warning + Nathan) */
-.upload-group { display: grid; gap: var(--space-3); margin: 0; padding: var(--space-4); border: var(--border-width) solid var(--color-line-strong); border-radius: var(--radius); min-width: 0; }
+.upload-group { display: grid; gap: var(--space-3); margin: 0; padding: var(--space-4); border: var(--border-width) solid var(--color-field-line); border-radius: var(--radius); min-width: 0; }
 .upload-group legend { padding: 0 var(--space-2); font-weight: var(--weight-label); font-size: var(--text-small); }
 .upload-warning { margin: 0; font-size: var(--text-small); }
 .upload-files { display: grid; gap: var(--space-3); }

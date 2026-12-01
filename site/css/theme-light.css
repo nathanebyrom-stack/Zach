@@ -75,4 +75,6 @@
 /* Selector page: its banner starts below the header, so the see-through header would sit on the light body (Quinn F-2). */
 :root[data-theme="light"] body:has(.sel-banner) .site-header:not(.is-scrolled) { background: rgb(6 10 17 / 86%); }
 /* Form field borders at 3:1 against white (WCAG 1.4.11, Quinn Q-3). */
-:root[data-theme="light"] :is(.field input, .field textarea, .sel-form input[type="text"], .sel-form input[type="number"], .upload-group) { border-color: rgb(11 21 36 / 55%); }
+:root[data-theme="light"] :is(.field input, .field textarea, .sel-form input[type="text"], .sel-form input[type="number"], .upload-group):not([aria-invalid="true"]) { border-color: rgb(11 21 36 / 55%); }
+/* Error outlines must win over the rule above (Quinn Q-6). */
+:root[data-theme="light"] :is(.upload-files input, .sel-form input)[aria-invalid="true"] { border-color: #B3261E; }
