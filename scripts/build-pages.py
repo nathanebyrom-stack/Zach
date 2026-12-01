@@ -216,7 +216,7 @@ def industry_panels():
 def contact_form():
     return '''<form class="enquiry-form" name="enquiry" method="POST" action="/contact/thanks/" data-netlify="true" netlify-honeypot="company-website">
   <input type="hidden" name="form-name" value="enquiry">
-  <p class="visually-hidden"><label>Leave this empty <input name="company-website" tabindex="-1" autocomplete="off"></label></p>
+  <p class="visually-hidden" aria-hidden="true"><label>Leave this empty <input name="company-website" tabindex="-1" autocomplete="off"></label></p>
   <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
   <div class="field"><label for="f-company">Company</label><input id="f-company" name="company" autocomplete="organization"></div>
   <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
