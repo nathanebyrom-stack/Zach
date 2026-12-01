@@ -120,8 +120,9 @@ Registered in England. Registered number: 6716033
 | Adapts the workshop; customer doesn't have to organise it | B-10 |
 | UK agent for ATIS, supplies its manipulators | A-05 |
 | Supplies manipulators and equipment from other makers (none named) | A-10 |
-| Automation isn't right for every company; options with best return | A-04 |
-| Long-term working relationships over one-off sales | A-03 |
+| Not every lift needs a manipulator; we'll say honestly whether it's worth automating; sometimes the answer isn't a manipulator | A-04; WS4 copy claude/zach/copy/2026-11-30-aoe-v2-ws4-consultation.md |
+| Lift checklist: takes two people or one struggles; parts damaged; many times a shift; people avoid it | AOE Services post 03 (Edie review 2026-10-25-aoe-services-series), via WS4 copy |
+| Free consultation; first conversation is free | Nathan's direction, 30 Nov (WS4) |
 | Four ATIS families, all pneumatic; rigid arm, double rope, lever, linear | E-01, E-02, E-03, E-10, E-14, E-16 |
 | Capacities 55 kg to 1,000 kg | E-18 |
 | Six gripper types | G-01 |

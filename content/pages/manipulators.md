@@ -32,7 +32,7 @@ Double rope. Three models, 55 kg to 150 kg.
 | ATISacer 150 | 150 kg | 5,000 mm | 1,800 mm |
 
 ATIS has used an ATISacer 55 with a shaped hook to lift paint drums off a production line and onto a pallet.
-Image: sacks-acer150 | ATISacer double-rope manipulator with its gripper head on top of a sack
+Image: sacks-acer150 | ATISacer 150 double-rope manipulator with its pneumatic gripper on top of a sack
 
 ## Section: ATISferax: lever
 The lever manipulator. Just the one model. ATIS describes it as low inertia.
@@ -51,7 +51,7 @@ Straight up and down on linear guides, hung from an overhead rail.
 ATIS doesn't publish a radius or stroke for it. Tell us about your layout and we'll work it through with you.
 
 ATIS has run an ATISlinear on a runway with a pneumatic clamp to carry frames from a production line to a bench.
-Image: frames-linear | ATIS manipulator fitted with a pneumatic frame clamp, with no load attached
+Image: frames-linear | ATISlinear manipulator fitted with a pneumatic clamp for frames, with no load attached
 
 ## Section: Mounting
 <!-- Jenny: every mounting below is [VERIFY]. They come from image file names on the ATIS executions page, not page text. Check the live page before approval; cut any that don't match. -->
@@ -74,7 +74,7 @@ Then we get on with it. Design, build, installation, commissioning. If your work
 After that, we service manipulators and lifting equipment of every make, ATIS or not.
 
 For kit we supply, we'll put together a support package around you: scheduled maintenance, statutory inspections and training for your team.
-Image: strips-arm | ATISmirus rigid-arm manipulator on a floor column, its multi-arm suction gripper on a curved dark sheet
+Image: strips-arm | ATIS rigid-arm manipulator on a floor column, its three-arm suction gripper on a rubber strip
 
 ## CTA
 Not sure which manipulator fits your load? Book a free consultation and we'll talk it through.
@@ -113,6 +113,9 @@ Button: Book a free consultation
 | ATISlinear linear guides, overhead rail; table: 800 kg | E-16, E-17 |
 | ATISlinear radius and vertical stroke not published by ATIS (absence: E-16 gives capacity only; catalogue card has no radius or stroke) | E-16, E-17 |
 | ATISlinear on a runway with pneumatic clamp, frames line to bench (ATIS application) | K-07 |
+| Photo caption: ATISacer 150 double-rope with pneumatic gripper, sack | P-07 |
+| Photo caption: ATISlinear with pneumatic clamp for frames | P-02 |
+| Photo caption: ATIS rigid-arm manipulator with three-arm suction gripper, rubber strips | P-08 |
 | Mounting options [VERIFY] | F-01 to F-09 |
 | Not every job needs automation; options with best return | A-04 |
 | Looks at options, concept designs | B-02 |
