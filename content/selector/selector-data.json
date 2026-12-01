@@ -19,7 +19,7 @@
           "other": {
             "radius_mm_as_published": 3100,
             "vertical_stroke_mm_as_published": 1500,
-            "catalogue_lines": "16-17"
+            "catalogue_lines": "214"
           },
           "source_url": "https://www.atismanipolatori.com/en/industrial-manipulators/atismirus/",
           "source_file": "content/source/atis-catalogue.html (cross-checked: content/source/atis_images_catalog.csv)",
@@ -33,7 +33,7 @@
           "other": {
             "radius_mm_as_published": 4000,
             "vertical_stroke_mm_as_published": 2250,
-            "catalogue_lines": "20-21"
+            "catalogue_lines": "227"
           },
           "source_url": "https://www.atismanipolatori.com/en/industrial-manipulators/atismirus/",
           "source_file": "content/source/atis-catalogue.html (cross-checked: content/source/atis_images_catalog.csv)",
@@ -47,7 +47,7 @@
           "other": {
             "radius_mm_as_published": 3250,
             "vertical_stroke_mm_as_published": 2250,
-            "catalogue_lines": "24-25"
+            "catalogue_lines": "240"
           },
           "source_url": "https://www.atismanipolatori.com/en/industrial-manipulators/atismirus/",
           "source_file": "content/source/atis-catalogue.html (cross-checked: content/source/atis_images_catalog.csv)",
@@ -61,7 +61,7 @@
           "other": {
             "radius_mm_as_published": 4400,
             "vertical_stroke_mm_as_published": 2250,
-            "catalogue_lines": "28-29"
+            "catalogue_lines": "253"
           },
           "source_url": "https://www.atismanipolatori.com/en/industrial-manipulators/atismirus/",
           "source_file": "content/source/atis-catalogue.html (cross-checked: content/source/atis_images_catalog.csv)",
@@ -75,7 +75,7 @@
           "other": {
             "radius_mm_as_published": 4000,
             "vertical_stroke_mm_as_published": 2100,
-            "catalogue_lines": "32-33"
+            "catalogue_lines": "266"
           },
           "source_url": "https://www.atismanipolatori.com/en/industrial-manipulators/atismirus/",
           "source_file": "content/source/atis-catalogue.html (cross-checked: content/source/atis_images_catalog.csv)",
@@ -89,7 +89,7 @@
           "other": {
             "radius_mm_as_published": 4200,
             "vertical_stroke_mm_as_published": 2250,
-            "catalogue_lines": "36-37",
+            "catalogue_lines": "279",
             "note": "Values in catalogue; product image (uploads/2026/09/mirus-800.png) not in atis_images_catalog.csv, so page URL is inferred from the family section, not confirmed."
           },
           "source_url": "https://www.atismanipolatori.com/en/industrial-manipulators/atismirus/",
@@ -112,7 +112,7 @@
           "other": {
             "radius_mm_as_published": 4000,
             "vertical_stroke_mm_as_published": 1600,
-            "catalogue_lines": "41-42"
+            "catalogue_lines": "300"
           },
           "source_url": "https://www.atismanipolatori.com/en/industrial-manipulators/acer/",
           "source_file": "content/source/atis-catalogue.html (cross-checked: content/source/atis_images_catalog.csv)",
@@ -126,7 +126,7 @@
           "other": {
             "radius_mm_as_published": 4100,
             "vertical_stroke_mm_as_published": 1800,
-            "catalogue_lines": "45-46",
+            "catalogue_lines": "313",
             "note": "Capacity 95 kg per catalogue. '80' is the model name, not the capacity. Handover's 90 kg is not in any local source."
           },
           "source_url": "https://www.atismanipolatori.com/en/industrial-manipulators/acer/",
@@ -141,7 +141,7 @@
           "other": {
             "radius_mm_as_published": 5000,
             "vertical_stroke_mm_as_published": 1800,
-            "catalogue_lines": "49-50"
+            "catalogue_lines": "326"
           },
           "source_url": "https://www.atismanipolatori.com/en/industrial-manipulators/acer/",
           "source_file": "content/source/atis-catalogue.html (cross-checked: content/source/atis_images_catalog.csv)",
@@ -163,7 +163,7 @@
           "other": {
             "radius_mm_as_published": 4000,
             "vertical_stroke_mm_as_published": 1500,
-            "catalogue_lines": "54-55",
+            "catalogue_lines": "347",
             "features": [
               "Low inertia"
             ]
@@ -188,7 +188,7 @@
           "other": {
             "radius_mm_as_published": null,
             "vertical_stroke_mm_as_published": null,
-            "catalogue_lines": "59-60",
+            "catalogue_lines": "368",
             "features": [
               "Linear-guide vertical movement",
               "Overhead rail installation"
