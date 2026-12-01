@@ -597,6 +597,107 @@ def build_insights(articles):
     return [("insights", articles[0]["date"])] + [(f"insights/{a['slug']}", a.get("updated") or a["date"]) for a in articles]
 
 
+# ---------- WS9c: manipulator selector (shell) ----------
+# /manipulators/selector/ from content/selector/: data (selector-data.json, WS9a), rules wording (RULES-WS9b.md §7)
+# and page words (selector-page.md). Engine: site/js/selector-engine.js (tests: scripts/tests/test-selector.mjs).
+# SELECTOR = "preview": built, noindex, not in nav or sitemap, preview banner. "off": page removed.
+# Nothing else is allowed until Nathan signs off the rules, values and test results (Jenny, 30 Nov). Release
+# (WS12) needs Nathan's sign-off or SELECTOR = "off".
+SELECTOR = "preview"
+SEL_DIR = ROOT / "site/manipulators/selector"
+
+
+def md_table(path, after=None):
+    """Read a `| key | text |` table (optionally the first table after a heading line starting with `after`)."""
+    lines = path.read_text(encoding="utf-8").splitlines()
+    if after:
+        lines = lines[next(i for i, l in enumerate(lines) if l.startswith(after)):]
+    out, started = {}, False
+    for line in lines:
+        if not line.startswith("|"):
+            if started:
+                break
+            continue
+        started = True
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) != 2 or cells[0].lower() == "key" or set(cells[0]) <= set("-: "):
+            continue
+        out[cells[0]] = html.unescape(cells[1])
+    return out
+
+
+def build_selector():
+    import shutil
+    if SELECTOR == "off":
+        if SEL_DIR.exists():
+            shutil.rmtree(SEL_DIR)
+        return
+    if SELECTOR != "preview":
+        raise SystemExit("selector: only 'off' or 'preview' until Nathan signs off (WS9b/WS9c)")
+    t = md_table(ROOT / "content/selector/selector-page.md")
+    rules = md_table(ROOT / "content/selector/RULES-WS9b.md", after="## 7.")
+    data = json.loads((ROOT / "content/selector/selector-data.json").read_text(encoding="utf-8"))
+    caveat = "This is a guide. Speak to a consultant to find out more."
+    if caveat not in (ROOT / "content/selector/RULES-WS9b.md").read_text(encoding="utf-8"):
+        raise SystemExit("selector: fixed caveat missing from RULES-WS9b.md")
+    e = lambda k: html.escape(t[k])
+
+    def number(key, unknown):
+        hint, err = f"sel-{key}-hint", f"sel-{key}-error"
+        unk = (f'<label class="sel-unknown"><input type="checkbox" name="{key}-unknown" data-unknown-for="sel-{key}"> '
+               f'{e("unknown_label")}</label>') if unknown else ""
+        return (f'<div class="field sel-field"><label for="sel-{key}">{e(key + "_label")}</label>'
+                f'<p class="sel-hint" id="{hint}">{e(key + "_hint")}</p>'
+                f'<input id="sel-{key}" name="{key}" type="text" inputmode="decimal" autocomplete="off" aria-describedby="{hint} {err}">'
+                f'{unk}<p class="sel-error" id="{err}" hidden></p></div>')
+
+    def choice(key, opts):
+        err = f"sel-{key}-error"
+        radios = "".join(f'<label class="sel-option"><input type="radio" name="{key}" value="{v}"> {e(key + "_" + k)}</label>'
+                         for k, v in opts)
+        return (f'<fieldset class="sel-choice" aria-describedby="{err}"><legend>{e(key + "_label")}</legend>'
+                f'<div class="sel-options">{radios}</div><p class="sel-error" id="{err}" hidden></p></fieldset>')
+
+    form = f'''<form class="sel-form" id="sel-form" novalidate hidden>
+      <fieldset class="sel-group"><legend>{e("legend_job")}</legend>
+        {number("load", False)}{number("tooling", True)}{number("radius", True)}{number("travel", True)}
+      </fieldset>
+      <fieldset class="sel-group"><legend>{e("legend_setup")}</legend>
+        {choice("mounting", [("floor", "floor"), ("overhead", "overhead"), ("rail", "rail"), ("mobile", "mobile")])}
+        {choice("movement", [("lift", "lift"), ("rotate", "rotate"), ("tilt", "tilt")])}
+        {choice("environment", [("standard", "standard"), ("atex", "atex"), ("other", "other")])}
+        {choice("headroom", [("yes", "yes"), ("no", "no")])}
+        {choice("cog", [("centred", "centred"), ("off", "off"), ("unknown", "unknown")])}
+      </fieldset>
+      <button class="home-button" type="submit">{e("submit")}</button>
+    </form>'''
+    cta_book, cta_mail = [x.strip() for x in rules["CTA"].split("·")]
+    payload = json.dumps({"data": data, "page": t, "rules": rules, "caveat": caveat}, ensure_ascii=False).replace("</", "<\\/")
+    header, footer = shell("manipulators/selector")
+    body = f'''<main class="page-main" id="main" tabindex="-1">
+  <p class="sel-banner" role="note"><span class="container">{e("preview_banner")}</span></p>
+{page_hero("manipulators/selector", t["h1"], f"<p>{e('intro')}</p>")}
+  <section class="home-section sel-section" aria-labelledby="sel-results-heading">
+    <div class="container sel-grid">
+      <noscript><p class="sel-nojs">{e("nojs")}</p><p class="sel-caveat"><strong>{html.escape(caveat)}</strong></p><p class="sel-cta"><a class="home-button" href="/contact/#consultation">{html.escape(cta_book)}</a> <span>{inline(cta_mail)}</span></p></noscript>
+      {form}
+      <div class="sel-results" id="sel-results" hidden>
+        <h2 id="sel-results-heading">{e("results_heading")}</h2>
+        <p class="sel-caveat"><strong>{html.escape(caveat)}</strong></p>
+        <div id="sel-output" class="sel-output" aria-live="polite" tabindex="-1"></div>
+        <p class="sel-cta"><a class="home-button" href="/contact/#consultation">{html.escape(cta_book)}</a> <span>{inline(cta_mail)}</span></p>
+      </div>
+    </div>
+  </section>
+</main>'''
+    extra = ('\n  <link rel="stylesheet" href="/css/selector.css">\n  <script src="/js/selector-engine.js" defer></script>\n  <script src="/js/selector.js" defer></script>'
+             f'\n  <script type="application/json" id="sel-data">{payload}</script>')
+    doc = head(t["meta_title"], t["meta_description"], "manipulators/selector", extra)
+    doc = doc.replace('<meta property="og:type"', '<meta name="robots" content="noindex, nofollow">\n  <meta property="og:type"')
+    SEL_DIR.mkdir(parents=True, exist_ok=True)
+    (SEL_DIR / "index.html").write_text(doc + header + "\n\n" + body + "\n" + footer + "\n\n</body>\n</html>\n")
+
+
 if __name__ == "__main__":
     ARTICLES = approved_articles()
     HAS_INSIGHTS = bool(ARTICLES)
@@ -611,6 +712,7 @@ if __name__ == "__main__":
                  "Enquiry sent.", "contact/thanks/index.html")
     refresh_home()
     insight_urls = build_insights(ARTICLES)
+    build_selector()  # preview only: never in the sitemap or nav until Nathan signs off
     pages = [""] + BUILD
     urls = "".join(f"  <url><loc>{SITE}/{p + '/' if p else ''}</loc></url>\n" for p in pages)
     urls += "".join(f"  <url><loc>{SITE}/{p}/</loc><lastmod>{d.isoformat()}</lastmod></url>\n" for p, d in insight_urls)

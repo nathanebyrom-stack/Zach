@@ -1,0 +1,50 @@
+/* WS9c manipulator selector (preview shell). Linked only from /manipulators/selector/, not inlined. */
+.sel-banner { margin: 0; padding: var(--space-3) 0; position: relative; z-index: 2; margin-top: var(--header-height); background: var(--color-cobalt); color: #fff; font-size: var(--text-small); font-weight: var(--weight-label); }
+.sel-banner .container { display: block; }
+.sel-banner + .page-hero { padding-top: var(--space-8); min-height: 0; }
+.sel-grid { display: grid; gap: var(--space-7); align-items: start; }
+.sel-form { display: grid; gap: var(--space-6); padding: var(--space-6) var(--space-5); background: rgb(5 8 13 / 55%); border: var(--border-width) solid var(--color-line-strong); }
+.sel-form[hidden] { display: none; }
+.sel-group { display: grid; gap: var(--space-5); margin: 0; padding: 0; border: 0; min-width: 0; }
+.sel-group > legend, .sel-choice > legend { padding: 0; margin-bottom: var(--space-3); font-weight: var(--weight-label); }
+.sel-group > legend { font-size: var(--text-lead); color: var(--color-ice); }
+.sel-hint { margin: 0; font-size: var(--text-small); color: var(--color-muted); }
+.sel-unknown, .sel-option { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 2.75rem; font-size: var(--text-small); cursor: pointer; }
+.sel-unknown input, .sel-option input { width: 1.25rem; height: 1.25rem; min-height: 0; accent-color: var(--color-accent-hi); }
+.sel-field input:disabled { opacity: 0.5; }
+.sel-choice { margin: 0; padding: 0; border: 0; min-width: 0; }
+.sel-options { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-5); }
+.sel-error { margin: var(--space-1) 0 0; color: #FFB4A8; font-size: var(--text-small); font-weight: var(--weight-label); }
+.sel-form [aria-invalid="true"] { border-color: #FFB4A8; }
+.sel-form .home-button { justify-self: start; cursor: pointer; }
+.sel-results { min-width: 0; }
+.sel-results[hidden] { display: none; }
+.table-wrap .sel-table th[scope="row"] { white-space: normal; }
+.sel-results h2 { margin-top: 0; font-size: clamp(1.75rem, 3vw, 2.5rem); }
+.sel-caveat { padding: var(--space-4); border-left: 3px solid var(--color-accent); background: var(--color-panel); }
+.sel-output:focus { outline: none; }
+.sel-output:focus-visible { outline: 2px solid var(--color-accent-hi); outline-offset: 4px; }
+.sel-label { margin-bottom: var(--space-2); font-size: var(--text-lead); font-weight: var(--weight-heading); color: var(--color-ice); }
+.sel-mass, .sel-sources { font-size: var(--text-small); color: var(--color-muted); }
+.sel-list h3, .sel-linear h3 { font-size: 1.05rem; margin: var(--space-5) 0 var(--space-2); }
+.table-wrap .sel-table { min-width: 0; }
+.table-wrap .sel-table th, .table-wrap .sel-table td { padding-inline: var(--space-3); }
+.table-wrap .sel-table thead th { white-space: normal; }
+.sel-table th[scope="row"] { text-align: left; }
+.sel-model { display: block; }
+.sel-near { display: block; font-size: var(--text-small); font-weight: var(--weight-body); color: var(--color-muted); }
+.sel-toggle { margin: 0 0 var(--space-5); min-height: 2.75rem; padding: var(--space-2) var(--space-4); background: transparent; color: var(--color-text); border: var(--border-width) solid var(--color-line-strong); font: inherit; cursor: pointer; }
+.sel-toggle:hover { border-color: var(--color-muted); }
+.sel-linear { margin: var(--space-5) 0; padding: var(--space-4) var(--space-5); border: var(--border-width) solid var(--color-line-strong); background: var(--color-steel); }
+.sel-flag { font-size: var(--text-small); color: var(--color-muted); }
+.sel-cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); margin-top: var(--space-6); }
+.sel-nojs { font-size: var(--text-lead); }
+@media (max-width: 40rem) {
+  .table-wrap .sel-table { font-size: 0.85rem; }
+  .table-wrap .sel-table th, .table-wrap .sel-table td { padding-inline: var(--space-2); }
+}
+@media (min-width: 64rem) {
+  .sel-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+  .sel-form { padding: var(--space-7) var(--space-6); }
+  .sel-results { position: sticky; top: calc(var(--header-height) + var(--space-5)); }
+}
