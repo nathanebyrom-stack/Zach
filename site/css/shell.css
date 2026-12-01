@@ -62,6 +62,16 @@ main:focus-visible { outline: none; box-shadow: none; }
   background: rgb(19 34 56 / 70%); color: var(--color-text); border: var(--border-width) solid var(--color-line-strong); border-radius: var(--radius);
   font: var(--weight-label) var(--text-small) var(--font-body); letter-spacing: 0.06em; cursor: pointer;
 }
+/* WS7a colour theme switch: hidden until the head script has set a theme (no-JS stays Dark, no dead buttons). */
+.theme-switch { display: none; margin-left: auto; gap: var(--space-1); }
+[data-theme] .theme-switch { display: inline-flex; }
+.theme-switch button { display: inline-grid; place-items: center; width: var(--target-size); height: var(--target-size); padding: 0; background: transparent; color: var(--color-muted); border: var(--border-width) solid var(--color-line-strong); border-radius: var(--radius); cursor: pointer; transition: color 0.3s, border-color 0.3s, background-color 0.3s; }
+.theme-switch button:hover { color: var(--color-text); border-color: var(--color-muted); }
+.theme-switch button[aria-pressed="true"] { color: #fff; background: rgb(0 67 254 / 30%); border-color: var(--color-accent-hi); }
+.theme-switch svg { width: 1.125rem; height: 1.125rem; }
+@media (max-width: 47.99rem) { .theme-switch button[aria-pressed="true"] { display: none; } }
+/* Smallest phones (320–359px): the brand + switch + Menu row needs 354px, so tighten it (Quinn F-1). */
+@media (max-width: 22.49rem) { .header-inner { gap: var(--space-2); } .brand img { width: 7.5rem; } }
 .menu-toggle::before { content: ""; width: 1rem; height: 7px; border-block: 2px solid currentColor; transition: transform 0.3s var(--ease-out); }
 .menu-toggle[aria-expanded="true"]::before { transform: scaleY(0.4); }
 
@@ -116,6 +126,8 @@ p { margin: var(--space-0) var(--space-0) var(--space-5); }
 @media (min-width: 75rem) {
   .header-inner { flex-wrap: nowrap; padding-block: 0; }
   .site-nav { width: auto; max-height: none; overflow: visible; }
+  [data-theme] .site-nav { margin-left: auto; }
+  .theme-switch { order: 3; margin-left: var(--space-3); }
   .nav-list { display: flex; flex-wrap: nowrap; align-items: center; padding: 0; gap: var(--space-1); }
   .nav-list .contact-link { margin-left: var(--space-3); padding-inline: var(--space-5); }
   .footer-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); align-items: start; }

@@ -74,6 +74,31 @@ PREPAINT = """<script>/* Set the header's mobile/desktop state before first pain
 </script>"""
 
 
+# WS7a colour themes (Dark / Light). "preview": head script + header switch on every page; "off": no script,
+# no switch, every visitor sees Dark (theme-light.css stays inlined but only applies under html[data-theme="light"]).
+# Release is Nathan's call (WS12). Starlight (WS7b) waits for Nova's visuals.
+THEMES = "preview"
+THEME_KEY = "aoe-theme"
+THEME_HEAD = ("<!-- theme:start (scripts/build-pages.py) --><script>(function () { var t = null; try { t = localStorage.getItem('"
+              + THEME_KEY + "'); } catch (e) {} if (t !== 'light' && t !== 'dark') t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; "
+              "document.documentElement.setAttribute('data-theme', t); })();</script>\n  <script src=\"/js/theme.js\" defer></script><!-- theme:end -->")
+SUN = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.5v2.2M10 16.3v2.2M1.5 10h2.2M16.3 10h2.2M4 4l1.6 1.6M14.4 14.4 16 16M4 16l1.6-1.6M14.4 5.6 16 4"/></svg>'
+MOON = '<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.6 2.2a7.9 7.9 0 1 0 5.2 12.6A6.6 6.6 0 0 1 12.6 2.2z"/></svg>'
+THEME_LABELS = {"group": "Colour theme", "dark": "Dark theme", "light": "Light theme"}  # Zach's words (WS7a, 1 Dec)
+THEME_SWITCH = ('<!-- theme-switch:start --><div class="theme-switch" role="group" aria-label="' + THEME_LABELS["group"] + '">'
+                '<button type="button" data-theme-set="dark" aria-pressed="false" aria-label="' + THEME_LABELS["dark"] + '">' + MOON + '</button>'
+                '<button type="button" data-theme-set="light" aria-pressed="false" aria-label="' + THEME_LABELS["light"] + '">' + SUN + '</button>'
+                '</div><!-- theme-switch:end -->')
+
+
+def theme_head():
+    return THEME_HEAD if THEMES == "preview" else ""
+
+
+def theme_switch():
+    return THEME_SWITCH if THEMES == "preview" else ""
+
+
 def navigation(current):
     links = []
     pages = PAGES[:-1] + [("insights", "Insights"), PAGES[-1]] if HAS_INSIGHTS else PAGES
@@ -182,7 +207,7 @@ def parse(slug):
     return title, sections, meta
 
 
-CSS_FILES = ["tokens", "shell", "home", "pages"]
+CSS_FILES = ["tokens", "shell", "home", "pages", "theme-light"]
 
 
 def css_block():
@@ -205,6 +230,13 @@ def refresh_home():
     block = "<!-- meta:start (scripts/build-pages.py) -->\n  " + meta_block(title, desc, f"{SITE}/") + "\n  <!-- meta:end -->"
     doc = re.sub(r"<!-- meta:start.*?<!-- meta:end -->", lambda m: block, doc, flags=re.S)
     doc = re.sub(r'<ul class="nav-list">.*?</ul>', lambda m: navigation(""), doc)
+    # WS7a: theme head script + header switch (hand-built Home, kept in step with head()/shell()).
+    doc = re.sub(r"\n  <!-- theme:start.*?<!-- theme:end -->", "", doc, flags=re.S)
+    doc = re.sub(r"<!-- theme-switch:start -->.*?<!-- theme-switch:end -->\n    ", "", doc, flags=re.S)
+    if THEMES == "preview":
+        motion = "document.documentElement.classList.add('motion');</script>"
+        doc = doc.replace(motion, motion + "\n  " + THEME_HEAD, 1)
+        doc = doc.replace('<button class="menu-toggle"', THEME_SWITCH + '\n    <button class="menu-toggle"', 1)
     path.write_text(doc)
 
 
@@ -353,7 +385,7 @@ def head(title, description, slug, extra=""):
   <title>{html.escape(title)}</title>
   <meta name="description" content="{html.escape(description)}">
   {meta_block(title, description, None if slug == "404" else canonical)}
-  <script>if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
+  <script>if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>{(chr(10) + '  ' + theme_head()) if theme_head() else ''}
   <link rel="preload" href="/assets/fonts/archivo-aoe.woff2" as="font" type="font/woff2" crossorigin>
   {css_block()}
   <script src="/js/menu.js" defer></script>
@@ -399,7 +431,7 @@ def json_ld(slug, title, description, section_names):
 
 
 def shell(slug):
-    header = (ROOT / "scripts/partials/header.html").read_text().replace("{{NAV}}", navigation(slug))
+    header = (ROOT / "scripts/partials/header.html").read_text().replace("{{NAV}}", navigation(slug)).replace("{{THEME_SWITCH}}", theme_switch())
     footer = (ROOT / "scripts/partials/footer.html").read_text().replace("{{NAV}}", navigation(slug))
     footer = footer.replace("{{PRIVACY_CURRENT}}", ' aria-current="page"' if slug == "privacy" else "")
     return header.strip() + "\n" + PREPAINT, footer.strip()
