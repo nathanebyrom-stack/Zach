@@ -56,13 +56,13 @@
 | prefill_intro | My answers from the AOE manipulator selector: |
 | prefill_note | Your selector answers are in the message box below. Check them, change anything you like, then add your details and press Send. |
 | reset_button | Start again |
-| empty_state | Fill in the form, then press "Check my job". Your results show here. |
+| empty_state | Fill in the form, then press "Check my job". Your results will appear here. |
 | count_one | One model on the list, screened on published figures only. |
 | count_many | {n} models on the list, screened on published figures only. |
 | copy_button | Copy a summary |
 | copy_done | Copied. Paste it into an email. |
 | copy_failed | Your browser blocked copying. Copy the summary from the box below. |
-| job_row | Your job |
+| job_row | Your figures, for comparison |
 | job_unknown | Not known yet |
 | error_tooling_number | Enter the tooling weight as a number in kg. No tooling? Enter 0. Not sure? Tick "I don't know yet". |
 | error_m_number | Enter a number in metres, for example 2.1. Not sure? Tick "I don't know yet". |
