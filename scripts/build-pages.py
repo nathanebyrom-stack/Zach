@@ -730,7 +730,7 @@ def build_selector():
         return (f'<div class="field sel-field"><label for="sel-{key}">{e(key + "_label")}</label>'
                 f'<p class="sel-hint" id="{hint}">{e(key + "_hint")}</p>'
                 f'<input id="sel-{key}" name="{key}" type="text" inputmode="decimal" autocomplete="off" aria-describedby="{hint} {err}">'
-                f'{unk}<p class="sel-error" id="{err}" hidden></p></div>')
+                f'<p class="sel-error" id="{err}" hidden></p>{unk}</div>')  # Echo 3.4: error sits next to its input
 
     def choice(key, opts):
         err = f"sel-{key}-error"
@@ -750,7 +750,7 @@ def build_selector():
         {choice("headroom", [("yes", "yes"), ("no", "no")])}
         {choice("cog", [("centred", "centred"), ("off", "off"), ("unknown", "unknown")])}
       </fieldset>
-      <button class="home-button" type="submit">{e("submit")}</button>
+      <p class="sel-actions"><button class="home-button" type="submit">{e("submit")}</button> <button class="sel-toggle" type="reset" id="sel-reset">{e("reset_button")}</button></p>
     </form>'''
     cta_book, cta_mail = [x.strip() for x in rules["CTA"].split("·")]
     payload = json.dumps({"data": data, "page": t, "rules": rules, "caveat": caveat}, ensure_ascii=False).replace("</", "<\\/")
@@ -766,6 +766,7 @@ def build_selector():
         <h2 id="sel-results-heading">{e("results_heading")}</h2>
         <p class="sel-caveat"><strong>{html.escape(caveat)}</strong></p>
         <div id="sel-output" class="sel-output" aria-live="polite" tabindex="-1"></div>
+        <div class="sel-copy" id="sel-copy" hidden><p class="sel-copy-row"><button class="sel-toggle" type="button" id="sel-copy-button">{e("copy_button")}</button> <span class="sel-hint" id="sel-copy-status" role="status"></span></p><textarea id="sel-copy-text" class="sel-copy-text" rows="8" readonly aria-label="{e("copy_button")}" hidden></textarea></div>
         <p class="sel-prefill" id="sel-prefill" hidden><button class="sel-toggle" type="button" id="sel-prefill-button" aria-describedby="sel-prefill-hint">{e("prefill_button")}</button> <span class="sel-hint" id="sel-prefill-hint">{e("prefill_hint")}</span></p>
         <p class="sel-cta"><a class="home-button" href="/contact/#consultation">{html.escape(cta_book)}</a> <span>{inline(cta_mail)}</span></p>
       </div>

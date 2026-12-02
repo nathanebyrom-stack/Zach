@@ -57,3 +57,14 @@
 .sel-cta .sel-cta-quiet { margin: 0; text-decoration: none; }
 /* Echo 2 Dec: result rows are not links, so no hover shift inside the results. */
 #sel-output .tick-list li:hover { padding-left: var(--space-6); color: inherit; }
+/* Echo 2 Dec words: reset, empty state, count, "Your job" row, copy summary. */
+.sel-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-4); margin: 0; }
+.sel-actions .home-button, .sel-actions .sel-toggle { margin: 0; }
+.sel-empty { color: var(--color-muted); }
+.sel-count { margin: var(--space-5) 0 var(--space-2); font-size: var(--text-small); font-weight: var(--weight-label); }
+.table-wrap .sel-table tr.sel-job th, .table-wrap .sel-table tr.sel-job td { color: var(--color-ice); font-weight: var(--weight-label); border-bottom: 2px solid var(--color-accent); }
+.sel-copy { margin-top: var(--space-5); }
+.sel-copy[hidden], .sel-copy-text[hidden] { display: none; }
+.sel-copy-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); margin: 0; }
+.sel-copy-row .sel-toggle { margin: 0; }
+.sel-copy-text { display: block; width: 100%; margin-top: var(--space-3); font: inherit; font-size: var(--text-small); }
