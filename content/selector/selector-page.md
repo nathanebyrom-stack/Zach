@@ -55,6 +55,19 @@
 | prefill_hint | Your answers go into the message box on the consultation form. Nothing is sent until you press Send there. |
 | prefill_intro | My answers from the AOE manipulator selector: |
 | prefill_note | Your selector answers are in the message box below. Check them, change anything you like, then add your details and press Send. |
+| reset_button | Start again |
+| empty_state | Fill in the form, then press "Check my job". Your results will appear here. |
+| count_one | One model on the list, screened on published figures only. |
+| count_many | {n} models on the list, screened on published figures only. |
+| copy_button | Copy a summary |
+| copy_done | Copied. Paste it into an email. |
+| copy_failed | Your browser blocked copying. Copy the summary from the box below. |
+| job_row | Your figures, for comparison |
+| job_unknown | Not known yet |
+| error_tooling_number | Enter the tooling weight as a number in kg. No tooling? Enter 0. Not sure? Tick "I don't know yet". |
+| error_m_number | Enter a number in metres, for example 2.1. Not sure? Tick "I don't know yet". |
+| error_m_positive | Enter a number above zero. Not sure? Tick "I don't know yet". |
+| conditional_note | The published capacity is a maximum, not the capacity at your radius. |
 
 ## Claims
 
@@ -75,3 +88,10 @@
 | Answers go into the message box on the consultation form; nothing is sent until the visitor presses Send (prefill_hint) | Behaviour of the WS9c prefill (site/js/selector.js, site/js/contact-prefill.js); "Send" is the submit label in site/contact/index.html; no factual claim |
 | First line of the copied message, in the visitor's words (prefill_intro) | Behaviour of the WS9c prefill (site/js/selector.js); no factual claim |
 | Answers are in the message box below; check, change, add details, press Send (prefill_note) | Behaviour of the WS9c prefill (site/js/contact-prefill.js); the note sits above the enquiry form on site/contact/index.html; no factual claim |
+| Button clears every answer and the results (reset_button) | Behaviour of the WS9c selector page (Echo 2 Dec review, V2 spec reset); no factual claim |
+| Results appear in the results panel after "Check my job" (empty_state) | Behaviour of the WS9c selector page; "Check my job" is the `submit` key above; no factual claim |
+| Count of models on the list, screened on published figures only (count_one, count_many) | Behaviour of the WS9c selector page; "published figures only" per RULES-WS9b.md §3 ("published fields only"); no approval implied, list is for specialist review per RULES §7 labels |
+| Copies a plain-text summary of answers and result; fallback text box when the browser blocks copying (copy_button, copy_done, copy_failed) | Behaviour of the WS9c selector page (Echo 2 Dec review); no factual claim |
+| Visitor's own figures shown as a first table row; "Not known yet" where "I don't know yet" was ticked (job_row, job_unknown) | Behaviour of the WS9c selector page (Echo 2 Dec review); mirrors RULES-WS9b.md §7 RADIUS_UNKNOWN / TRAVEL_UNKNOWN; no factual claim |
+| Field errors for tooling, radius and travel; 0 = no tooling; full-stop decimals with example 2.1; "I don't know yet" option (error_tooling_number, error_m_number, error_m_positive) | RULES-WS9b.md §2 I2 to I4 and §7 errors (NOT_NUMBER, NOT_POSITIVE, NEGATIVE_TOOLING, COMMA "for example 2.1"); `unknown_label` above; no factual claim |
+| Published capacity is a maximum, not the capacity at the visitor's radius (conditional_note) | RULES-WS9b.md §7 CANDIDATES message (same sentence, "But" dropped to stand alone); no new claim. Nathan sees it with the selector pack |
