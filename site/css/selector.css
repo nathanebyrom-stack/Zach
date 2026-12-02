@@ -1,7 +1,12 @@
 /* WS9c manipulator selector (preview shell). Linked only from /manipulators/selector/, not inlined. */
 .sel-banner { margin: 0; padding: var(--space-3) 0; position: relative; z-index: 2; margin-top: var(--header-height); background: var(--color-cobalt); color: #fff; font-size: var(--text-small); font-weight: var(--weight-label); }
 .sel-banner .container { display: block; }
-.sel-banner + .page-hero { padding-top: var(--space-8); min-height: 0; }
+.sel-banner + .page-hero { padding-block: var(--space-6) var(--space-5); min-height: 0; }
+/* Leo 2 Dec: shorter hero on this page so the first field starts above the fold (1440x900, 390x844). */
+.sel-banner + .page-hero .page-title { max-width: none; margin-bottom: var(--space-4); font-size: clamp(2.25rem, 6.4vw, 5rem); }
+.sel-banner + .page-hero .label { margin-bottom: var(--space-3); }
+.sel-section { padding-block: var(--space-6) var(--space-9); }
+@media (min-width: 64rem) { .sel-section { padding-top: var(--space-7); } }
 .sel-grid { display: grid; gap: var(--space-7); align-items: start; }
 .sel-form { display: grid; gap: var(--space-6); padding: var(--space-6) var(--space-5); background: rgb(5 8 13 / 55%); border: var(--border-width) solid var(--color-line-strong); }
 .sel-form[hidden] { display: none; }
@@ -22,7 +27,7 @@
 .sel-results, .sel-output { scroll-margin-top: calc(var(--header-height) + 1rem); }
 .sel-cta a, .sel-sources a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 .table-wrap .sel-table th[scope="row"] { white-space: normal; }
-.sel-results h2 { margin-top: 0; font-size: clamp(1.75rem, 3vw, 2.5rem); }
+.sel-results h2 { margin-top: 0; margin-bottom: var(--space-4); font-size: clamp(1.75rem, 3vw, 2.5rem); }
 .sel-caveat { padding: var(--space-4); border-left: 3px solid var(--color-accent); background: var(--color-panel); }
 .sel-output:focus { outline: none; }
 .sel-output:focus-visible { outline: 2px solid var(--color-accent-hi); outline-offset: 4px; }
