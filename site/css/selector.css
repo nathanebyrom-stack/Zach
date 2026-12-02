@@ -53,3 +53,7 @@
 .sel-prefill { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); margin-top: var(--space-5); }
 .sel-prefill[hidden] { display: none; }
 .sel-prefill .sel-toggle { margin: 0; }
+.sel-prefill .home-button { margin: 0; cursor: pointer; }
+.sel-cta .sel-cta-quiet { margin: 0; text-decoration: none; }
+/* Echo 2 Dec: result rows are not links, so no hover shift inside the results. */
+#sel-output .tick-list li:hover { padding-left: var(--space-6); color: inherit; }

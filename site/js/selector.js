@@ -10,7 +10,12 @@
   var P = D.page, R = D.rules, S = window.AOESelector;
   var checked = false, expanded = false, timer = null, last = null;
   var KEY = 'aoe-selector-prefill';  // sessionStorage; read once and removed by contact-prefill.js
+  var KEY_KG = 'aoe-selector-prefill-kg';  // load (kg) for the contact form's optional weight field (Echo, 2 Dec)
+  var KEY_ANS = 'aoe-selector-answers';    // this tab only: answers kept so Back from /contact/ restores them (Echo, 2 Dec)
+  var NARROW = window.matchMedia ? window.matchMedia('(max-width: 63.99rem)') : null;  // results sit below the form
+  var lastLoad = '';
   var prefill = document.getElementById('sel-prefill');
+  var book = document.querySelector('#sel-results .sel-cta a[href="/contact/#consultation"]');
   form.hidden = false;
   document.getElementById('sel-results').hidden = false;
 
@@ -163,8 +168,13 @@
     pair(P.results_heading, R[r.state + ' label']);
     if (r.candidates.length) pair(P.col_model, r.candidates.map(function (c) { return c.model + (c.near ? ' (' + R.NEAR_LIMIT.replace(/\.$/, '').replace(/^./, function (x) { return x.toLowerCase(); }) + ')' : ''); }).join(', '));
     if (r.linear) lines.push(R['Linear panel label']);
-    if (r.reasons.length) pair(P.reasons_heading, r.reasons.map(function (k) { return R[k]; }).join(' '));
-    if (r.flags.length) pair(P.missing_heading, r.flags.map(function (k) { return R[k]; }).join(' '));
+    // Echo 2 Dec: one reason / missing item per line, so the message stays readable.
+    var block = function (label, keys) {
+      lines.push(label + (/[?:]$/.test(label) ? '' : ':'));
+      keys.forEach(function (k) { lines.push('- ' + R[k]); });
+    };
+    if (r.reasons.length) block(P.reasons_heading, r.reasons);
+    if (r.flags.length) block(P.missing_heading, r.flags);
     return lines.join('\n');
   }
 
@@ -174,7 +184,13 @@
     showErrors(r.errors);
     render(r);
     last = r.state === 'CHECK' ? null : summary(v, r);
-    if (prefill) prefill.hidden = !last;
+    lastLoad = last && /^\d+(\.\d+)?$/.test(String(v.load).replace(/\s/g, '')) ? String(v.load).replace(/\s/g, '') : '';
+    if (prefill) {
+      prefill.hidden = !last;
+      // Echo 2 Dec: with a result, the button that keeps the answers is the main one; the plain link steps back.
+      document.getElementById('sel-prefill-button').className = last ? 'home-button' : 'sel-toggle';
+      if (book) book.className = last ? 'sel-toggle sel-cta-quiet' : 'home-button';
+    }
     if (focus) {
       var bad = r.state === 'CHECK' && form.querySelector('[aria-invalid="true"]');
       if (bad) bad.focus(); else { document.getElementById('sel-results').scrollIntoView({ block: 'start' }); out.focus({ preventScroll: true }); }
@@ -184,13 +200,45 @@
   if (prefill) document.getElementById('sel-prefill-button').addEventListener('click', function () {
     clearTimeout(timer); run(false);  // Quinn Q-1: copy the answers as they are now, not as of the last debounce
     if (!last) return;
-    try { sessionStorage.setItem(KEY, last); } catch (e) { /* storage blocked: go to the form anyway */ }
+    try {
+      sessionStorage.setItem(KEY, last);
+      if (lastLoad) sessionStorage.setItem(KEY_KG, lastLoad); else sessionStorage.removeItem(KEY_KG);
+    } catch (e) { /* storage blocked: go to the form anyway */ }
     window.location.href = '/contact/#consultation';
   });
 
-  form.addEventListener('submit', function (ev) { ev.preventDefault(); checked = true; run(true); });
+  // Echo 2 Dec: keep the answers for this tab so Back from the contact page brings them back.
+  function save() {
+    try { sessionStorage.setItem(KEY_ANS, JSON.stringify({ v: read(), checked: checked })); } catch (e) { /* storage blocked */ }
+  }
+  function restore() {
+    var saved = null;
+    try { saved = JSON.parse(sessionStorage.getItem(KEY_ANS) || 'null'); } catch (e) { return; }
+    if (!saved || !saved.v) return;
+    NUMS.forEach(function (k) {
+      var unk = form.querySelector('[name="' + k + '-unknown"]');
+      var input = form.elements[k];
+      if (saved.v[k] === 'unknown' && unk) { unk.checked = true; input.value = ''; input.disabled = true; }
+      else if (typeof saved.v[k] === 'string') input.value = saved.v[k];
+    });
+    CHOICES.forEach(function (k) {
+      var c = saved.v[k] && form.querySelector('input[name="' + k + '"][value="' + String(saved.v[k]).replace(/["\\]/g, '') + '"]');
+      if (c) c.checked = true;
+    });
+    if (saved.checked) { checked = true; run(false); }
+  }
+
+  form.addEventListener('submit', function (ev) { ev.preventDefault(); checked = true; expanded = false; run(true); save(); });
   // Live update after the first submit, debounced so typing doesn't rebuild the results on every key (Quinn Q-5).
-  function later() { if (!checked) return; clearTimeout(timer); timer = setTimeout(function () { run(false); }, 400); }
+  // Echo 2 Dec: not on narrow screens, where the results sit below the form and a change would happen out of sight;
+  // there the results update when the visitor presses the check button again.
+  function later() {
+    save();
+    if (!checked || (NARROW && NARROW.matches)) return;
+    clearTimeout(timer); timer = setTimeout(function () { run(false); }, 400);
+  }
   form.addEventListener('input', later);
   form.addEventListener('change', later);
+  restore();
+  window.addEventListener('pageshow', function (ev) { if (ev.persisted) restore(); });
 })();
