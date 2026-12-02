@@ -22,7 +22,7 @@
     // Echo 2 Dec: move focus to the note so screen readers announce it on arrival.
     // After load, because the browser's own jump to #consultation would otherwise take focus back.
     note.setAttribute('tabindex', '-1');
-    var focusNote = function () { setTimeout(function () { note.focus({ preventScroll: true }); }, 0); };
+    var focusNote = function () { requestAnimationFrame(function () { requestAnimationFrame(function () { note.focus({ preventScroll: true }); }); }); };
     if (document.readyState === 'complete') focusNote(); else window.addEventListener('load', focusNote);
   }
 })();
