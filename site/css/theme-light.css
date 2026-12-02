@@ -23,8 +23,8 @@
   --color-glow: rgb(0 67 254 / 16%);
   --color-glow-strong: rgb(0 67 254 / 28%);
 }
-/* Dark plates: same tokens as site/css/tokens.css, restored inside each plate. */
-:root[data-theme="light"] :is(.site-header, .site-footer, .skip-link, .home-hero, .page-hero, .verbs, .band-honest, .cta-cinema, .home-cta, .ind-panel, .sel-banner) {
+/* Dark plates: same tokens as site/css/tokens.css, restored inside each plate. Shared with Starlight (WS7b). */
+:root:is([data-theme="light"], [data-theme="starlight"]) :is(.site-header, .site-footer, .skip-link, .home-hero, .page-hero, .verbs, .band-honest, .cta-cinema, .home-cta, .ind-panel, .sel-banner) {
   color-scheme: dark;
   --color-bg: #05080D;
   --color-ink: #070C15;
@@ -33,6 +33,9 @@
   --color-panel: #132238;
   --color-teal: #08262F;
   --color-teal-2: #0B3540;
+  --color-navy: #071434;
+  --color-cobalt: #0A2470;
+  --color-field-line: #6B7480;
   --color-text: #E9EBF0;
   --color-muted: #B5BCC4;
   --color-dim: #8D96A3;
