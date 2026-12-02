@@ -1,0 +1,69 @@
+/* WS7b Starlight theme (Nova's spec, 1 Dec; direction accepted by Leo, 2 Dec). Opt-in only: the head script
+   never picks it from the device setting. Applies only under html[data-theme="starlight"] (THEMES = "preview").
+   Content sections sit under a deep steel-blue sky; the dark plates (header, heroes, feature bands, industry panels,
+   CTA bands, selector banner, footer) keep the Dark tokens via the shared plate block in theme-light.css.
+   Atmosphere: one low blue light pool per sky section and, on at most two sections per page, one static
+   hand-placed star file. No grid, no tiling, no line art. */
+:root[data-theme="starlight"] {
+  color-scheme: dark;
+  --color-bg: #0B1A2E;
+  --color-ink: #0E2036;
+  --color-steel-2: #112540;
+  --color-steel: #142B47;
+  --color-panel: #1A3556;
+  --color-navy: #0A1C3F;
+  --color-cobalt: #0D2E80;
+  --color-teal: #0C2A3A;
+  --color-teal-2: #10394A;
+  --color-text: #EEF2F8;
+  --color-muted: #BCC8D8;
+  --color-dim: #97A6BC;
+  --color-line: rgb(188 200 216 / 20%);
+  --color-line-strong: rgb(188 200 216 / 38%);
+  --color-field-line: #7A8BA5;
+  --color-accent: #0043FE;
+  --color-accent-hi: #6E95FF;
+  --color-ice: #A9C4FF;
+  --color-glow: rgb(77 127 255 / 26%);
+  --color-glow-strong: rgb(77 127 255 / 48%);
+  --color-star: #CFE0FF;
+}
+
+/* Sky sections: one cool light pool each, off the copy column. */
+:root[data-theme="starlight"] :is(.band-intro, .band-loads, .band-industries, .inner-section, .ind-panels-band, .sel-section, .prose-section) { position: relative; isolation: isolate; overflow-x: clip; }
+:root[data-theme="starlight"] :is(.band-intro, .band-loads, .band-industries, .inner-section, .ind-panels-band, .sel-section, .prose-section)::after {
+  content: ""; position: absolute; inset: 0 -5%; z-index: -1; pointer-events: none;
+  background: radial-gradient(45% 55% at 82% 28%, rgb(77 127 255 / 18%), rgb(77 127 255 / 6%) 55%, transparent 75%);
+}
+.motion:root[data-theme="starlight"] :is(.band-intro, .band-loads, .band-industries, .inner-section, .ind-panels-band, .sel-section, .prose-section)::after {
+  animation: aoe-starlight-drift 28s ease-in-out infinite alternate;
+}
+@keyframes aoe-starlight-drift {
+  from { transform: translate3d(-3%, 0, 0); opacity: 0.85; }
+  to { transform: translate3d(3%, 2%, 0); opacity: 1; }
+}
+
+/* Stars: at most two layers per page (Home: intro + industries; inner pages: the first section after the hero,
+   and on /industries/ the panel band plus the section after it). Masked off the copy column. */
+:root[data-theme="starlight"] :is(.band-intro, .band-industries, .page-hero + .inner-section, .ind-panels-band, .ind-panels-band + .inner-section)::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0.5;
+  background: url("/assets/starlight/stars.svg") right top / max(100%, 68.75rem) auto no-repeat;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 18%, transparent 30%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 18%, transparent 30%);
+}
+@media (min-width: 64rem) {
+  :root[data-theme="starlight"] :is(.band-intro, .band-industries, .page-hero + .inner-section, .ind-panels-band, .ind-panels-band + .inner-section)::before {
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, transparent 55%, #000 72%);
+    mask-image: linear-gradient(90deg, transparent 0%, transparent 55%, #000 72%);
+  }
+}
+
+/* Machine cut-outs: keep the stage glow, lighten the floor shadow (a dark shadow on blue reads as dirt). */
+:root[data-theme="starlight"] :is(.machine-stage, .stage-light):not(.page-hero-art)::after { background: radial-gradient(closest-side, rgb(0 0 0 / 55%), transparent); }
+/* Framed photos: teal pool, filter and line-strong hairline as in Dark (no shadow). */
+/* Selector page: keep the see-through header a dark plate over the sky (as in Light). */
+:root[data-theme="starlight"] body:has(.sel-banner) .site-header:not(.is-scrolled) { background: rgb(6 10 17 / 86%); }
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme="starlight"] :is(.band-intro, .band-loads, .band-industries, .inner-section, .ind-panels-band, .sel-section, .prose-section)::after { animation: none; transform: none; opacity: 1; }
+}

@@ -76,18 +76,25 @@ PREPAINT = """<script>/* Set the header's mobile/desktop state before first pain
 
 # WS7a colour themes (Dark / Light). "preview": head script + header switch on every page; "off": no script,
 # no switch, every visitor sees Dark (theme-light.css stays inlined but only applies under html[data-theme="light"]).
-# Release is Nathan's call (WS12). Starlight (WS7b) waits for Nova's visuals.
+# Release is Nathan's call (WS12). WS7b Starlight (Nova's spec, Leo 2 Dec): a third, opt-in theme; the device
+# setting only ever picks Dark or Light. theme-starlight.css applies only under html[data-theme="starlight"].
 THEMES = "preview"
 THEME_KEY = "aoe-theme"
 THEME_HEAD = ("<!-- theme:start (scripts/build-pages.py) --><script>(function () { var t = null; try { t = localStorage.getItem('"
-              + THEME_KEY + "'); } catch (e) {} if (t !== 'light' && t !== 'dark') t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; "
+              + THEME_KEY + "'); } catch (e) {} if (t !== 'light' && t !== 'dark' && t !== 'starlight') t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; "
               "document.documentElement.setAttribute('data-theme', t); })();</script>\n  <script src=\"/js/theme.js\" defer></script><!-- theme:end -->")
 SUN = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.5v2.2M10 16.3v2.2M1.5 10h2.2M16.3 10h2.2M4 4l1.6 1.6M14.4 14.4 16 16M4 16l1.6-1.6M14.4 5.6 16 4"/></svg>'
 MOON = '<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.6 2.2a7.9 7.9 0 1 0 5.2 12.6A6.6 6.6 0 0 1 12.6 2.2z"/></svg>'
-THEME_LABELS = {"group": "Colour theme", "dark": "Dark theme", "light": "Light theme"}  # Zach's words (WS7a, 1 Dec)
-THEME_SWITCH = ('<!-- theme-switch:start --><div class="theme-switch" role="group" aria-label="' + THEME_LABELS["group"] + '">'
-                '<button type="button" data-theme-set="dark" aria-pressed="false" aria-label="' + THEME_LABELS["dark"] + '">' + MOON + '</button>'
-                '<button type="button" data-theme-set="light" aria-pressed="false" aria-label="' + THEME_LABELS["light"] + '">' + SUN + '</button>'
+STAR = '<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M10 1.8 11.9 8.1 18.2 10 11.9 11.9 10 18.2 8.1 11.9 1.8 10 8.1 8.1z"/></svg>'
+THEME_LABELS = {"group": "Colour theme", "dark": "Dark theme", "light": "Light theme",  # Zach's words (WS7a, 1 Dec)
+                "starlight": "Starlight theme",  # provisional (Leo, 2 Dec); Zach finalises, Nathan decides at release
+                # WS7b: the single cycling button on phones (below 30rem). {current}/{next} take the names below.
+                "cycle": "Colour theme: {current}. Switch to {next}.",
+                "name_dark": "Dark", "name_light": "Light", "name_starlight": "Starlight"}
+THEME_SWITCH = ('<!-- theme-switch:start --><div class="theme-switch" role="group" aria-label="' + THEME_LABELS["group"] + '" data-cycle-label="' + THEME_LABELS["cycle"] + '">'
+                '<button type="button" data-theme-set="dark" data-name="' + THEME_LABELS["name_dark"] + '" aria-pressed="false" aria-label="' + THEME_LABELS["dark"] + '">' + MOON + '</button>'
+                '<button type="button" data-theme-set="light" data-name="' + THEME_LABELS["name_light"] + '" aria-pressed="false" aria-label="' + THEME_LABELS["light"] + '">' + SUN + '</button>'
+                '<button type="button" data-theme-set="starlight" data-name="' + THEME_LABELS["name_starlight"] + '" aria-pressed="false" aria-label="' + THEME_LABELS["starlight"] + '">' + STAR + '</button>'
                 '</div><!-- theme-switch:end -->')
 
 
@@ -207,7 +214,7 @@ def parse(slug):
     return title, sections, meta
 
 
-CSS_FILES = ["tokens", "shell", "home", "pages", "theme-light"]
+CSS_FILES = ["tokens", "shell", "home", "pages", "theme-light", "theme-starlight"]
 
 
 def css_block():
