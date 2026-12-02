@@ -1,8 +1,9 @@
 /* WS7a colour theme switch (Dark / Light, plus WS7b Starlight, opt-in only), ported from Dollar's 34 switch pattern:
    - follows the device setting (prefers-color-scheme: Dark or Light, never Starlight) until the visitor picks;
    - remembers the pick on this device (localStorage "aoe-theme"); the head script applies it before first paint;
-   - one button per theme with aria-pressed; on narrow screens the pressed button is hidden,
-     so focus moves to the first remaining button.
+   - one button per theme with aria-pressed; from 30rem to 48rem the pressed button is hidden; below 30rem a single
+     cycling button shows the next theme (Dark > Light > Starlight), named "Colour theme: <current>. Switch to <next>."
+     without aria-pressed; after a click, focus moves to the button that is now visible.
    Header, heroes, feature bands and footer stay dark in both themes (the emblem washes out on light). */
 (function () {
   var root = document.documentElement;

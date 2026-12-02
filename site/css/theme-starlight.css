@@ -3,7 +3,9 @@
    Content sections sit under a deep steel-blue sky; the dark plates (header, heroes, feature bands, industry panels,
    CTA bands, selector banner, footer) keep the Dark tokens via the shared plate block in theme-light.css.
    Atmosphere: one low blue light pool per sky section and, on at most two sections per page, one static
-   hand-placed star file. No grid, no tiling, no line art. */
+   hand-placed star file. No grid, no tiling, no line art.
+   Contrast guard (Quinn Q-2): --color-dim is ~4.0:1 on --color-panel at the light-pool peak, so use it only for
+   large text on panel surfaces inside sky sections. --color-accent-hi is for large text and marks only. */
 :root[data-theme="starlight"] {
   color-scheme: dark;
   --color-bg: #0B1A2E;
