@@ -36,3 +36,14 @@ navigation.addEventListener('click', (event) => {
 
 desktop.addEventListener('change', syncLayout);
 syncLayout();
+
+/* Footer year stays current without a rebuild (T4.3b). The HTML carries a fallback year. */
+document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = String(new Date().getFullYear()); });
+
+/* Arriving on an anchor (e.g. /contact/#consultation): the browser picks its scroll target before the
+   layout settles, so on phones it can overshoot. Re-aim once the page has loaded (QA, T4.1). */
+window.addEventListener('load', function () {
+  var id = decodeURIComponent(location.hash.slice(1));
+  var target = id && document.getElementById(id);
+  if (target) requestAnimationFrame(function () { requestAnimationFrame(function () { target.scrollIntoView({ block: 'start' }); }); });
+});

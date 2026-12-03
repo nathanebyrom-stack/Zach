@@ -7,6 +7,9 @@
 .page-hero::after { content: ""; position: absolute; left: 0; bottom: -1px; width: min(16rem, 40%); height: 2px; background: var(--color-accent); box-shadow: 0 0 24px var(--color-glow-strong); }
 .tint-cobalt::before { background: radial-gradient(70% 90% at 85% 30%, rgb(44 103 255 / 42%), transparent 60%), linear-gradient(150deg, #0A2470 0%, #071434 50%, #05080D 100%); }
 .tint-teal::before { background: radial-gradient(70% 90% at 85% 30%, rgb(46 170 200 / 26%), transparent 60%), linear-gradient(150deg, #0B3540 0%, #08262F 45%, #05080D 100%); }
+/* Teal tints lift to rgb(20 83 99) at their lightest: brighter label and caption tints keep 4.5:1 (Quinn Q-4). */
+.tint-teal .label { color: #C7D7FF; }
+.tint-teal .img-caption { color: #D3D8DE; }
 .tint-steel::before { background: radial-gradient(70% 90% at 85% 30%, rgb(0 67 254 / 30%), transparent 60%), linear-gradient(150deg, #12305A 0%, #0E1A2B 45%, #05080D 100%); }
 .page-hero-grid { display: grid; gap: var(--space-6); align-items: center; }
 .page-hero-copy { min-width: 0; }
@@ -98,12 +101,41 @@
 .field { display: grid; gap: var(--space-2); }
 .field label { font-weight: var(--weight-label); font-size: var(--text-small); letter-spacing: 0.02em; }
 .field label span { color: var(--color-muted); font-weight: var(--weight-body); }
-.field input, .field textarea { width: 100%; min-height: 3.25rem; padding: var(--space-3) var(--space-4); background: var(--color-ink); color: var(--color-text); border: var(--border-width) solid var(--color-line-strong); border-radius: var(--radius); font: inherit; transition: border-color 0.3s, box-shadow 0.3s; }
+.field input, .field textarea { width: 100%; min-height: 3.25rem; padding: var(--space-3) var(--space-4); background: var(--color-ink); color: var(--color-text); border: var(--border-width) solid var(--color-field-line); border-radius: var(--radius); font: inherit; transition: border-color 0.3s, box-shadow 0.3s; }
 .field input:hover, .field textarea:hover { border-color: var(--color-muted); }
 .field input:focus-visible, .field textarea:focus-visible { outline: none; border-color: var(--color-accent-hi); box-shadow: 0 0 0 3px rgb(0 67 254 / 40%); }
 .enquiry-form .home-button { justify-self: start; cursor: pointer; }
 .form-note { color: var(--color-muted); font-size: var(--text-small); margin: var(--space-0); }
+#f-prefill-note:focus { outline-offset: 4px; }
+.field-wide input#f-weight { max-width: 20rem; }
+.field-check { display: flex; align-items: center; gap: var(--space-3); min-height: 2.75rem; }
+.field-check input { flex: none; width: 1.375rem; height: 1.375rem; margin: 0; accent-color: var(--color-accent-hi); cursor: pointer; }
+.field-check label { font-weight: var(--weight-label); cursor: pointer; }
+.field-check input:focus-visible { outline: 2px solid var(--color-accent-hi); outline-offset: 3px; }
+/* T5.1 uploads (held: UPLOADS = "off" until Legal's warning + Nathan) */
+.upload-group { display: grid; gap: var(--space-3); margin: 0; padding: var(--space-4); border: var(--border-width) solid var(--color-field-line); border-radius: var(--radius); min-width: 0; }
+.upload-group legend { padding: 0 var(--space-2); font-weight: var(--weight-label); font-size: var(--text-small); }
+.upload-warning { margin: 0; font-size: var(--text-small); }
+.upload-files { display: grid; gap: var(--space-3); }
+.upload-files input { min-height: auto; padding: var(--space-2); }
+.upload-files input[aria-invalid="true"] { border-color: #ffb4a8; }
+.upload-error { margin: 0; color: #ffb4a8; font-size: var(--text-small); font-weight: var(--weight-label); }
 @media (min-width: 48rem) {
   .enquiry-form { grid-template-columns: 1fr 1fr; padding: var(--space-7) var(--space-6); }
-  .field-wide, .enquiry-form .home-button, .form-note, .enquiry-form > p { grid-column: 1 / -1; }
+  .field-wide, .enquiry-form .home-button, .enquiry-form > .form-note, .enquiry-form > p { grid-column: 1 / -1; }
+  .upload-files { grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
 }
+
+/* T2.3b: visible image caption (model per Red's registry, "Photo: ATIS."). Sits under the photo, inside the light pool. */
+.img-caption { margin: var(--space-3) auto 0; max-width: 26rem; font-size: var(--text-label); line-height: 1.45; letter-spacing: 0.01em; color: var(--color-muted); text-align: center; }
+.figure-photo .img-caption { max-width: none; }
+.page-hero-art .img-caption { max-width: 20rem; }
+
+/* ---------- Insights (WS10a) ---------- */
+.article-meta { color: var(--color-muted); font-size: var(--text-small); letter-spacing: 0.02em; }
+.insight-list { list-style: none; margin: var(--space-0); padding: var(--space-0); display: grid; gap: var(--space-6); }
+.insight-item { padding-top: var(--space-5); border-top: var(--border-width) solid var(--color-line-strong); }
+.insight-item h2 { margin: var(--space-0) var(--space-0) var(--space-2); font: 700 1.4rem / 1.25 var(--font-heading); }
+.insight-item h2 a { color: #fff; text-decoration: none; }
+.insight-item h2 a:hover, .insight-item h2 a:focus-visible { text-decoration: underline; text-underline-offset: 0.2em; }
+.article-back { margin-top: var(--space-7); }

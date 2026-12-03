@@ -13,6 +13,8 @@ body {
 img, video { max-width: 100%; }
 a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-color: var(--color-accent-hi); }
+/* Email links break after the @ (<wbr>) only on narrow screens; from 30rem the address moves as one piece. */
+@media (min-width: 30rem) { a[href^="mailto"] { white-space: nowrap; } a[href^="mailto"] wbr { display: none; } }
 ::selection { background: var(--color-accent); color: #fff; }
 
 /* Focus: a crisp electric-blue ring with a dark keyline, so it reads on footage, cobalt and black alike. */
@@ -62,6 +64,24 @@ main:focus-visible { outline: none; box-shadow: none; }
   background: rgb(19 34 56 / 70%); color: var(--color-text); border: var(--border-width) solid var(--color-line-strong); border-radius: var(--radius);
   font: var(--weight-label) var(--text-small) var(--font-body); letter-spacing: 0.06em; cursor: pointer;
 }
+/* WS7a colour theme switch: hidden until the head script has set a theme (no-JS stays Dark, no dead buttons). */
+.theme-switch { display: none; margin-left: auto; gap: var(--space-1); }
+[data-theme] .theme-switch { display: inline-flex; }
+.theme-switch button { display: inline-grid; place-items: center; width: var(--target-size); height: var(--target-size); padding: 0; background: transparent; color: var(--color-muted); border: var(--border-width) solid var(--color-line-strong); border-radius: var(--radius); cursor: pointer; transition: color 0.3s, border-color 0.3s, background-color 0.3s; }
+.theme-switch button:hover { color: var(--color-text); border-color: var(--color-muted); }
+.theme-switch button[aria-pressed="true"] { color: #fff; background: rgb(0 67 254 / 30%); border-color: var(--color-accent-hi); }
+.theme-switch svg { width: 1.125rem; height: 1.125rem; }
+@media (max-width: 47.99rem) { .theme-switch button[aria-pressed="true"] { display: none; } }
+/* WS7b: three themes don't fit beside the logo and Menu below 30rem (header wrapped at 320-390, measured 2 Dec),
+   so phones show one cycling button: the button for the next theme (Dark > Light > Starlight > Dark). */
+@media (max-width: 29.99rem) {
+  .theme-switch button { display: none; }
+  :root:not([data-theme="light"]):not([data-theme="starlight"]) .theme-switch button[data-theme-set="light"],
+  :root[data-theme="light"] .theme-switch button[data-theme-set="starlight"],
+  :root[data-theme="starlight"] .theme-switch button[data-theme-set="dark"] { display: inline-grid; }
+}
+/* Smallest phones (320–359px): the brand + switch + Menu row needs 354px, so tighten it (Quinn F-1). */
+@media (max-width: 22.49rem) { .header-inner { gap: var(--space-2); } .brand img { width: 7.5rem; } }
 .menu-toggle::before { content: ""; width: 1rem; height: 7px; border-block: 2px solid currentColor; transition: transform 0.3s var(--ease-out); }
 .menu-toggle[aria-expanded="true"]::before { transform: scaleY(0.4); }
 
@@ -100,7 +120,7 @@ p { margin: var(--space-0) var(--space-0) var(--space-5); }
 .site-footer nav .nav-list a { padding-inline: 0; color: var(--color-muted); font-size: 0.95rem; }
 .site-footer nav .nav-list a::after { left: 0; right: auto; width: 100%; }
 .site-footer nav .nav-list a:hover, .site-footer nav .nav-list a[aria-current="page"] { color: var(--color-text); }
-.site-footer nav .contact-link { justify-content: flex-start; background: none; box-shadow: none; padding-inline: 0; }
+.site-footer nav .contact-link { justify-content: flex-start; background: none; box-shadow: none; padding-inline: 0; margin-left: 0; }
 .site-footer nav .contact-link:hover { background: none; box-shadow: none; }
 .site-footer nav > a { display: inline-flex; align-items: center; min-height: var(--target-size); color: var(--color-muted); font-size: var(--text-small); }
 .footer-contact { color: var(--color-muted); overflow-wrap: anywhere; font-size: 0.95rem; border-top: var(--border-width) solid var(--color-line); padding-top: var(--space-6); }
@@ -116,6 +136,8 @@ p { margin: var(--space-0) var(--space-0) var(--space-5); }
 @media (min-width: 75rem) {
   .header-inner { flex-wrap: nowrap; padding-block: 0; }
   .site-nav { width: auto; max-height: none; overflow: visible; }
+  [data-theme] .site-nav { margin-left: auto; }
+  .theme-switch { order: 3; margin-left: var(--space-3); }
   .nav-list { display: flex; flex-wrap: nowrap; align-items: center; padding: 0; gap: var(--space-1); }
   .nav-list .contact-link { margin-left: var(--space-3); padding-inline: var(--space-5); }
   .footer-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); align-items: start; }

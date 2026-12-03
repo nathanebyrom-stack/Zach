@@ -22,9 +22,21 @@
 .hero-title .mask { display: inline-block; overflow: hidden; vertical-align: top; padding: 0.04em 0.06em 0.26em 0; margin-bottom: -0.24em; }
 .hero-title .mask > span { display: inline-block; }
 .hero-title .mask:nth-child(2) > span, .hero-title .mask:nth-child(4) > span { color: var(--color-ice); }
+/* T6.2a emblem hero: Nathan's 360 Process emblem (keyed WebP) replaces the lettering. A soft dark pool (no grid) keeps the see-through centre readable over the video. Sized to fit the first screen. */
+/* T6.2a-fix (Nathan, 1 Dec): smaller, and kept off the operator and the load. Phones: below the subject, bottom left (the hanging roll swings through the bottom right). From 48rem: top right, clear of the subject and of the actions. */
+/* Phones: the subject fills the top half of the portrait loop, so the emblem's height is capped to sit below it on short screens too (Quinn, 320/375). */
+.hero-emblem { position: relative; max-width: none; width: max(9.5rem, min(58vw, 15rem, calc((52svh - 10.5rem) * 1.333))); min-width: 0; margin: 0 0 var(--space-4) calc(var(--space-3) * -1); line-height: 0; }
+.hero-emblem::before { content: ""; position: absolute; inset: -6% -8% 0; z-index: -1; background: radial-gradient(closest-side, rgb(5 8 13 / 72%), rgb(5 8 13 / 40%) 60%, transparent); pointer-events: none; }
+.hero-emblem picture, .hero-emblem img { display: block; width: 100%; height: auto; }
+.motion .hero-emblem img { animation: aoe-fade-up 1s var(--ease-machined) 0.05s both; }
 .hero-foot { display: grid; gap: var(--space-5); align-items: end; max-width: 64rem; }
 .hero-lead { margin: 0; max-width: 34rem; font-size: var(--text-lead); line-height: 1.5; color: var(--color-text); }
 .hero-foot .home-button { justify-self: start; }
+/* Free consultation is the primary CTA; the phone stays as a secondary ghost button (T4.1). */
+.button-row { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.hero-actions { display: grid; gap: var(--space-3); justify-items: start; }
+.hero-note { margin: 0; font-size: var(--text-small); color: var(--color-muted); }
+.honest-copy .home-button { margin-top: var(--space-2); }
 .scroll-cue { position: absolute; right: var(--page-gutter); bottom: var(--space-6); display: inline-flex; flex-direction: column; align-items: center; gap: var(--space-3); padding: var(--space-2); color: var(--color-muted); font: var(--weight-label) var(--text-label) / 1 var(--font-body); letter-spacing: var(--tracking-label); text-transform: uppercase; text-decoration: none; writing-mode: vertical-rl; }
 .scroll-cue-line { position: relative; width: 1px; height: 4.5rem; background: var(--color-line-strong); overflow: hidden; }
 .scroll-cue-line::after { content: ""; position: absolute; left: 0; top: 0; width: 1px; height: 40%; background: var(--color-ice); box-shadow: 0 0 8px var(--color-accent); }
@@ -86,7 +98,7 @@
 .verb-media .machine { height: 22rem; }
 .verb-photo { position: relative; padding: 0; justify-self: center; width: min(100%, 26rem); }
 .verb-photo img { display: block; width: 100%; height: auto; aspect-ratio: 759 / 791; object-fit: cover; filter: saturate(0.85) contrast(1.05); border: var(--border-width) solid var(--color-line-strong); }
-.verb-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(160deg, rgb(11 53 64 / 30%), rgb(7 20 52 / 45%)); mix-blend-mode: multiply; pointer-events: none; }
+.verb-photo::after { content: ""; position: absolute; inset: 0 0 auto 0; aspect-ratio: 759 / 791; /* image box only, not the caption (T2.2, Iris) */ background: linear-gradient(160deg, rgb(11 53 64 / 30%), rgb(7 20 52 / 45%)); mix-blend-mode: multiply; pointer-events: none; }
 .verb-photo::before { content: ""; position: absolute; inset: -12%; z-index: -1; background: radial-gradient(closest-side, rgb(46 170 200 / 30%), transparent); }
 .verb-copy { min-width: 0; container-type: inline-size; }
 .verb-num { margin: 0 0 var(--space-3); color: var(--color-ice); font: var(--weight-label) var(--text-label) / 1 var(--font-body); letter-spacing: var(--tracking-label); }
@@ -195,6 +207,10 @@
 .ind-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: var(--space-2); transition: transform 0.9s var(--ease-machined), filter 0.5s; }
 .ind-food .ind-frame { background: var(--color-ink); }
 .ind-food .ind-frame img { object-fit: cover; padding: 0; filter: saturate(0.85); }
+/* Sector placeholders (T3.1/T3.2): full-frame illustrations, cropped to fill the frame. */
+.has-sector .ind-frame { background: var(--color-ink); }
+.has-sector .ind-frame img { object-fit: cover; padding: 0; filter: saturate(0.9); }
+.ind-note { margin: var(--space-3) 0 0; font-size: var(--text-small); color: var(--color-muted); }
 .ind-panel:not(.has-photo) a { justify-content: space-between; }
 .ind-name { display: block; margin-top: auto; padding-top: var(--space-3); border-top: var(--border-width) solid var(--color-line-strong); font: var(--weight-heading) clamp(1.2rem, 2.2vw, 2.1rem) / 1.02 var(--font-heading); font-stretch: var(--stretch-display); letter-spacing: -0.02em; overflow-wrap: normal; word-break: keep-all; hyphens: none; }
 .ind-panel a:hover, .ind-panel a:focus-visible { border-color: var(--color-line-strong); text-decoration: none; }
@@ -202,9 +218,12 @@
 .ind-panel a:hover::before, .ind-panel a:focus-visible::before { transform: scale(1.06); }
 .ind-panel a:hover .ind-num, .ind-panel a:focus-visible .ind-num { color: #fff; transform: scale(1.06); }
 .ind-panel a:hover .ind-frame img, .ind-panel a:focus-visible .ind-frame img { transform: scale(1.05); }
+/* T3.1 Quinn note (run 16): below the desktop row, every name box holds two lines, so a wrapped name ("Windows & Doors") no longer shrinks its picture. */
+@media (max-width: 71.99rem) { .ind-name { min-height: calc(2.04em + var(--space-3) + var(--border-width)); } }
+@media (max-width: 22.49rem) { .ind-name { font-size: 1.1rem; } }
 @media (min-width: 64rem) {
   .ind-panels { display: flex; gap: var(--space-2); height: clamp(28rem, 64vh, 38rem); }
-  .ind-panel { flex: 1 1 0; min-width: 15rem; transition: flex-grow 0.8s var(--ease-machined); }
+  .ind-panel { flex: 1 1 0; min-width: min(15rem, calc((100% - 3 * var(--space-2)) / 4)); transition: flex-grow 0.8s var(--ease-machined); }
   .ind-name { font-size: clamp(1.3rem, 1.6vw, 1.6rem); }
   .ind-panels:hover .ind-panel, .ind-panels:focus-within .ind-panel { flex-grow: 0.8; }
   .ind-panels .ind-panel:hover, .ind-panels .ind-panel:focus-within { flex-grow: 2.2; }
@@ -248,10 +267,20 @@
   .home-section { padding-block: var(--space-10); }
   .hero-foot { grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-7); }
   .hero-foot .home-button { justify-self: end; }
+  .hero-actions { justify-items: end; text-align: right; }
+  .hero-actions .button-row { justify-content: flex-end; }
+  /* Emblem top right (the wall behind the subject in every frame of the loop), actions bottom right. */
+  .home-hero { align-items: stretch; }
+  .hero-content { display: grid; grid-template-rows: auto 1fr auto; padding-top: calc(var(--header-height) + var(--space-4)); }
+  .hero-emblem { grid-row: 1; justify-self: end; width: min(19rem, 30vw, calc((40svh - var(--header-height) - var(--space-4)) * 1.333)); min-width: 12rem; margin: 0 calc(var(--space-3) * -1) 0 0; }
+  .hero-content .hero-foot { grid-row: 3; }
+}
+@media (min-width: 64rem) {
+  .hero-content .hero-foot { display: block; justify-self: end; max-width: none; min-width: max-content; padding-bottom: var(--space-6); }
 }
 @media (max-width: 47.99rem) {
   .scroll-cue { display: none; }
-  .hero-content { padding-bottom: var(--space-8); }
+  .hero-content { padding-bottom: var(--space-6); }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-media video, .cta-media video { display: none; }
