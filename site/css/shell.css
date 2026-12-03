@@ -148,3 +148,14 @@ p { margin: var(--space-0) var(--space-0) var(--space-5); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* No JavaScript below the desktop bar (Quinn run 25 Q-2, Leo 3 Dec): the Menu button can't work, so the nav is
+   always open. Put the header in the page flow so the open nav sits above the content instead of covering it.
+   :root raises specificity over the hero/banner offsets in later files. Browsers without (scripting) skip this. */
+@media (scripting: none) and (max-width: 74.99rem) {
+  :root { scroll-padding-top: var(--space-4); }
+  :root .site-header { position: relative; background: rgb(6 10 17 / 96%); }
+  :root .page-hero, :root .hero-content { padding-top: var(--space-8); }
+  :root .sel-banner { margin-top: 0; }
+  :root .inner-section.no-figure .section-head, :root .sel-results { top: var(--space-5); }
+}
