@@ -314,12 +314,12 @@ def upload_fields(w):
     e = html.escape
     files = "".join(
         f'<div class="field"><label for="f-file-{i}">{e(w[f"upload_label_{i}"])}</label>'
-        f'<input id="f-file-{i}" name="attachment-{i}" type="file" accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf" aria-describedby="f-upload-hint f-upload-error"></div>'
+        f'<input id="f-file-{i}" name="attachment-{i}" type="file" accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf" aria-describedby="f-upload-warning f-upload-hint f-upload-error"></div>'
         for i in (1, 2, 3))
     return (f'\n  <fieldset class="field-wide upload-group" id="f-uploads" data-max-bytes="{UPLOAD_MAX_BYTES}" '
             f'data-error-type="{e(w["upload_error_type"])}" data-error-size="{e(w["upload_error_size"])}">'
             f'<legend>{e(w["upload_legend"])}</legend>'
-            f'<p class="upload-warning">{e(warning)}</p>'
+            f'<p class="upload-warning" id="f-upload-warning">{e(warning)}</p>'
             f'<p class="form-note" id="f-upload-hint">{e(w["upload_hint"])}</p>'
             f'<div class="upload-files">{files}</div>'
             f'<p class="upload-error" id="f-upload-error" role="alert" hidden></p></fieldset>')
