@@ -308,6 +308,9 @@ def upload_fields(w):
     warning = w.get("upload_warning", "").strip()
     if not warning or warning == "PENDING-REMMI":
         sys.exit("build-pages: UPLOADS is on but content/contact-form.md has no upload_warning from Legal (T5.2). Not building.")
+    # Remmi (Legal, 4 Dec): the privacy page update lands before uploads go on.
+    if "upload" not in (ROOT / "content/pages/privacy.md").read_text(encoding="utf-8").lower():
+        sys.exit("build-pages: UPLOADS is on but content/pages/privacy.md doesn't cover uploads yet (T5.2). Not building.")
     e = html.escape
     files = "".join(
         f'<div class="field"><label for="f-file-{i}">{e(w[f"upload_label_{i}"])}</label>'
