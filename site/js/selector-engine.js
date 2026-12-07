@@ -1,5 +1,5 @@
 /* AOE manipulator selector: rules engine (WS9c shell).
- * Implements content/selector/RULES-WS9b.md (DRAFT, held for Nathan's sign-off) against
+ * Implements content/selector/RULES-WS9b.md (Nathan's answers, REC-ALL 7 Dec 2026) against
  * content/selector/selector-data.json. Pure functions, no DOM: the page (selector.js) and the
  * tests (scripts/tests/test-selector.mjs) both use it. Screens on published peak capacity,
  * maximum radius and vertical stroke only. No interpolation, no capacity-at-radius figure.
@@ -10,7 +10,7 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  // Proposed parameters (RULES §2, §3, §5). Nathan sets these (open question Q3); not facts.
+  // Parameters (RULES §2, §3, §5). Accepted by Nathan as proposed, no extra margin (R3 = A, REC-ALL 7 Dec 2026).
   var PARAMS = { INPUT_MAX_KG: 50000, INPUT_MAX_M: 50, NEAR_CAP: 0.80, NEAR_RAD: 0.90, DISPLAY_TOP: 3, LINEAR_PANEL: true };
 
   var OPTIONS = {
@@ -21,13 +21,13 @@
     cog: ['centred', 'off', 'unknown']
   };
 
-  // RULES §2 number parsing. Digits with at most one full stop (".5" and "2.1" accepted; Quinn Q-4).
+  // RULES §2 number parsing. Digits with at most one full stop (".5", "2.1" and, since Nathan's R7 = A, "2." accepted).
   // A leading minus is parsed and then fails the range check. Commas give COMMA. Everything else NOT_NUMBER.
   function parseNumber(raw) {
     var s = String(raw == null ? '' : raw).trim();
     if (s === '') return { error: 'NOT_NUMBER' };
     if (s.indexOf(',') !== -1) return { error: 'COMMA' };
-    if (!/^-?(?:\d+(?:\.\d+)?|\.\d+)$/.test(s)) return { error: 'NOT_NUMBER' };
+    if (!/^-?(?:\d+(?:\.\d*)?|\.\d+)$/.test(s)) return { error: 'NOT_NUMBER' };
     return { value: Number(s) };
   }
 
@@ -102,7 +102,6 @@
     if (R == null) flags.push('RADIUS_UNKNOWN');
     if (V == null) flags.push('TRAVEL_UNKNOWN');
     if (v.cog === 'unknown') flags.push('COG_UNKNOWN');
-    if (v.cog === 'off') flags.push('COG_OFF_CENTRE');
     if (v.headroom === 'yes') flags.push('HEADROOM');
     if (v.movement === 'rotate') flags.push('MOVE_ROTATE');
     if (v.movement === 'tilt') flags.push('MOVE_TILT');
@@ -125,6 +124,8 @@
     if (v.environment === 'other') reasons.push('ENV_OTHER');
     if (v.mounting === 'rail') reasons.push('MOUNT_RAIL');
     if (v.mounting === 'mobile') reasons.push('MOUNT_MOBILE');
+    // Nathan R4 = A (REC-ALL 7 Dec 2026): off-centre loads go straight to a specialist.
+    if (v.cog === 'off') reasons.push('COG_OFF_CENTRE');
     if (M > lim.MAX_CAP) reasons.push('OVERLOAD');
     if (R != null && R > lim.MAX_R) reasons.push('BEYOND_REACH');
     if (V != null && V > lim.MAX_V) reasons.push('TRAVEL_BEYOND');

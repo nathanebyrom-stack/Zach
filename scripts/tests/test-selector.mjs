@@ -41,7 +41,8 @@ eq('T07', [r.state, r.reasons], ['SPECIALIST', ['NO_SINGLE_MATCH']]);
 r = run({ load: '100', tooling: '0', radius: '2.0', travel: '2.5', mounting: 'floor' });
 eq('T08', [r.state, r.reasons], ['SPECIALIST', ['TRAVEL_BEYOND']]);
 r = run({ load: '150', tooling: '20', radius: '3.0', travel: '1.2', mounting: 'floor', cog: 'off' });
-eq('T09', [r.state, r.flags, names(r)], ['CONDITIONAL', ['COG_OFF_CENTRE'], ['mirus 300', 'mirus 500', 'mirus 800', 'mirus 100 (near)', 'mirus 200 (near)']]);
+// Nathan R4 = A (REC-ALL 7 Dec 2026): off-centre goes straight to a specialist, no candidates.
+eq('T09', [r.state, r.reasons, r.flags, r.candidates.length], ['SPECIALIST', ['COG_OFF_CENTRE'], [], 0]);
 r = run({ load: '60', tooling: '5', radius: '2.5', travel: '1.0', mounting: 'overhead', headroom: 'yes' });
 eq('T10', [r.state, r.flags, names(r), !!r.linear], ['CONDITIONAL', ['HEADROOM'],
   ['acer 80', 'mirus 80', 'acer 150', 'mirus 100', 'mirus 200', 'mirus 300', 'mirus 500', 'mirus 800', 'ferax (near)'], true]);
@@ -84,7 +85,11 @@ eq('T27', [r.state, r.reasons], ['SPECIALIST', ['ENV_ATEX', 'MOUNT_MOBILE', 'OVE
 
 // Extra (WS9c): ".5" parses (Quinn Q-4); "2." does not; trims spaces; halves round up; tooling 0 is known.
 eq('X1 .5', S.parseNumber('.5'), { value: 0.5 });
-eq('X2 2.', S.parseNumber('2.'), { error: 'NOT_NUMBER' });
+// Nathan R7 = A (REC-ALL 7 Dec 2026): "2." (phone keyboards) is accepted as 2.
+eq('X2 2.', S.parseNumber('2.'), { value: 2 });
+r = run({ load: '200.', tooling: '30', radius: '3.', travel: '2.', mounting: 'floor' });
+eq('X2b 2. in the form', [r.state, names(r)], ['CANDIDATES', ['mirus 300', 'mirus 500', 'mirus 800', 'mirus 200 (near)']]);
+eq('X2c lone full stop', S.parseNumber('.'), { error: 'NOT_NUMBER' });
 eq('X3 trim', S.parseNumber('  365 '), { value: 365 });
 eq('X4 mm', [S.toMm(2.1), S.toMm(4.0005), S.toMm(0.0015)], [2100, 4001, 2]);
 r = run(Object.assign({}, ok, { tooling: '0' }));

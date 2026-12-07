@@ -1,6 +1,6 @@
 {
   "version": "0.1.0 (WS9a, 2026-12-01)",
-  "status": "provisional — values sourced, rules not yet written; not for publication until Nathan signs off",
+  "status": "values sourced; Acer 80 confirmed (N8a = A); rules per Nathan's REC-ALL answers, Mon 7 Dec 2026 (RULES-WS9b.md)",
   "caveat": "A guide only, not a final specification. Speak to a consultant.",
   "units_note": "Radius and stroke published in mm; _m fields are exact mm/1000 conversions, no rounding. Capacities are 'Max capacity' as published.",
   "source_snapshot": "atis-catalogue.html, scraped from atismanipolatori.com, 'Catalogue updated October 2026'",
@@ -127,7 +127,7 @@
             "radius_mm_as_published": 4100,
             "vertical_stroke_mm_as_published": 1800,
             "catalogue_lines": "313",
-            "note": "Capacity 95 kg per catalogue. '80' is the model name, not the capacity. Handover's 90 kg is not in any local source."
+            "note": "Capacity 95 kg per catalogue. '80' is the model name, not the capacity. Handover's 90 kg is not in any local source. Confirmed by Nathan (N8a = A, 7 Dec 2026)."
           },
           "source_url": "https://www.atismanipolatori.com/en/industrial-manipulators/acer/",
           "source_file": "content/source/atis-catalogue.html (cross-checked: content/source/atis_images_catalog.csv)",

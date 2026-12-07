@@ -17,7 +17,7 @@ The ATISmirus 200 VT is a good example. It takes a window out of its container a
 Image: frames-windows | ATISmirus 300 rigid-arm manipulator with suction cups holding a glazed PVC window frame
 
 ## Section: Food & Beverage
-Sacks, drums, kegs and boxes, often lifted all day long. ATIS has set-ups for food sacks, 200-litre drums, beer kegs and barrels, bins and containers, cheese, and boxes and cartons at the end of the line.
+Sacks, drums, kegs and boxes, often lifted all day long. ATIS has set-ups for food sacks, 200-litre drums, beer kegs, bins and containers, and cheese. At the end of the line, there are set-ups for boxes and cartons too.
 Image: kegs-in-situ | ATISmirus 100 on a floor column beside a keg filler, with pallets of kegs nearby
 
 ## Section: Defence
