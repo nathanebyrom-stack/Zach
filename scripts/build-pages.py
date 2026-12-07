@@ -79,9 +79,13 @@ PREPAINT = """<script>/* Set the header's mobile/desktop state before first pain
 # Release is Nathan's call (WS12). WS7b Starlight (Nova's spec, Leo 2 Dec): a third, opt-in theme; the device
 # setting only ever picks Dark or Light. theme-starlight.css applies only under html[data-theme="starlight"].
 THEMES = "preview"
+# WS7b release switch (Leo's finish push, 5 Dec): STARLIGHT = "preview" keeps the third, opt-in Starlight theme;
+# "off" ships Dark/Light only: no star button, the phone cycling button goes Dark <> Light, and a stored
+# "starlight" choice falls back to the device setting. Nathan decides at release (pack code T2; Leo recommends off).
+STARLIGHT = "preview"
 THEME_KEY = "aoe-theme"
 THEME_HEAD = ("<!-- theme:start (scripts/build-pages.py) --><script>(function () { var t = null; try { t = localStorage.getItem('"
-              + THEME_KEY + "'); } catch (e) {} if (t !== 'light' && t !== 'dark' && t !== 'starlight') t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; "
+              + THEME_KEY + "'); } catch (e) {} if (t !== 'light' && t !== 'dark'" + (" && t !== 'starlight'" if STARLIGHT == "preview" else "") + ") t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; "
               "document.documentElement.setAttribute('data-theme', t); })();</script>\n  <script src=\"/js/theme.js\" defer></script><!-- theme:end -->")
 SUN = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.5v2.2M10 16.3v2.2M1.5 10h2.2M16.3 10h2.2M4 4l1.6 1.6M14.4 14.4 16 16M4 16l1.6-1.6M14.4 5.6 16 4"/></svg>'
 MOON = '<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.6 2.2a7.9 7.9 0 1 0 5.2 12.6A6.6 6.6 0 0 1 12.6 2.2z"/></svg>'
@@ -91,11 +95,11 @@ THEME_LABELS = {"group": "Colour theme", "dark": "Dark theme", "light": "Light t
                 # WS7b: the single cycling button on phones (below 30rem). {current}/{next} take the names below.
                 "cycle": "Colour theme: {current}. Switch to {next}.",
                 "name_dark": "Dark", "name_light": "Light", "name_starlight": "Starlight"}
-THEME_SWITCH = ('<!-- theme-switch:start --><div class="theme-switch" role="group" aria-label="' + THEME_LABELS["group"] + '" data-cycle-label="' + THEME_LABELS["cycle"] + '">'
+THEME_SWITCH = ('<!-- theme-switch:start --><div class="theme-switch' + ('' if STARLIGHT == "preview" else ' theme-switch--two') + '" role="group" aria-label="' + THEME_LABELS["group"] + '" data-cycle-label="' + THEME_LABELS["cycle"] + '">'
                 '<button type="button" data-theme-set="dark" data-name="' + THEME_LABELS["name_dark"] + '" aria-pressed="false" aria-label="' + THEME_LABELS["dark"] + '">' + MOON + '</button>'
                 '<button type="button" data-theme-set="light" data-name="' + THEME_LABELS["name_light"] + '" aria-pressed="false" aria-label="' + THEME_LABELS["light"] + '">' + SUN + '</button>'
-                '<button type="button" data-theme-set="starlight" data-name="' + THEME_LABELS["name_starlight"] + '" aria-pressed="false" aria-label="' + THEME_LABELS["starlight"] + '">' + STAR + '</button>'
-                '</div><!-- theme-switch:end -->')
+                + ('<button type="button" data-theme-set="starlight" data-name="' + THEME_LABELS["name_starlight"] + '" aria-pressed="false" aria-label="' + THEME_LABELS["starlight"] + '">' + STAR + '</button>' if STARLIGHT == "preview" else '')
+                + '</div><!-- theme-switch:end -->')
 
 
 def theme_head():
@@ -285,7 +289,7 @@ def industry_panels():
 
 def prefill_note():
     """WS9c prefill: note shown above the enquiry form once selector answers are copied in (preview only)."""
-    if SELECTOR != "preview":
+    if SELECTOR not in ("preview", "release"):
         return ""
     note = md_table(ROOT / "content/selector/selector-page.md")["prefill_note"]
     return f'\n  <p class="form-note" id="f-prefill-note" role="status" hidden>{html.escape(note)}</p>'
@@ -309,7 +313,7 @@ def upload_fields(w):
     if not warning or warning == "PENDING-REMMI":
         sys.exit("build-pages: UPLOADS is on but content/contact-form.md has no upload_warning from Legal (T5.2). Not building.")
     # Remmi (Legal, 4 Dec): the privacy page update lands before uploads go on.
-    if "upload" not in (ROOT / "content/pages/privacy.md").read_text(encoding="utf-8").lower():
+    if "attach files" not in privacy_text().lower():  # the rendered page must carry the UPLOADS block
         sys.exit("build-pages: UPLOADS is on but content/pages/privacy.md doesn't cover uploads yet (T5.2). Not building.")
     e = html.escape
     files = "".join(
@@ -485,12 +489,13 @@ def build(slug):
     </div>
   </section>''')
     if cta:
-        parts.append(f'  <section class="home-section home-cta" aria-label="Contact"><div class="container">{blocks(cta[1])}</div></section>')
+        lead = selector_link() if slug == "manipulators" else ""
+        parts.append(f'  <section class="home-section home-cta" aria-label="Contact"><div class="container">{lead}{blocks(cta[1])}</div></section>')
     parts.append("</main>")
     names = [n[len("Section: "):] for n, _ in rest if (slug, n[len("Section: "):]) not in HOLD]
     page_title, page_desc = meta.get("title", f"{title} | AOE Engineering"), meta.get("description", "")
     extra = json_ld(slug, page_title, page_desc, names)
-    if slug == "contact" and SELECTOR == "preview":
+    if slug == "contact" and SELECTOR in ("preview", "release"):
         extra += '\n  <script src="/js/contact-prefill.js" defer></script>'  # WS9c prefill (consented copy only)
     if slug == "contact" and UPLOADS == "preview":
         extra += '\n  <script src="/js/contact-upload.js" defer></script>'  # T5.1 upload type/size check
@@ -500,8 +505,39 @@ def build(slug):
     target.write_text(doc)
 
 
+# T5.2 privacy page (Remmi, 5 Dec): content/pages/privacy.md carries <!-- IF X --> … <!-- END X --> blocks.
+# A block is kept only if its feature ships. ANALYTICS stays "off" until Nathan picks a tool (Remmi's 8 conditions).
+# TRANSFERS stays "off" until Dave confirms the Netlify transfer safeguard (Remmi [CONFIRM] 2).
+ANALYTICS = "off"
+TRANSFERS = "off"
+# Set to the release date at release (WS12). Until then the preview says it's a draft.
+PRIVACY_UPDATED = "draft, not yet released"
+
+
+def privacy_text():
+    """privacy.md with the IF blocks resolved for the current flags. Refuses visible [placeholders]."""
+    text = (ROOT / "content/pages/privacy.md").read_text(encoding="utf-8")
+    on = {"UPLOADS": UPLOADS == "preview", "THEMES": THEMES == "preview", "SELECTOR": SELECTOR in ("preview", "release"),
+          "ANALYTICS": ANALYTICS == "on", "TRANSFERS": TRANSFERS == "on"}
+    if on["THEMES"] and globals().get("STARLIGHT", "preview") == "preview":  # Remmi: swap the theme line if Starlight ships
+        text = text.replace("If you choose a light or dark theme,", "If you choose a dark, light or Starlight theme,")
+
+    def keep(m):
+        flag = m.group(1)
+        if flag not in on:
+            sys.exit(f"build-pages: privacy.md has an IF block for unknown feature {flag}. Not building.")
+        return m.group(2) if on[flag] else ""
+    text = re.sub(r"<!-- IF (\w+) -->(.*?)<!-- END \1 -->", keep, text, flags=re.S)
+    text = re.sub(r"<!--.*?-->", "", text, flags=re.S)
+    text = text.replace("[DATE OF RELEASE]", PRIVACY_UPDATED)
+    left = re.findall(r"\[[A-Z][A-Z ,:]*[A-Z]\]|\[CONFIRM[^\]]*\]|\[Turn off[^\]]*\]", text.split("\n## ", 1)[-1])
+    if left:
+        sys.exit(f"build-pages: privacy page would show placeholder text {left}. Not building.")
+    return text
+
+
 def build_privacy():
-    text = (ROOT / "content/pages/privacy.md").read_text()
+    text = privacy_text()
     header, footer = shell("privacy")
     out = []
     for chunk in text.split("\n## ")[1:]:
@@ -692,6 +728,9 @@ def build_insights(articles):
 # /manipulators/selector/ from content/selector/: data (selector-data.json, WS9a), rules wording (RULES-WS9b.md §7)
 # and page words (selector-page.md). Engine: site/js/selector-engine.js (tests: scripts/tests/test-selector.mjs).
 # SELECTOR = "preview": built, noindex, not in nav or sitemap, preview banner. "off": page removed.
+# "release" (built in Leo's finish push, 5 Dec, for Nathan's pack code S1 = A): no banner, indexable, in the sitemap,
+# linked once from the /manipulators/ CTA (Zach's words in selector-page.md). The build refuses "release" unless
+# content/selector/SIGNOFF.md records Nathan's sign-off and the named engineer (pack codes S1, N8e, R5).
 # Nothing else is allowed until Nathan signs off the rules, values and test results (Jenny, 30 Nov). Release
 # (WS12) needs Nathan's sign-off or SELECTOR = "off".
 SELECTOR = "preview"
@@ -717,14 +756,49 @@ def md_table(path, after=None):
     return out
 
 
+SEL_HEADERS = "/manipulators/selector/*\n  X-Robots-Tag: noindex, nofollow\n"
+
+
+def selector_signed_off():
+    """SELECTOR = "release" needs Nathan's sign-off on file (S1 = A, N8e signer, R5)."""
+    f = ROOT / "content/selector/SIGNOFF.md"
+    text = f.read_text(encoding="utf-8") if f.exists() else ""
+    need = {"approved_by": r"^approved_by:[ \t]*Nathan\b.*\S", "signer": r"^signer:[ \t]*\S+"}
+    missing = [k for k, rx in need.items() if not re.search(rx, text, re.M)]
+    if missing:
+        sys.exit(f"build-pages: SELECTOR is 'release' but content/selector/SIGNOFF.md lacks {', '.join(missing)} (Nathan's S1/N8e/R5). Not building.")
+
+
+def selector_link():
+    """The one link to the selector from the /manipulators/ CTA, only once it's released."""
+    if SELECTOR != "release":
+        return ""
+    t = md_table(ROOT / "content/selector/selector-page.md")
+    return (f'<div class="cta-selector"><p>{html.escape(t["manipulators_link_lead"])}</p>'
+            f'<p><a href="/manipulators/selector/">{html.escape(t["manipulators_link_text"])}</a></p></div>')
+
+
+def selector_headers():
+    """X-Robots-Tag noindex on the selector while it's a preview; removed on release."""
+    h = ROOT / "site/_headers"
+    text = h.read_text(encoding="utf-8")
+    has = SEL_HEADERS in text
+    if SELECTOR == "preview" and not has:
+        h.write_text(text.rstrip("\n") + "\n\n" + SEL_HEADERS)
+    elif SELECTOR != "preview" and has:
+        h.write_text(text.replace("\n" + SEL_HEADERS, "").replace(SEL_HEADERS, ""))
+
+
 def build_selector():
     import shutil
     if SELECTOR == "off":
         if SEL_DIR.exists():
             shutil.rmtree(SEL_DIR)
         return
-    if SELECTOR != "preview":
-        raise SystemExit("selector: only 'off' or 'preview' until Nathan signs off (WS9b/WS9c)")
+    if SELECTOR not in ("preview", "release"):
+        raise SystemExit("selector: SELECTOR must be 'off', 'preview' or 'release'")
+    if SELECTOR == "release":
+        selector_signed_off()
     t = md_table(ROOT / "content/selector/selector-page.md")
     rules = md_table(ROOT / "content/selector/RULES-WS9b.md", after="## 7.")
     data = json.loads((ROOT / "content/selector/selector-data.json").read_text(encoding="utf-8"))
@@ -765,8 +839,8 @@ def build_selector():
     cta_book, cta_mail = [x.strip() for x in rules["CTA"].split("·")]
     payload = json.dumps({"data": data, "page": t, "rules": rules, "caveat": caveat}, ensure_ascii=False).replace("</", "<\\/")
     header, footer = shell("manipulators/selector")
-    body = f'''<main class="page-main" id="main" tabindex="-1">
-  <p class="sel-banner" role="note"><span class="container">{e("preview_banner")}</span></p>
+    banner = f'\n  <p class="sel-banner" role="note"><span class="container">{e("preview_banner")}</span></p>' if SELECTOR == "preview" else ""
+    body = f'''<main class="page-main" id="main" tabindex="-1">{banner}
 {page_hero("manipulators/selector", t["h1"], f"<p>{e('intro')}</p>")}
   <section class="home-section sel-section" aria-labelledby="sel-results-heading">
     <div class="container sel-grid">
@@ -785,13 +859,16 @@ def build_selector():
 </main>'''
     extra = ('\n  <link rel="stylesheet" href="/css/selector.css">\n  <script src="/js/selector-engine.js" defer></script>\n  <script src="/js/selector.js" defer></script>'
              f'\n  <script type="application/json" id="sel-data">{payload}</script>')
-    doc = head(t["meta_title"], t["meta_description"], "manipulators/selector", extra)
-    doc = doc.replace('<meta property="og:type"', '<meta name="robots" content="noindex, nofollow">\n  <meta property="og:type"')
+    doc = head(t["meta_title_release"] if SELECTOR == "release" else t["meta_title"], t["meta_description"], "manipulators/selector", extra)
+    if SELECTOR == "preview":
+        doc = doc.replace('<meta property="og:type"', '<meta name="robots" content="noindex, nofollow">\n  <meta property="og:type"')
     SEL_DIR.mkdir(parents=True, exist_ok=True)
     (SEL_DIR / "index.html").write_text(doc + header + "\n\n" + body + "\n" + footer + "\n\n</body>\n</html>\n")
 
 
 if __name__ == "__main__":
+    if SELECTOR == "release":
+        selector_signed_off()  # refuse before any page is written (Quinn, A5 b)
     ARTICLES = approved_articles()
     HAS_INSIGHTS = bool(ARTICLES)
     for slug in BUILD:
@@ -805,8 +882,9 @@ if __name__ == "__main__":
                  "Enquiry sent.", "contact/thanks/index.html")
     refresh_home()
     insight_urls = build_insights(ARTICLES)
-    build_selector()  # preview only: never in the sitemap or nav until Nathan signs off
-    pages = [""] + BUILD
+    build_selector()  # preview: never in the sitemap or nav; release: sitemap + one link from /manipulators/
+    selector_headers()
+    pages = [""] + BUILD + (["manipulators/selector"] if SELECTOR == "release" else [])
     urls = "".join(f"  <url><loc>{SITE}/{p + '/' if p else ''}</loc></url>\n" for p in pages)
     urls += "".join(f"  <url><loc>{SITE}/{p}/</loc><lastmod>{d.isoformat()}</lastmod></url>\n" for p, d in insight_urls)
     (ROOT / "site/sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')

@@ -14,7 +14,8 @@
   var os = window.matchMedia('(prefers-color-scheme: light)');
   var picked = false; // a click this page view counts as a choice even if storage is blocked (Quinn Q-1)
 
-  var THEMES = ['dark', 'light', 'starlight'];
+  // The themes on offer are the buttons the build put in (STARLIGHT "off" leaves out the star button).
+  var THEMES = buttons.map(function (b) { return b.getAttribute('data-theme-set'); });
   function valid(t) { return THEMES.indexOf(t) !== -1; }
   function stored() {
     try { var t = localStorage.getItem(KEY); return valid(t) ? t : null; } catch (e) { return null; }

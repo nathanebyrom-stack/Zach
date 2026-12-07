@@ -253,8 +253,8 @@
 
 /* Generic CTA (inner pages). */
 .home-cta { background: radial-gradient(70% 120% at 100% 0%, rgb(0 67 254 / 30%), transparent 60%), linear-gradient(135deg, #0A2470, #071434 60%, #05080D); border-top: var(--border-width) solid var(--color-line); }
-.home-cta p:first-child { max-width: 22ch; font: var(--weight-heading) clamp(1.9rem, 5vw, 4rem) / 1.02 var(--font-heading); font-stretch: var(--stretch-display); letter-spacing: var(--tracking-heading); color: #fff; }
-.home-cta p:first-child a { color: var(--color-ice); white-space: nowrap; }
+.home-cta .container > p:first-child, .home-cta .cta-selector + p { max-width: 22ch; font: var(--weight-heading) clamp(1.9rem, 5vw, 4rem) / 1.02 var(--font-heading); font-stretch: var(--stretch-display); letter-spacing: var(--tracking-heading); color: #fff; }
+.home-cta .container > p:first-child a, .home-cta .cta-selector + p a { color: var(--color-ice); white-space: nowrap; }
 .home-cta a[href^="mailto"] { overflow-wrap: anywhere; }
 
 /* Scroll reveal (motion.js adds .reveal-ready; reduced motion and no-JS never hide anything). */
