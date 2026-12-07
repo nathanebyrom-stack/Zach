@@ -1,6 +1,6 @@
 # WS9b: selector rules
 
-**Rules reflect Nathan's answers to the selector decision pack (REC-ALL, Mon 7 Dec 2026). They screen on published peak figures only. They are not validated engineering logic. Selector results are signed off by Dave Ogden (N8e = A); this file doesn't record any review by Dave yet.**
+**Rules reflect Nathan's answers to the selector decision pack (REC-ALL, Mon 7 Dec 2026). They screen on published peak figures only. They are not validated engineering logic. Dave Ogden is to sign off selector results (N8e = A). Dave has not reviewed these rules or any result yet.**
 
 Date: 2026-12-01 · Zach, seated by the AOE v2 build loop (run 9). Updated 2026-12-07 for Nathan's REC-ALL answers.
 Inputs: Nathan's V2 Prototype Specification and Technical Handover (Drive), `content/selector/selector-data.json` (v0.1.0, WS9a), `content/selector/REPORT-WS9a.md`.
@@ -111,7 +111,7 @@ Shown separately (V2 spec: "a specialist overhead option") when **all** of these
 
 ## 7. Customer-facing wording (fixed)
 
-Humanized (Dave Ogden profile), then slop-gated: 5/5 clean. Never "suitable", never a safe-working-load claim, no phone.
+Humanized (Dave Ogden profile), then slop-gated: 5/5 clean. COG_OFF_CENTRE and the Linear panel message were revised on 7 Dec 2026 (REC-ALL), re-run through humanize (no change) and slop-gate (5/5), and checked by Edie (`claude/edie/reviews/2026-12-07-aoe-v2-rec-all-selector-words.md`). Never "suitable", never a safe-working-load claim, no phone.
 
 **Always visible, unchanged:** "This is a guide. Speak to a consultant to find out more."
 
