@@ -300,7 +300,7 @@ def prefill_note():
 
 # T5.1 (WS5): upload fields are built but held until Legal's warning line (T5.2, Remmi) is in content/contact-form.md
 # and Nathan releases them. "off" = no upload fields; "preview" = upload fields on (refuses to build without the warning).
-UPLOADS = "off"
+UPLOADS = "preview"
 UPLOAD_MAX_BYTES = 7 * 1024 * 1024  # Netlify Forms: 8 MB per request (docs.netlify.com/manage/forms/setup/); 1 MB left for the text
 
 
@@ -346,6 +346,7 @@ def contact_form():
   <div class="field field-wide"><label for="f-load">What do you need to lift or move?</label><textarea id="f-load" name="message" rows="5" required></textarea></div>
   <div class="field field-wide"><label for="f-weight">{e(w["weight_label"])} <span>(optional)</span></label><input id="f-weight" name="weight-kg" inputmode="decimal" autocomplete="off" aria-describedby="f-weight-hint"><p class="form-note" id="f-weight-hint">{e(w["weight_hint"])}</p></div>''' + upload_fields(w) + f'''
   <div class="field-wide field-check"><input id="f-consult" name="consultation" type="checkbox" value="Yes"><label for="f-consult">{e(w["consult_label"])}</label></div>
+  <div class="field-wide field-check"><input id="f-workshop" name="workshop-adaptations" type="checkbox" value="Yes"><label for="f-workshop">{e(w["workshop_label"])}</label></div>
   <button class="home-button" type="submit">Send</button>
   <p class="form-note">We'll only use your details to reply to your enquiry. See our <a href="/privacy/">privacy policy</a>.</p>
 </form>'''
