@@ -62,6 +62,8 @@ INDUSTRY_PANELS = [  # (section heading, anchor, sector placeholder image, panel
 ]
 SECTOR_NOTE = "The four pictures above are illustrations, not real installations."
 MAIL = '<a href="mailto:davidogden@aoeengineering.com" aria-label="davidogden@aoeengineering.com">davidogden@<wbr>aoeengineering.com</a>'
+PHONE = "03330 540735"
+TEL = f'<a href="tel:+443330540735" class="tel">{PHONE}</a>'
 
 
 PREPAINT = """<script>/* Set the header's mobile/desktop state before first paint so the menu swap never shifts the layout. */
@@ -129,6 +131,7 @@ def navigation(current):
 def inline(text):
     text = html.escape(text, quote=False)
     text = text.replace("davidogden@aoeengineering.com", MAIL)
+    text = text.replace(PHONE, TEL)  # virtual landline, 8 Dec 2026 (Dave 30 Nov; Nathan 8 Dec)
     return re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
 
 

@@ -20,8 +20,9 @@ python3 scripts/csp.py --check >/dev/null && ok "csp.py --check" || bad "csp.py 
 python3 scripts/tests/test-insights.py >/dev/null 2>&1 && ok "insights tests" || bad "insights tests"
 node scripts/tests/test-selector.mjs >/dev/null 2>&1 && ok "selector tests" || bad "selector tests"
 
-# 3. No phone number (M-1, Nathan 30 Nov)
-grep -rIqE '07771|873177|href="tel:' site/ && bad "phone number / tel: link found in site/" || ok "no phone number in site/"
+# 3. No mobile number (M-1, Nathan 30 Nov); the only phone allowed is the virtual landline 03330 540735 (D-01, Nathan 8 Dec)
+grep -rIqE '07771|873177' site/ && bad "Dave's mobile found in site/" || ok "no mobile number in site/"
+grep -rIoE 'href="tel:[^"]*"' site/ | grep -vq 'href="tel:+443330540735"' && bad "unapproved tel: link in site/" || ok "only the approved landline in tel: links"
 
 # 4. Every _redirects target exists in site/
 miss=""

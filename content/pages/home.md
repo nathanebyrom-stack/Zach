@@ -85,13 +85,14 @@ Button: See services
 ## CTA
 Got a lift nobody wants to do?
 
-Book a free consultation. Tell us the load and the problem, and we'll tell you straight what we'd do about it. Rather put it in writing? Email davidogden@aoeengineering.com.
+Book a free consultation. Tell us the load and the problem, and we'll tell you straight what we'd do about it. Rather talk it through? Call 03330 540735. Prefer it in writing? Email davidogden@aoeengineering.com.
 
 Button: Book a free consultation
 
 ## Section: Footer details
 <!-- Shared footer, exactly as Dave Ogden's email footer (Nathan, 17 Oct evening, item 7). Carla: same on every page. -->
 AOE Engineering Ltd, Dorney House, 46-48a High Street, Burnham, Berkshire, SL1 7JP
+T: 03330 540735
 E: davidogden@aoeengineering.com
 W: www.aoeengineering.com
 Registered in England. Registered number: 6716033
@@ -139,6 +140,7 @@ Registered in England. Registered number: 6716033
 | Defence: past work includes military and civil aerospace process equipment; not confidential | J-31, C-09, J-33 |
 | Services all makes of manipulators and lifting equipment | B-11 |
 | Support packages tailored to the customer: scheduled maintenance, statutory inspections, training | B-08, B-09 |
+| Phone 03330 540735 | D-01 |
 | Email davidogden@aoeengineering.com | D-02 |
 | Address | D-03 |
 | Website | D-07 |
