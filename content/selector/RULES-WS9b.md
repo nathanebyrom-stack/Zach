@@ -1,6 +1,6 @@
 # WS9b: selector rules
 
-**Rules reflect Nathan's answers to the selector decision pack (REC-ALL, Mon 7 Dec 2026). They screen on published peak figures only. They are not validated engineering logic. Dave Ogden is to sign off selector results (N8e = A). Dave has not reviewed these rules or any result yet.**
+**Rules reflect Nathan's answers to the selector decision pack (REC-ALL, Mon 7 Dec 2026). They screen on published peak figures only. They are not validated engineering logic. Nathan signs off the selector (8 Dec 2026, on Dave Ogden's authority; replaces N8e = A). Agreed between Nathan and Dave: the selector is a call to action and a guide. Nothing is sold from the website; every result leads to a consultation. Work in progress, to be updated after launch.**
 
 Date: 2026-12-01 · Zach, seated by the AOE v2 build loop (run 9). Updated 2026-12-07 for Nathan's REC-ALL answers.
 Inputs: Nathan's V2 Prototype Specification and Technical Handover (Drive), `content/selector/selector-data.json` (v0.1.0, WS9a), `content/selector/REPORT-WS9a.md`.
@@ -202,7 +202,7 @@ Carried from REPORT-WS9a:
 - **W2.** Load curves and tooling allowances from Dave or ATIS. **Answered: N8b = A.** Open action, not a rule: Leo drafts the load-curve request for Nathan's approval. Until curves are in the data, nothing in these rules changes.
 - **W3.** Any source for the Mirus "radius" and "capacity at max radius" figures. **Answered: N8c = A**; the unsourced figures stay out (§3.5).
 - **W4.** ATISlinear: show 800 kg, or "specialist assessment" only. **Answered: N8d = B**, no figure in the selector; "specialist assessment" only (§6, §7).
-- **W5.** Who signs off selector results. **Answered: N8e = A**, Dave Ogden.
+- **W5.** Who signs off selector results. **Answered: Nathan** (8 Dec 2026, on Dave Ogden's authority; replaces N8e = A, Dave).
 
 From this draft:
 - **Q1.** Sort order. **Answered: R1 = A**, capacity ascending as drafted.
