@@ -41,6 +41,7 @@ Button: Book a free consultation
 ATIS makes four families of pneumatic manipulator. ATISmirus has a rigid arm. ATISacer runs on a double rope, ATISferax works on a lever, and ATISlinear moves up and down on linear guides. Between them they lift from 55 kg to 1,000 kg.
 
 Button: See the manipulators
+Button: Try the manipulator selector (beta) → /manipulators/selector/ (homepage link added on Nathan's instruction, 8 Dec 2026; wording reused from content/selector/selector-page.md)
 
 ## Section: Gripping
 The arm is only half of it. What holds the load matters just as much: mechanical clamps, pneumatic clamps, magnets, forks, hooks or vacuum cups. The right one depends on what you're lifting.

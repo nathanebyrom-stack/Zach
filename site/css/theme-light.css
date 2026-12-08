@@ -81,3 +81,6 @@
 :root[data-theme="light"] :is(.field input, .field textarea, .sel-form input[type="text"], .sel-form input[type="number"], .upload-group):not([aria-invalid="true"]) { border-color: rgb(11 21 36 / 55%); }
 /* Error outlines must win over the rule above (Quinn Q-6). */
 :root[data-theme="light"] :is(.upload-files input, .sel-form input)[aria-invalid="true"] { border-color: #B3261E; }
+/* Ghost button on a light section (Home Manipulators band, selector link, 8 Dec 2026): dark text, no smoked glass. */
+:root[data-theme="light"] .band-machine .button-ghost { background: transparent; color: var(--color-text); border-color: var(--color-line-strong); -webkit-backdrop-filter: none; backdrop-filter: none; }
+:root[data-theme="light"] .band-machine .button-ghost:hover { background: rgb(0 67 254 / 8%); color: var(--color-accent-hi); border-color: var(--color-accent-hi); }
