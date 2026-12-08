@@ -82,7 +82,7 @@ THEMES = "preview"
 # WS7b release switch (Leo's finish push, 5 Dec): STARLIGHT = "preview" keeps the third, opt-in Starlight theme;
 # "off" ships Dark/Light only: no star button, the phone cycling button goes Dark <> Light, and a stored
 # "starlight" choice falls back to the device setting. Nathan decides at release (pack code T2; Leo recommends off).
-STARLIGHT = "preview"
+STARLIGHT = "off"
 THEME_KEY = "aoe-theme"
 THEME_HEAD = ("<!-- theme:start (scripts/build-pages.py) --><script>(function () { var t = null; try { t = localStorage.getItem('"
               + THEME_KEY + "'); } catch (e) {} if (t !== 'light' && t !== 'dark'" + (" && t !== 'starlight'" if STARLIGHT == "preview" else "") + ") t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; "
@@ -733,7 +733,7 @@ def build_insights(articles):
 # content/selector/SIGNOFF.md records Nathan's sign-off and the named engineer (pack codes S1, N8e, R5).
 # Nothing else is allowed until Nathan signs off the rules, values and test results (Jenny, 30 Nov). Release
 # (WS12) needs Nathan's sign-off or SELECTOR = "off".
-SELECTOR = "preview"
+SELECTOR = "release"
 SEL_DIR = ROOT / "site/manipulators/selector"
 
 
