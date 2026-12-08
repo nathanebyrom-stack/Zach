@@ -113,6 +113,9 @@ def theme_switch():
 def navigation(current):
     links = []
     pages = PAGES[:-1] + [("insights", "Insights"), PAGES[-1]] if HAS_INSIGHTS else PAGES
+    if SELECTOR == "release":  # own menu tab once released (Nathan, 8 Dec 2026)
+        i = [slug for slug, _ in pages].index("manipulators") + 1
+        pages = pages[:i] + [("manipulators/selector", "Manipulator selector")] + pages[i:]
     for slug, label in pages:
         href = f"/{slug}/" if slug else "/"
         active = ' aria-current="page"' if current == slug else ""

@@ -161,3 +161,6 @@ p { margin: var(--space-0) var(--space-0) var(--space-5); }
   :root .sel-banner { margin-top: 0; }
   :root .inner-section.no-figure .section-head, :root .sel-results { top: var(--space-5); }
 }
+/* Keep two-word menu items ("Manipulator selector") on one line on desktop (8 Dec 2026). */
+@media (min-width: 75rem) { .site-header .nav-list a { white-space: nowrap; } }
+@media (min-width: 75rem) and (max-width: 84.99rem) { .site-header .nav-list a { padding-inline: var(--space-2); } .site-header .nav-list .contact-link { padding-inline: var(--space-4); margin-left: var(--space-2); } }
