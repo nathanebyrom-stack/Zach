@@ -1,0 +1,7 @@
+# Old Wix pages → new site (301). Ruby's list (claude/aoe/v2/wix-url-list.md, 5 Dec 2026; Google index). Wayback sweep still owed. No /blank-* catch-all (Zach: evidence-only, avoids soft 404s).
+/blank-4    /services/   301
+/blank-1    /about/      301
+/blank-2       /manipulators/  301
+/blank-5       /contact/       301
+/case-studies  /solutions/     301
+/book-online   /contact/       301

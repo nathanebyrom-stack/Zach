@@ -19,8 +19,8 @@ The rigid arm. Six models, from 115 kg right up to 1,000 kg, which makes it the 
 
 What does that look like on the floor? ATIS has set up ATISmirus arms to tilt bushings, move boilers off a conveyor onto a trolley, stack taped boxes on a pallet three at a time and feed metal sheets into a machine.
 
-Take the ATISmirus 200 VT, set up for windows. It picks each window out of its container and puts it down on a forklift. Suction cups adjust for different sizes and thicknesses. A brake holds the load still while the operator grips and lets go. And if the vacuum drops suddenly, safety valves keep hold of the window.
-Image: boilers-forks | ATISmirus 200 rigid-arm manipulator with covered forks, holding a boiler
+One of those set-ups is an ATISmirus 200 with covered forks. It takes boilers off a roller conveyor and onto an assembly trolley.
+Image: boilers-forks | ATISmirus 200 rigid-arm manipulator on a self-supporting column, lifting a boiler on covered forks
 
 ## Section: ATISacer: double rope
 Double rope. Three models, 55 kg to 150 kg.
@@ -32,16 +32,26 @@ Double rope. Three models, 55 kg to 150 kg.
 | ATISacer 150 | 150 kg | 5,000 mm | 1,800 mm |
 
 ATIS has used an ATISacer 55 with a shaped hook to lift paint drums off a production line and onto a pallet.
-Image: sacks-acer150 | ATISacer 150 double-rope manipulator with a suction gripper lifting a sack
+Image: sacks-acer150 | ATISacer 150 double-rope manipulator with its pneumatic gripper on top of a sack
 
 ## Section: ATISferax: lever
-The lever manipulator. Just the one model: up to 80 kg, 4,000 mm of reach and 1,500 mm of vertical stroke. ATIS describes it as low inertia.
+The lever manipulator. Just the one model. ATIS describes it as low inertia.
+
+| Model | Max capacity | Radius | Vertical stroke |
+|---|---|---|---|
+| ATISferax | 80 kg | 4,000 mm | 1,500 mm |
 
 ## Section: ATISlinear: linear guides
-Straight up and down on linear guides, hung from an overhead rail. Up to 800 kg.
+Straight up and down on linear guides, hung from an overhead rail.
+
+| Model | Max capacity | Radius | Vertical stroke |
+|---|---|---|---|
+| ATISlinear | 800 kg | Not published | Not published |
+
+ATIS doesn't publish a radius or stroke for it. Tell us about your layout and we'll work it through with you.
 
 ATIS has run an ATISlinear on a runway with a pneumatic clamp to carry frames from a production line to a bench.
-Image: frames-linear | ATISlinear manipulator with a pneumatic clamp for frames
+Image: frames-linear | ATISlinear manipulator fitted with a pneumatic clamp for frames, with no load attached
 
 ## Section: Mounting
 <!-- Jenny: every mounting below is [VERIFY]. They come from image file names on the ATIS executions page, not page text. Check the live page before approval; cut any that don't match. -->
@@ -64,14 +74,14 @@ Then we get on with it. Design, build, installation, commissioning. If your work
 After that, we service manipulators and lifting equipment of every make, ATIS or not.
 
 For kit we supply, we'll put together a support package around you: scheduled maintenance, statutory inspections and training for your team.
-Image: strips-arm | ATISmirus 200 with a multi-cup suction gripper on a floor column
+Image: strips-arm | ATIS rigid-arm manipulator on a floor column, its three-arm suction gripper on a rubber strip
 
 ## CTA
 Not sure which manipulator fits your load? Book a free consultation and we'll talk it through.
 
 Or email davidogden@aoeengineering.com.
 
-Button: Contact us
+Button: Book a free consultation
 
 ## Meta
 - Title tag: Industrial Manipulators | UK Agent for ATIS | AOE
@@ -96,12 +106,16 @@ Button: Contact us
 | Services afterwards; every make | A-06, B-11 |
 | ATISmirus rigid arm; six models and their figures; widest capacity spread (derived) | E-03, E-04 to E-09, compared with E-11 to E-16 |
 | ATISmirus applications: bushings tilted; boilers conveyor to trolley; taped boxes three at a time onto pallets; metal sheets into a machine (all ATIS applications) | K-05, K-03, K-04, K-06 |
-| ATISmirus 200 VT: windows from container to forklift; adjustable suction cups; brake holds load; safety valves on vacuum loss | I-01, I-02, I-05, I-06, I-07 |
+| ATISmirus 200 with covered forks: boilers from a roller conveyor to an assembly trolley (ATIS application) | K-03 |
 | ATISacer double rope; three models and their figures | E-10, E-11 to E-13 |
 | ATISacer 55 with shaped hook, paint drums line to pallet (ATIS application) | K-02 |
-| ATISferax lever; 80 kg, 4,000 mm, 1,500 mm; low inertia (attributed to ATIS) | E-14, E-15 |
-| ATISlinear linear guides, overhead rail, 800 kg | E-16, E-17 |
+| ATISferax lever; one model; table: 80 kg, 4,000 mm, 1,500 mm; low inertia (attributed to ATIS) | E-14, E-15 |
+| ATISlinear linear guides, overhead rail; table: 800 kg | E-16, E-17 |
+| ATISlinear radius and vertical stroke not published by ATIS (absence: E-16 gives capacity only; catalogue card has no radius or stroke) | E-16, E-17 |
 | ATISlinear on a runway with pneumatic clamp, frames line to bench (ATIS application) | K-07 |
+| Photo caption: ATISacer 150 double-rope with pneumatic gripper, sack | P-07 |
+| Photo caption: ATISlinear with pneumatic clamp for frames | P-02 |
+| Photo caption: ATIS rigid-arm manipulator with three-arm suction gripper, rubber strips | P-08 |
 | Mounting options [VERIFY] | F-01 to F-09 |
 | Not every job needs automation; options with best return | A-04 |
 | Looks at options, concept designs | B-02 |

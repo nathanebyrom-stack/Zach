@@ -12,7 +12,7 @@ And if automation isn't the answer, we'll say so.
 Short of capacity, or the right skills in-house? We'll source and manage the manufacture and assembly of custom components and equipment for you. Ask us for a quote.
 
 We design and build manipulators too, then install and commission them. We're the UK agent for ATIS, and we supply manipulators and equipment from other makers where they suit the job better.
-Image: strips-wide | ATISmirus 200 with a three-arm suction gripper over a pallet
+Image: strips-wide | Three-arm suction gripper on an ATIS rigid-arm manipulator, over rubber strips on a pallet
 
 ## Section: Workshop adaptations
 New machinery often means changes to the workshop. We make them. You don't have to organise any of it.
@@ -25,14 +25,14 @@ We service manipulators and lifting equipment of every make. ATIS or anyone else
 
 ## Section: Equipment support
 For equipment we supply, we'll put together a care package around you. It can cover scheduled maintenance, statutory inspections and training for your team.
-Image: drums-tipper | ATISmirus 100 with a gripper that turns drums upside down
+Image: drums-tipper | ATISmirus 100 tipping gripper holding a stainless steel beer keg in its cradle
 
 ## CTA
 Want to talk through a project? Book a free consultation.
 
-Or email davidogden@aoeengineering.com.
+You can also email davidogden@aoeengineering.com.
 
-Button: Contact us
+Button: Book a free consultation
 
 ## Meta
 - Title tag: Engineering Services & Manipulator Servicing | AOE
@@ -54,4 +54,5 @@ Button: Contact us
 | Project management; own projects and standalone | B-06, B-07 |
 | Services all makes | B-11 |
 | Support package: maintenance, statutory inspections, training | B-08, B-09 |
-| Contact | D-01, D-02 |
+| Photo caption: ATIS rigid-arm manipulator with three-arm suction gripper, rubber strips on a pallet | P-08 |
+| Contact | D-02 |

@@ -101,7 +101,8 @@
       const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
       list.forEach((v, i) => {
         const p = parts(v);
-        tl.to(p.img, { yPercent: -6, duration: 1, ease: 'none' }, i);
+        // T2.2 (Iris): no parallax on the framed in-situ photo, or it slides out of its frame and tint.
+        if (!p.media.classList.contains('verb-photo')) tl.to(p.img, { yPercent: -6, duration: 1, ease: 'none' }, i);
         if (i === list.length - 1) return;
         const n = parts(list[i + 1]);
         const at = i + 0.62;
@@ -160,7 +161,9 @@
     }
     /* Machine cut-outs and inner-page figures: restrained depth. */
     gsap.utils.toArray('.machine-stage .machine, .section-figure img').forEach(img => {
-      gsap.fromTo(img, { y: 36 }, { y: -36, ease: 'none', scrollTrigger: { trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } });
+      /* T2.3b: the caption rides with its photo, so the photo never slides over it (Quinn Q-1). */
+      const t = [img, ...img.parentElement.querySelectorAll(':scope > .img-caption')];
+      gsap.fromTo(t, { y: 36 }, { y: -36, ease: 'none', scrollTrigger: { trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } });
     });
     gsap.utils.toArray('.machine-grid .giant').forEach(h => {
       /* Drift inward only, so the heading never crosses the page gutter. */

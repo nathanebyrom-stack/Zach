@@ -16,7 +16,10 @@ We supply the equipment, fit it, adapt your workshop and service it afterwards. 
 Design. Supply. Fit. Service.
 And if your workshop needs changing to take the new kit, we do that too.
 
-Button: Send us a message
+**Live (T6.2a, Nathan 30 Nov):** Nathan's 360 Process emblem replaces the Option C lettering. The h1 is the emblem image; its alt text is the heading: "Design, Supply, Fit, Service: AOE's 360 process. We will even adapt the workshop where needed." The lead line above is removed from the page because the emblem's own tagline says the same thing (Zach, 30 Nov).
+
+Button: Book a free consultation
+Under buttons: Tell us what you're lifting. The first conversation is free.
 
 ## Section: What we do
 Heavy, awkward or easy to damage? That's the kind of load we deal with. AOE Engineering supplies the lifting equipment and takes repetitive handling off your people.
@@ -25,12 +28,14 @@ We design manipulators, build them, install them and commission them. If your wo
 
 We're the UK agent for ATIS and supply its manipulators. We also supply manipulators and equipment from other makers, and pick whatever suits your process.
 
-## Section: Honest about automation
-Automation isn't right for every company. If it isn't right for yours, we'll say so.
+## Section: Is automation right for you?
+Not every lift needs a manipulator.
 
-Where it would make a serious difference, we lay out the options and show you which one gives the best return. Then it's your call.
+It's worth a closer look if the lift takes two people, or one person struggles with it. If parts get damaged on the way. If it happens many times a shift, or people find ways to avoid doing it.
 
-We'd rather work with you for years than sell you one machine.
+Tell us what you move and where it hurts. We'll say honestly whether automating it is worth the money. Sometimes the answer isn't a manipulator, and you'll hear that from us.
+
+Button: Book a free consultation
 
 ## Section: Manipulators
 ATIS makes four families of pneumatic manipulator. ATISmirus has a rigid arm. ATISacer runs on a double rope, ATISferax works on a lever, and ATISlinear moves up and down on linear guides. Between them they lift from 55 kg to 1,000 kg.
@@ -63,6 +68,7 @@ Button: See solutions
 
 ## Section: Industries
 Automotive. Windows & Doors. Food & Beverage. Defence.
+Under the panels: The four pictures above are illustrations, not real installations.
 
 In Defence we supply and install lifting equipment. Past work includes process equipment for military and civil aerospace.
 
@@ -76,11 +82,11 @@ For equipment we supply, we'll put together a support package to suit you: sched
 Button: See services
 
 ## CTA
-Got a load that's hard to handle? Tell us about it.
+Got a lift nobody wants to do?
 
-Or email davidogden@aoeengineering.com.
+Book a free consultation. Tell us the load and the problem, and we'll tell you straight what we'd do about it. Rather put it in writing? Email davidogden@aoeengineering.com.
 
-Button: Send us a message
+Button: Book a free consultation
 
 ## Section: Footer details
 <!-- Shared footer, exactly as Dave Ogden's email footer (Nathan, 17 Oct evening, item 7). Carla: same on every page. -->
@@ -98,7 +104,8 @@ Registered in England. Registered number: 6716033
 - Manipulators section image: none yet (TODO-IMAGE).
 - Gripping section image: none yet (TODO-IMAGE).
 - Solutions section image: none yet (TODO-IMAGE).
-- Industries section image: none yet (TODO-IMAGE).
+- Industries panels: Nathan's four Sector Placeholder illustrations, decorative (alt=""); not ATIS, not AOE installations.
+- Hero emblem: Design, Supply, Fit, Service: AOE's 360 process. We will even adapt the workshop where needed.
 
 ## Claims
 | Claim on page | Source line in sources.md |
@@ -113,8 +120,9 @@ Registered in England. Registered number: 6716033
 | Adapts the workshop; customer doesn't have to organise it | B-10 |
 | UK agent for ATIS, supplies its manipulators | A-05 |
 | Supplies manipulators and equipment from other makers (none named) | A-10 |
-| Automation isn't right for every company; options with best return | A-04 |
-| Long-term working relationships over one-off sales | A-03 |
+| Not every lift needs a manipulator; we'll say honestly whether it's worth automating; sometimes the answer isn't a manipulator | A-04; WS4 copy claude/zach/copy/2026-11-30-aoe-v2-ws4-consultation.md |
+| Lift checklist: takes two people or one struggles; parts damaged; many times a shift; people avoid it | AOE Services post 03 (Edie review 2026-10-25-aoe-services-series), via WS4 copy |
+| Free consultation; first conversation is free | Nathan's direction, 30 Nov (WS4) |
 | Four ATIS families, all pneumatic; rigid arm, double rope, lever, linear | E-01, E-02, E-03, E-10, E-14, E-16 |
 | Capacities 55 kg to 1,000 kg | E-18 |
 | Six gripper types | G-01 |

@@ -34,6 +34,8 @@
   --color-dim: #8D96A3;
   --color-line: rgb(181 188 196 / 18%);
   --color-line-strong: rgb(181 188 196 / 34%);
+  /* Form field outlines: 4.1:1 on the field fill (WCAG 1.4.11 wants 3:1; Quinn Q-3). */
+  --color-field-line: #6B7480;
   /* The single accent: electric blue from the logo bar, plus lighter tints of it for light and type. */
   --color-accent: #0043FE;
   --color-accent-hi: #2C67FF;
