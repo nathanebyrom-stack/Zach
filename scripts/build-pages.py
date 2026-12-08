@@ -514,7 +514,7 @@ def build(slug):
 ANALYTICS = "off"
 TRANSFERS = "off"
 # Set to the release date at release (WS12). Until then the preview says it's a draft.
-PRIVACY_UPDATED = "draft, not yet released"
+PRIVACY_UPDATED = "8 December 2026"
 
 
 def privacy_text():
