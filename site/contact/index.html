@@ -84,6 +84,7 @@
 }
   </script>
   <script src="/js/contact-prefill.js" defer></script>
+  <script src="/js/contact-upload.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -126,9 +127,9 @@
   <section class="home-section inner-section tint-b no-figure" id="consultation-section" aria-labelledby="consultation">
     <div class="container inner-grid">
       <div class="section-head"><p class="sec-num" aria-hidden="true">02</p><h2 id="consultation">Book a free consultation</h2></div>
-      <div class="section-copy"><p>Tell us what you need to lift or move, what it weighs and how often it happens. A photo helps. If you've got one, email it to <a href="mailto:davidogden@aoeengineering.com" aria-label="davidogden@aoeengineering.com">davidogden@<wbr>aoeengineering.com</a> as well. We'll come back to you and talk it through, and it won't cost you anything.</p>
+      <div class="section-copy"><p>Tell us what you need to lift or move, what it weighs and how often it happens. A photo or drawing helps. You can attach up to three below. We'll come back to you, talk it through, and it won't cost you anything.</p>
 <p>If it isn't worth automating, we'll tell you that too.</p>
-<form class="enquiry-form" name="enquiry" method="POST" action="/contact/thanks/" data-netlify="true" netlify-honeypot="company-website">
+<form class="enquiry-form" name="enquiry" method="POST" action="/contact/thanks/" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="company-website">
   <input type="hidden" name="form-name" value="enquiry">
   <p class="visually-hidden" aria-hidden="true"><label>Leave this empty <input name="company-website" tabindex="-1" autocomplete="off"></label></p>
   <p class="form-note" id="f-prefill-note" role="status" hidden>Your selector answers are in the message box below. Check them, change anything you like, then add your details and press Send.</p>
@@ -138,7 +139,9 @@
   <div class="field"><label for="f-phone">Phone <span>(optional)</span></label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
   <div class="field field-wide"><label for="f-load">What do you need to lift or move?</label><textarea id="f-load" name="message" rows="5" required></textarea></div>
   <div class="field field-wide"><label for="f-weight">Approx. weight (kg) <span>(optional)</span></label><input id="f-weight" name="weight-kg" inputmode="decimal" autocomplete="off" aria-describedby="f-weight-hint"><p class="form-note" id="f-weight-hint">A rough figure will do.</p></div>
+  <fieldset class="field-wide upload-group" id="f-uploads" data-max-bytes="7340032" data-error-type="One of your files isn&#x27;t a JPG, PNG or PDF. Please swap it for one that is." data-error-size="Your files add up to more than 7 MB. Take one out or send smaller ones."><legend>Photos or drawings</legend><p class="upload-warning" id="f-upload-warning">Please only upload files you&#x27;re free to share, and nothing confidential. For sensitive drawings, contact us first and we&#x27;ll agree how to send them.</p><p class="form-note" id="f-upload-hint">JPG, PNG or PDF. Up to 3 files, 7 MB in total.</p><div class="upload-files"><div class="field"><label for="f-file-1">File 1</label><input id="f-file-1" name="attachment-1" type="file" accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf" aria-describedby="f-upload-warning f-upload-hint f-upload-error"></div><div class="field"><label for="f-file-2">File 2</label><input id="f-file-2" name="attachment-2" type="file" accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf" aria-describedby="f-upload-warning f-upload-hint f-upload-error"></div><div class="field"><label for="f-file-3">File 3</label><input id="f-file-3" name="attachment-3" type="file" accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf" aria-describedby="f-upload-warning f-upload-hint f-upload-error"></div></div><p class="upload-error" id="f-upload-error" role="alert" hidden></p></fieldset>
   <div class="field-wide field-check"><input id="f-consult" name="consultation" type="checkbox" value="Yes"><label for="f-consult">Yes, I&#x27;d like the free consultation</label></div>
+  <div class="field-wide field-check"><input id="f-workshop" name="workshop-adaptations" type="checkbox" value="Yes"><label for="f-workshop">Workshop adaptations needed</label></div>
   <button class="home-button" type="submit">Send</button>
   <p class="form-note">We'll only use your details to reply to your enquiry. See our <a href="/privacy/">privacy policy</a>.</p>
 </form></div>
