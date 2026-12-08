@@ -2,12 +2,12 @@
 |---|---|
 | meta_title | Manipulator selector (preview) &#124; AOE Engineering |
 | meta_description | Check your load against the published maximum capacity, radius and stroke of ATIS manipulators. A guide only: a specialist still checks your job. |
-| h1 | Manipulator selector |
-| intro | Give us the load and the job, and we'll check it against the published maximum capacity, radius and stroke of each ATIS manipulator. It's a guide, not an answer: a specialist still has to look at your job. |
+| h1 | Manipulator selector (beta) |
+| intro | Give us the load and the job, and we'll check it against the published maximum capacity, radius and stroke of each ATIS manipulator. The selector is in beta, so we're adding to it as we go. It's a guide, not an answer: a specialist still has to look at your job. |
 | preview_banner | Preview for internal review only, not signed off and not for publication. |
-| meta_title_release | Manipulator selector &#124; AOE Engineering |
+| meta_title_release | Manipulator selector (beta) &#124; AOE Engineering |
 | manipulators_link_lead | For a first look before we talk, the selector screens your load, radius and travel against ATIS's published maximums. It's a guide, not an answer: a specialist still checks your job. |
-| manipulators_link_text | Try the manipulator selector |
+| manipulators_link_text | Try the manipulator selector (beta) |
 | nojs | This guide needs JavaScript, so if yours is switched off, book a free consultation instead. |
 | legend_job | About the load |
 | legend_setup | About the set-up |
