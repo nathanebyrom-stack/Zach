@@ -60,6 +60,7 @@ def main():
     for page in ["index.html", "about/index.html", "insights/index.html", "insights/test-article-one/index.html"]:
         check('href="/insights/"' in (site / page).read_text(), f"nav has Insights on {page}")
     art = (ins / "test-article-one/index.html").read_text()
+    check('src="/assets/atis/drums-mirus300.webp"' in art and "<figure" in art, "article renders its Image: figure")
     check('aria-current="true"' in art and 'href="/insights/" aria-current="true"' in art, "article page marks Insights as current section")
     check('<meta property="og:type" content="article">' in art, "article og:type")
     check('<link rel="canonical" href="https://www.aoeengineering.com/insights/test-article-one/">' in art, "article canonical")

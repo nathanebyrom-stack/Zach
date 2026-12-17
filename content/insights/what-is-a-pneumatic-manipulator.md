@@ -2,9 +2,9 @@
 title: What is a pneumatic manipulator?
 slug: what-is-a-pneumatic-manipulator
 description: A plain-English guide to pneumatic manipulators: how they carry the weight, the gripping tools on the end, and where they fit in a UK workshop.
-status: draft
-approved_by:
-date: 2026-12-16
+status: approved
+approved_by: Nathan, 2026-12-17 (this article only)
+date: 2026-12-17
 # date: proposed (Leo, 5 Dec): first Wednesday 09:00 slot after Nathan's release sign-off; Nathan sets the launch date (WS10)
 author: AOE Engineering
 voice_pass: Zach, Dave Ogden profile, 5 Dec 2026; slop-gate 5/5
