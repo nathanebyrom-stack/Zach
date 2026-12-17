@@ -638,15 +638,20 @@ def nice_date(d):
 def article_html(body):
     """Body markdown: `## ` headings, paragraphs, `- ` lists, tables (same renderer as the pages)."""
     out, chunk = [], []
+    def section(lines):
+        # blocks() collects `Image:` lines into the global `figures`; emit them after their section's text.
+        html_ = blocks(lines) + "".join(figures)
+        figures.clear()
+        return html_
     for line in body.splitlines():
         if line.startswith("## "):
-            out.append(blocks(chunk)); chunk = []
+            out.append(section(chunk)); chunk = []
             out.append(f'<h2 id="{slugify(line[3:])}">{html.escape(line[3:].strip())}</h2>')
         elif line.startswith("# "):
             continue  # the title comes from front matter
         else:
             chunk.append(line)
-    out.append(blocks(chunk))
+    out.append(section(chunk))
     return "\n".join(x for x in out if x)
 
 

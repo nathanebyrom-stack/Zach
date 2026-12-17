@@ -18,3 +18,5 @@ Fixture paragraph with **bold** text.
 | Column | Value |
 |---|---|
 | Row | 1 |
+
+Image: drums-mirus300 | Fixture image

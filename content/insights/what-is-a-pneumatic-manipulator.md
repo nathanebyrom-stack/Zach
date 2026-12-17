@@ -2,9 +2,9 @@
 title: What is a pneumatic manipulator?
 slug: what-is-a-pneumatic-manipulator
 description: A plain-English guide to pneumatic manipulators: how they carry the weight, the gripping tools on the end, and where they fit in a UK workshop.
-status: draft
-approved_by:
-date: 2026-12-16
+status: approved
+approved_by: Nathan, 2026-12-17 (this article only)
+date: 2026-12-17
 # date: proposed (Leo, 5 Dec): first Wednesday 09:00 slot after Nathan's release sign-off; Nathan sets the launch date (WS10)
 author: AOE Engineering
 voice_pass: Zach, Dave Ogden profile, 5 Dec 2026; slop-gate 5/5
@@ -12,6 +12,12 @@ red_check: 2026-12-05 PASS WITH FIXES, fixes applied (Zach)
 edie: 2026-12-05 PASS WITH FIXES, fixes applied
 # slop-gate: 5/5 CLEAN (SlopMonster deslop.py on body copy, re-run 5 Dec 2026 after Red fixes; rival-model pass not run)
 # review chain: Red -> humanize -> slop-gate -> Edie -> Nathan
+# internal source notes (not published):
+# AOE services wording and "At AOE you'll only ever speak to an engineer": approved AOE site copy (Nathan, 3 Dec 2026), not an external source.
+# AOE workshop adaptations ("we take that on so the customer doesn't have to"): Nathan Byrom, answers to Jenny, 17 Oct 2026, §4. Internal source.
+# Undated ATIS pages (Industrial manipulators overview, Gripping systems): live current manufacturer pages, accessed 5 Dec 2026. Other ATIS pages modified 29 Oct to 10 Nov 2026.
+# [RESOLVED, Edie 5 Dec] Softened to Red's wording "is usually the first choice to make" (advice, not a claim about buyers). Dave may restore "the first choice most buyers have to make" if true to his experience; no answer needed for release.
+# [CONFIRM] Nathan (5-year rule, note only): undated ATIS overview and gripping systems pages cited as live current manufacturer pages.
 ---
 
 # What is a pneumatic manipulator?
@@ -24,6 +30,8 @@ It's an arm that carries the weight of the load so the operator doesn't have to.
 
 ATIS, whose manipulators we supply in the UK, calls its rope models "zero-gravity balancers". Fair enough. The idea is that once the part is gripped it feels close to weightless, and in ATIS's words the operator "can guide it with great ease, maintaining control at all times."
 
+
+Image: plates-mirus200 | ATISmirus 200 rigid-arm manipulator with a pneumatic gripper holding a round toothed metal plate
 ## Why "pneumatic"?
 
 The ATIS ranges run on compressed air only. The published supply is 0.5 to 0.8 MPa of clean, dry, oil-free air, so check your own compressed air first. For the rigid-arm ATISmirus range, ATIS points out there is no need for an electrical connection. That's one less supply to run to the workstation.
@@ -43,6 +51,8 @@ Everyone looks at the arm. It's the gripping tool that decides whether the job w
 
 A drum, a glass panel, a stator and a sack of granules all need something different. Give the gripper as much thought as the arm. It's where a good supplier earns their keep.
 
+
+Image: drums-mirus300 | ATISmirus 300 rigid-arm manipulator with a pneumatic clamp gripping the rim of a lubricant drum
 ## Four types of ATIS manipulator
 
 ATIS builds manipulators in four families, each for a different kind of job:
@@ -54,12 +64,16 @@ ATIS builds manipulators in four families, each for a different kind of job:
 
 Rigid arm or rope is usually the first choice to make, so we cover it in its own article.
 
+
+Image: sacks-acer150 | ATISacer 150 double-rope manipulator with its pneumatic gripper on top of a sack
 ## Mounting options
 
 Most of the ranges can go on a column fixed to the floor, a self-supporting base, a fixed overhead mount, or overhead on rails so the arm can travel along a line. ATISlinear can also sit on an overhead crane. Which one is right depends on your floor, your ceiling and how far the load has to travel.
 
 That is often where the real work is. Fitting a manipulator can mean changes to the workshop around it, and we take that on so the customer doesn't have to.
 
+
+Image: kegs-in-situ | ATISmirus 100 on a floor column beside a keg filler, with pallets of kegs nearby
 ## Why fit a manipulator?
 
 HSE's guidance on manual handling sets out an order. Avoid hazardous manual handling so far as is reasonably practicable. Assess what you can't avoid. Then reduce the risk to as low as is reasonably practicable. It names mechanising the process as one way to avoid it, and says "Where possible, provide mechanical help".
@@ -88,10 +102,3 @@ All opened 5 Dec 2026.
 8. HSE, Manual handling at work (avoid, assess, reduce): https://www.hse.gov.uk/msd/manual-handling/index.htm
 9. HSE, Avoid hazardous manual handling ("automating or mechanising the process"): https://www.hse.gov.uk/msd/manual-handling/avoid-hazardous-manual-handling.htm
 10. HSE, Reduce the risk of injury ("Where possible, provide mechanical help"): https://www.hse.gov.uk/msd/manual-handling/reduce-risk-injury.htm
-
-AOE services wording and "At AOE you'll only ever speak to an engineer": approved AOE site copy (Nathan, 3 Dec 2026), not an external source.
-AOE workshop adaptations ("we take that on so the customer doesn't have to"): Nathan Byrom, answers to Jenny, 17 Oct 2026, §4. Internal source.
-Undated ATIS pages (Industrial manipulators overview, Gripping systems): live current manufacturer pages, accessed 5 Dec 2026. Other ATIS pages modified 29 Oct to 10 Nov 2026.
-
-[RESOLVED, Edie 5 Dec] Softened to Red's wording "is usually the first choice to make" (advice, not a claim about buyers). Dave may restore "the first choice most buyers have to make" if true to his experience; no answer needed for release.
-[CONFIRM] Nathan (5-year rule, note only): undated ATIS overview and gripping systems pages cited as live current manufacturer pages.
