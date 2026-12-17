@@ -10,6 +10,8 @@ approved_by:
 voice_pass: Dave Ogden profile (content/voice), 17 Dec 2026
 slop_gate: 5/5 clean, 17 Dec 2026 (rival-model pass not run)
 # review chain still to run: Red -> Edie -> Nathan
+# internal source notes (not published):
+# AOE services wording and "At AOE you'll only ever speak to an engineer": approved AOE site copy (Nathan, 3 Dec 2026). Internal source.
 ---
 
 # Manual handling injury statistics 2025/26: what HSE's new figures mean for your shop floor
@@ -104,5 +106,4 @@ All figures checked on 17 December 2026.
 6. HSE, Avoid hazardous manual handling ("automating or mechanising the process"; "The best time to decide about mechanisation or automation is when you design plant or work systems."): https://www.hse.gov.uk/msd/manual-handling/avoid-hazardous-manual-handling.htm
 7. HSE, Reduce the risk of injury ("Where possible, provide mechanical help, for example a sack trolley or hoist."): https://www.hse.gov.uk/msd/manual-handling/reduce-risk-injury.htm
 
-AOE services wording and "At AOE you'll only ever speak to an engineer": approved AOE site copy (Nathan, 3 Dec 2026). Internal source.
 Caveats: LFS figures are self-reported estimates with confidence intervals. Manufacturing figures are three-year averages. Cost figure is a three-year rolling average from HSE's cost model.

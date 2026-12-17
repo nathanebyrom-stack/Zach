@@ -12,6 +12,12 @@ red_check: 2026-12-05 PASS WITH FIXES, fixes applied (Zach)
 edie: 2026-12-05 PASS WITH FIXES, fixes applied
 # slop-gate: 5/5 CLEAN (SlopMonster deslop.py on body copy, re-run 5 Dec 2026 after Red fixes; rival-model pass not run)
 # review chain: Red -> humanize -> slop-gate -> Edie -> Nathan
+# internal source notes (not published):
+# AOE services wording and "At AOE you'll only ever speak to an engineer": approved AOE site copy (Nathan, 3 Dec 2026), not an external source.
+# AOE workshop adaptations ("we take that on so the customer doesn't have to"): Nathan Byrom, answers to Jenny, 17 Oct 2026, §4. Internal source.
+# Undated ATIS pages (Industrial manipulators overview, Gripping systems): live current manufacturer pages, accessed 5 Dec 2026. Other ATIS pages modified 29 Oct to 10 Nov 2026.
+# [RESOLVED, Edie 5 Dec] Softened to Red's wording "is usually the first choice to make" (advice, not a claim about buyers). Dave may restore "the first choice most buyers have to make" if true to his experience; no answer needed for release.
+# [CONFIRM] Nathan (5-year rule, note only): undated ATIS overview and gripping systems pages cited as live current manufacturer pages.
 ---
 
 # What is a pneumatic manipulator?
@@ -96,10 +102,3 @@ All opened 5 Dec 2026.
 8. HSE, Manual handling at work (avoid, assess, reduce): https://www.hse.gov.uk/msd/manual-handling/index.htm
 9. HSE, Avoid hazardous manual handling ("automating or mechanising the process"): https://www.hse.gov.uk/msd/manual-handling/avoid-hazardous-manual-handling.htm
 10. HSE, Reduce the risk of injury ("Where possible, provide mechanical help"): https://www.hse.gov.uk/msd/manual-handling/reduce-risk-injury.htm
-
-AOE services wording and "At AOE you'll only ever speak to an engineer": approved AOE site copy (Nathan, 3 Dec 2026), not an external source.
-AOE workshop adaptations ("we take that on so the customer doesn't have to"): Nathan Byrom, answers to Jenny, 17 Oct 2026, §4. Internal source.
-Undated ATIS pages (Industrial manipulators overview, Gripping systems): live current manufacturer pages, accessed 5 Dec 2026. Other ATIS pages modified 29 Oct to 10 Nov 2026.
-
-[RESOLVED, Edie 5 Dec] Softened to Red's wording "is usually the first choice to make" (advice, not a claim about buyers). Dave may restore "the first choice most buyers have to make" if true to his experience; no answer needed for release.
-[CONFIRM] Nathan (5-year rule, note only): undated ATIS overview and gripping systems pages cited as live current manufacturer pages.
