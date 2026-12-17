@@ -82,7 +82,7 @@ It suits lifts that are heavy, repeated and awkward, but still need a person's j
 
 It isn't the answer to every lift. Sometimes a trolley, a hoist or a change to the job is enough. Sometimes full automation makes more sense. A proper look at the task decides it – and if a manipulator isn't right, we'll tell you straight.
 
-If you want the basics first, read our guide: [What is a pneumatic manipulator?](/insights/what-is-a-pneumatic-manipulator/)
+If you want the basics first, read our guide: [What is a pneumatic manipulator?](/news/what-is-a-pneumatic-manipulator/)
 
 
 Image: boxes-mirus200 | ATISmirus 200 VT on a floor column, its suction cups holding several taped cardboard boxes

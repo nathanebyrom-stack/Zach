@@ -114,16 +114,16 @@ def theme_switch():
 
 def navigation(current):
     links = []
-    # News tab (Nathan, 14 Dec 2026): always in the menu, before Contact. Insights follows it once an article is approved.
-    pages = PAGES[:-1] + [("news", "News")] + ([("insights", "Insights")] if HAS_INSIGHTS else []) + [PAGES[-1]]
+    # News tab (Nathan, 14 Dec 2026): always in the menu, before Contact. Articles publish under it (Nathan, 17 Dec 2026).
+    pages = PAGES[:-1] + [("news", "News")] + [PAGES[-1]]
     if SELECTOR == "release":  # own menu tab once released (Nathan, 8 Dec 2026)
         i = [slug for slug, _ in pages].index("manipulators") + 1
         pages = pages[:i] + [("manipulators/selector", "Manipulator selector (beta)")] + pages[i:]
     for slug, label in pages:
         href = f"/{slug}/" if slug else "/"
         active = ' aria-current="page"' if current == slug else ""
-        if slug == "insights" and current.startswith("insights") and current != "insights":
-            active = ' aria-current="true"'  # article pages sit under Insights
+        if slug == "news" and current.startswith("news/"):
+            active = ' aria-current="true"'  # article pages sit under News
         style = ' class="contact-link"' if slug == "contact" else ""
         links.append(f'<li><a href="{href}"{style}{active}>{label}</a></li>')
     return '<ul class="nav-list">' + "".join(links) + '</ul>'
@@ -133,7 +133,23 @@ def inline(text):
     text = html.escape(text, quote=False)
     text = text.replace("davidogden@aoeengineering.com", MAIL)
     text = text.replace(PHONE, TEL)  # virtual landline, 8 Dec 2026 (Dave 30 Nov; Nathan 8 Dec)
-    return re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
+    text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
+    if LINKIFY:
+        text = linkify(text)
+    return text
+
+
+LINKIFY = False  # switched on only while rendering article bodies (pages keep their own link markup)
+MD_LINK = re.compile(r"\[([^\]]+)\]\((/[^)\s]*|https://[^)\s]+)\)")
+BARE_URL = re.compile(r"(?<![\"=>])(https://[^\s<]+[^\s<.,;:)])")
+
+
+def linkify(text):
+    """Article bodies: [text](/path/ or https://...) and bare https:// URLs become links (text is already escaped)."""
+    def md(m):
+        return f'<a href="{m.group(2)}">{m.group(1)}</a>'
+    text = MD_LINK.sub(md, text)
+    return BARE_URL.sub(lambda m: f'<a href="{m.group(1)}">{m.group(1)}</a>', text)
 
 
 def image_size(name):
@@ -154,11 +170,11 @@ def slugify(text):
 
 def blocks(lines):
     """Turn a section's markdown lines into HTML: paragraphs, lists, tables, buttons."""
-    out, para, items, rows = [], [], [], []
+    out, para, items, rows, olist = [], [], [], [], []
     global figures
 
     def flush():
-        nonlocal para, items, rows
+        nonlocal para, items, rows, olist
         if para:
             out.append(f"<p>{inline(' '.join(para))}</p>")
         if items:
@@ -169,12 +185,16 @@ def blocks(lines):
             for r in body:
                 t += "<tr>" + f'<th scope="row">{inline(r[0])}</th>' + "".join(f"<td>{inline(c)}</td>" for c in r[1:]) + "</tr>"
             out.append(t + "</tbody></table></div>")
-        para, items, rows = [], [], []
+        if olist:
+            out.append('<ol class="source-list">' + "".join(f"<li>{inline(i)}</li>" for i in olist) + "</ol>")
+        para, items, rows, olist = [], [], [], []
 
     for line in lines:
         s = line.strip()
         if not s or s.startswith("<!--"):
             flush(); continue
+        if LINKIFY and s == "---":
+            flush(); continue  # markdown rule in article bodies: the next heading already separates
         if s.startswith("Image:"):
             flush()
             name, alt = [x.strip() for x in s[6:].split("|", 1)]
@@ -193,8 +213,11 @@ def blocks(lines):
             href = "/contact/#consultation" if "consultation" in label.lower() else "/contact/"
             out.append(f'<a class="home-button" href="{href}">{inline(label)}</a>')
         elif s.startswith("- "):
-            if para or rows: flush()
+            if para or rows or olist: flush()
             items.append(s[2:])
+        elif LINKIFY and re.match(r"\d+\. ", s):  # numbered lists (article sources); pages unchanged
+            if para or rows or items: flush()
+            olist.append(s.split(". ", 1)[1])
         elif s.startswith("|"):
             if para or items: flush()
             rows.append([c.strip() for c in s.strip("|").split("|")])
@@ -582,10 +605,13 @@ from email.utils import format_datetime
 from datetime import datetime, timezone
 
 INSIGHTS_DIR = Path(os.environ.get("AOE_INSIGHTS_DIR", ROOT / "content/insights"))
-INSIGHTS_LABEL = "Insights"
-INSIGHTS_TITLE = "Insights | AOE Engineering"
-INSIGHTS_DESC = "Articles from AOE Engineering on manipulators, lifting and handling."
-INSIGHTS_INTRO = "<p>Articles from AOE Engineering on manipulators, lifting and handling.</p>"
+# Articles publish under /news/ (Nathan, 17 Dec 2026: "if it's a news piece, it needs to go into news").
+# Old /insights/ URLs 301 to /news/ via site/_redirects.
+NEWS_PATH = "news"
+INSIGHTS_LABEL = "News"
+INSIGHTS_TITLE = "News | AOE Engineering"
+INSIGHTS_DESC = "News and articles from AOE Engineering on manipulators, lifting and handling."
+INSIGHTS_INTRO = "<p>News and articles from AOE Engineering on manipulators, lifting and handling.</p>"
 REQUIRED = ("title", "slug", "description", "date", "status")
 
 
@@ -636,7 +662,16 @@ def nice_date(d):
 
 
 def article_html(body):
-    """Body markdown: `## ` headings, paragraphs, `- ` lists, tables (same renderer as the pages)."""
+    """Body markdown: `## ` headings, paragraphs, `- ` lists, tables (same renderer as the pages), plus links."""
+    global LINKIFY
+    LINKIFY = True
+    try:
+        return _article_html(body)
+    finally:
+        LINKIFY = False
+
+
+def _article_html(body):
     out, chunk = [], []
     def section(lines):
         # blocks() collects `Image:` lines into the global `figures`; emit them after their section's text.
@@ -677,18 +712,24 @@ def insights_json_ld(url, name, description, crumbs, article=None):
     return '\n  <script type="application/ld+json">\n' + body + "\n  </script>"
 
 
-FEED_LINK = f'\n  <link rel="alternate" type="application/rss+xml" title="AOE Engineering Insights" href="{SITE}/insights/feed.xml">'
+FEED_LINK = f'\n  <link rel="alternate" type="application/rss+xml" title="AOE Engineering News" href="{SITE}/{NEWS_PATH}/feed.xml">'
 
 
 def build_insights(articles):
     import shutil
-    out_dir = ROOT / "site/insights"
+    old_dir = ROOT / "site/insights"
+    if old_dir.exists():
+        shutil.rmtree(old_dir)  # pre-17 Dec output location; /insights/* now 301s to /news/
+    out_dir = ROOT / "site" / NEWS_PATH
     if out_dir.exists():
         shutil.rmtree(out_dir)  # generated output only; rebuilt from content/insights every time
     if not articles:
+        # No posts yet: News says so and stays out of search and the sitemap (truth rule: no invented news).
+        build_simple("news", "News | AOE Engineering", "News", "<p>No news posted yet.</p>",
+                     "News from AOE Engineering.", "news/index.html")
         return []
-    header, footer = shell("insights")
-    index_url = f"{SITE}/insights/"
+    header, footer = shell(NEWS_PATH)
+    index_url = f"{SITE}/{NEWS_PATH}/"
     # Article pages
     for a in articles:
         url = f"{index_url}{a['slug']}/"
@@ -699,27 +740,27 @@ def build_insights(articles):
             byline += f" · {html.escape(a['author'])}"
         byline += "</p>"
         body = f'''<main class="page-main" id="main" tabindex="-1">
-{page_hero("insights", a["title"], byline + f"<p>{html.escape(a['description'])}</p>")}
+{page_hero(NEWS_PATH, a["title"], byline + f"<p>{html.escape(a['description'])}</p>")}
   <section class="home-section prose-section"><div class="container prose"><article>{article_html(a["body"])}</article>
-  <p class="article-back"><a href="/insights/">Back to {INSIGHTS_LABEL}</a></p></div></section>
+  <p class="article-back"><a href="/{NEWS_PATH}/">Back to {INSIGHTS_LABEL}</a></p></div></section>
 </main>'''
-        doc = head(title, a["description"], f"insights/{a['slug']}", insights_json_ld(url, a["title"], a["description"], crumbs, a) + FEED_LINK)
+        doc = head(title, a["description"], f"{NEWS_PATH}/{a['slug']}", insights_json_ld(url, a["title"], a["description"], crumbs, a) + FEED_LINK)
         doc = doc.replace('<meta property="og:type" content="website">', '<meta property="og:type" content="article">')
         target = out_dir / a["slug"] / "index.html"
         target.parent.mkdir(parents=True, exist_ok=True)
-        a_header, a_footer = shell(f"insights/{a['slug']}")
+        a_header, a_footer = shell(f"{NEWS_PATH}/{a['slug']}")
         target.write_text(doc + a_header + "\n\n" + body + "\n" + a_footer + "\n\n</body>\n</html>\n")
     # Index page
     items = "".join(
-        f'<li class="insight-item"><h2><a href="/insights/{a["slug"]}/">{html.escape(a["title"])}</a></h2>'
+        f'<li class="insight-item"><h2><a href="/{NEWS_PATH}/{a["slug"]}/">{html.escape(a["title"])}</a></h2>'
         f'<p class="article-meta"><time datetime="{a["date"].isoformat()}">{nice_date(a["date"])}</time></p>'
         f'<p>{html.escape(a["description"])}</p></li>' for a in articles)
     body = f'''<main class="page-main" id="main" tabindex="-1">
-{page_hero("insights", INSIGHTS_LABEL, INSIGHTS_INTRO)}
+{page_hero(NEWS_PATH, INSIGHTS_LABEL, INSIGHTS_INTRO)}
   <section class="home-section prose-section"><div class="container prose"><ul class="insight-list">{items}</ul></div></section>
 </main>'''
     crumbs = [("Home", f"{SITE}/"), (INSIGHTS_LABEL, index_url)]
-    doc = head(INSIGHTS_TITLE, INSIGHTS_DESC, "insights", insights_json_ld(index_url, INSIGHTS_LABEL, INSIGHTS_DESC, crumbs) + FEED_LINK)
+    doc = head(INSIGHTS_TITLE, INSIGHTS_DESC, NEWS_PATH, insights_json_ld(index_url, INSIGHTS_LABEL, INSIGHTS_DESC, crumbs) + FEED_LINK)
     (out_dir / "index.html").write_text(doc + header + "\n\n" + body + "\n" + footer + "\n\n</body>\n</html>\n")
     # RSS 2.0
     def rfc822(d):
@@ -730,11 +771,11 @@ def build_insights(articles):
         f"      <guid isPermaLink=\"true\">{index_url}{a['slug']}/</guid>\n      <pubDate>{rfc822(a['date'])}</pubDate>\n"
         f"      <description>{esc(a['description'])}</description>\n    </item>\n" for a in articles)
     feed = ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n  <channel>\n'
-            f"    <title>AOE Engineering Insights</title>\n    <link>{index_url}</link>\n    <description>{esc(INSIGHTS_DESC)}</description>\n"
+            f"    <title>AOE Engineering News</title>\n    <link>{index_url}</link>\n    <description>{esc(INSIGHTS_DESC)}</description>\n"
             f"    <language>en-gb</language>\n    <lastBuildDate>{rfc822(articles[0]['date'])}</lastBuildDate>\n"
             f'    <atom:link href="{index_url}feed.xml" rel="self" type="application/rss+xml"/>\n{entries}  </channel>\n</rss>\n')
     (out_dir / "feed.xml").write_text(feed)
-    return [("insights", articles[0]["date"])] + [(f"insights/{a['slug']}", a.get("updated") or a["date"]) for a in articles]
+    return [(NEWS_PATH, articles[0]["date"])] + [(f"{NEWS_PATH}/{a['slug']}", a.get("updated") or a["date"]) for a in articles]
 
 
 # ---------- WS9c: manipulator selector (shell) ----------
@@ -893,10 +934,8 @@ if __name__ == "__main__":
     build_simple("contact/thanks", "Thanks | AOE Engineering", "Thanks. We've got your message.",
                  f'<p>We\'ll get back to you soon. If it\'s urgent, email {MAIL}.</p><a class="home-button" href="/">Back to home</a>',
                  "Enquiry sent.", "contact/thanks/index.html")
-    # News page (Nathan, 14 Dec 2026). No posts yet, so it says so and stays out of search and the sitemap
-    # (truth rule: no invented news). Drop noindex and add it to the sitemap with the first real post.
-    build_simple("news", "News | AOE Engineering", "News", "<p>No news posted yet.</p>",
-                 "News from AOE Engineering.", "news/index.html")
+    # News page (Nathan, 14 Dec 2026): built by build_insights below, from the approved articles,
+    # or as the "No news posted yet" noindex page while there are none.
     refresh_home()
     insight_urls = build_insights(ARTICLES)
     build_selector()  # preview: never in the sitemap or nav; release: sitemap + one link from /manipulators/
@@ -907,6 +946,6 @@ if __name__ == "__main__":
     (ROOT / "site/sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
     (ROOT / "site/robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
     print("built:", ", ".join(BUILD + ["privacy", "404", "contact/thanks", "news", "sitemap.xml", "robots.txt"]),
-          f"· insights: {len(ARTICLES)} approved article(s)")
+          f"· news: {len(ARTICLES)} approved article(s)")
     import subprocess
     subprocess.run([sys.executable, str(ROOT / "scripts/csp.py")], check=True)
