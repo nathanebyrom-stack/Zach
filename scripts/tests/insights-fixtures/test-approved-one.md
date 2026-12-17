@@ -20,3 +20,5 @@ Fixture paragraph with **bold** text.
 | Row | 1 |
 
 Image: drums-mirus300 | Fixture image
+
+This paragraph has [a link](/contact/) and a source: https://www.hse.gov.uk/msd/.

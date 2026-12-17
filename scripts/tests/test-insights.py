@@ -67,6 +67,8 @@ def main():
     check('src="/assets/atis/drums-mirus300.webp"' in art and "<figure" in art, "article renders its Image: figure")
     check('aria-current="true"' in art and 'href="/news/" aria-current="true"' in art, "article page marks News as current section")
     check('<meta property="og:type" content="article">' in art, "article og:type")
+    check('<a href="/contact/">a link</a>' in art and "](/contact/)" not in art, "markdown link renders as a link")
+    check('<a href="https://www.hse.gov.uk/msd/">https://www.hse.gov.uk/msd/</a>' in art, "bare source URL renders as a link")
     check('<link rel="canonical" href="https://www.aoeengineering.com/news/test-article-one/">' in art, "article canonical")
     ld = [json.loads(b) for b in re.findall(r'<script type="application/ld\+json">\s*(.*?)\s*</script>', art, re.S)]
     graph = ld[0]["@graph"] if ld else []

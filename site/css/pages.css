@@ -138,4 +138,5 @@
 .insight-item h2 { margin: var(--space-0) var(--space-0) var(--space-2); font: 700 1.4rem / 1.25 var(--font-heading); }
 .insight-item h2 a { color: #fff; text-decoration: none; }
 .insight-item h2 a:hover, .insight-item h2 a:focus-visible { text-decoration: underline; text-underline-offset: 0.2em; }
+.source-list { margin: var(--space-0); padding-left: 1.5em; display: grid; gap: var(--space-2); font-size: 0.95rem; overflow-wrap: anywhere; }
 .article-back { margin-top: var(--space-7); }

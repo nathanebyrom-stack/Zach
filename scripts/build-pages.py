@@ -133,7 +133,23 @@ def inline(text):
     text = html.escape(text, quote=False)
     text = text.replace("davidogden@aoeengineering.com", MAIL)
     text = text.replace(PHONE, TEL)  # virtual landline, 8 Dec 2026 (Dave 30 Nov; Nathan 8 Dec)
-    return re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
+    text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
+    if LINKIFY:
+        text = linkify(text)
+    return text
+
+
+LINKIFY = False  # switched on only while rendering article bodies (pages keep their own link markup)
+MD_LINK = re.compile(r"\[([^\]]+)\]\((/[^)\s]*|https://[^)\s]+)\)")
+BARE_URL = re.compile(r"(?<![\"=>])(https://[^\s<]+[^\s<.,;:)])")
+
+
+def linkify(text):
+    """Article bodies: [text](/path/ or https://...) and bare https:// URLs become links (text is already escaped)."""
+    def md(m):
+        return f'<a href="{m.group(2)}">{m.group(1)}</a>'
+    text = MD_LINK.sub(md, text)
+    return BARE_URL.sub(lambda m: f'<a href="{m.group(1)}">{m.group(1)}</a>', text)
 
 
 def image_size(name):
@@ -154,11 +170,11 @@ def slugify(text):
 
 def blocks(lines):
     """Turn a section's markdown lines into HTML: paragraphs, lists, tables, buttons."""
-    out, para, items, rows = [], [], [], []
+    out, para, items, rows, olist = [], [], [], [], []
     global figures
 
     def flush():
-        nonlocal para, items, rows
+        nonlocal para, items, rows, olist
         if para:
             out.append(f"<p>{inline(' '.join(para))}</p>")
         if items:
@@ -169,12 +185,16 @@ def blocks(lines):
             for r in body:
                 t += "<tr>" + f'<th scope="row">{inline(r[0])}</th>' + "".join(f"<td>{inline(c)}</td>" for c in r[1:]) + "</tr>"
             out.append(t + "</tbody></table></div>")
-        para, items, rows = [], [], []
+        if olist:
+            out.append('<ol class="source-list">' + "".join(f"<li>{inline(i)}</li>" for i in olist) + "</ol>")
+        para, items, rows, olist = [], [], [], []
 
     for line in lines:
         s = line.strip()
         if not s or s.startswith("<!--"):
             flush(); continue
+        if LINKIFY and s == "---":
+            flush(); continue  # markdown rule in article bodies: the next heading already separates
         if s.startswith("Image:"):
             flush()
             name, alt = [x.strip() for x in s[6:].split("|", 1)]
@@ -193,8 +213,11 @@ def blocks(lines):
             href = "/contact/#consultation" if "consultation" in label.lower() else "/contact/"
             out.append(f'<a class="home-button" href="{href}">{inline(label)}</a>')
         elif s.startswith("- "):
-            if para or rows: flush()
+            if para or rows or olist: flush()
             items.append(s[2:])
+        elif LINKIFY and re.match(r"\d+\. ", s):  # numbered lists (article sources); pages unchanged
+            if para or rows or items: flush()
+            olist.append(s.split(". ", 1)[1])
         elif s.startswith("|"):
             if para or items: flush()
             rows.append([c.strip() for c in s.strip("|").split("|")])
@@ -639,7 +662,16 @@ def nice_date(d):
 
 
 def article_html(body):
-    """Body markdown: `## ` headings, paragraphs, `- ` lists, tables (same renderer as the pages)."""
+    """Body markdown: `## ` headings, paragraphs, `- ` lists, tables (same renderer as the pages), plus links."""
+    global LINKIFY
+    LINKIFY = True
+    try:
+        return _article_html(body)
+    finally:
+        LINKIFY = False
+
+
+def _article_html(body):
     out, chunk = [], []
     def section(lines):
         # blocks() collects `Image:` lines into the global `figures`; emit them after their section's text.
