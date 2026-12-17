@@ -114,7 +114,8 @@ def theme_switch():
 
 def navigation(current):
     links = []
-    pages = PAGES[:-1] + [("insights", "Insights"), PAGES[-1]] if HAS_INSIGHTS else PAGES
+    # News tab (Nathan, 14 Dec 2026): always in the menu, before Contact. Insights follows it once an article is approved.
+    pages = PAGES[:-1] + [("news", "News")] + ([("insights", "Insights")] if HAS_INSIGHTS else []) + [PAGES[-1]]
     if SELECTOR == "release":  # own menu tab once released (Nathan, 8 Dec 2026)
         i = [slug for slug, _ in pages].index("manipulators") + 1
         pages = pages[:i] + [("manipulators/selector", "Manipulator selector (beta)")] + pages[i:]
@@ -887,6 +888,10 @@ if __name__ == "__main__":
     build_simple("contact/thanks", "Thanks | AOE Engineering", "Thanks. We've got your message.",
                  f'<p>We\'ll get back to you soon. If it\'s urgent, email {MAIL}.</p><a class="home-button" href="/">Back to home</a>',
                  "Enquiry sent.", "contact/thanks/index.html")
+    # News page (Nathan, 14 Dec 2026). No posts yet, so it says so and stays out of search and the sitemap
+    # (truth rule: no invented news). Drop noindex and add it to the sitemap with the first real post.
+    build_simple("news", "News | AOE Engineering", "News", "<p>No news posted yet.</p>",
+                 "News from AOE Engineering.", "news/index.html")
     refresh_home()
     insight_urls = build_insights(ARTICLES)
     build_selector()  # preview: never in the sitemap or nav; release: sitemap + one link from /manipulators/
@@ -896,7 +901,7 @@ if __name__ == "__main__":
     urls += "".join(f"  <url><loc>{SITE}/{p}/</loc><lastmod>{d.isoformat()}</lastmod></url>\n" for p, d in insight_urls)
     (ROOT / "site/sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
     (ROOT / "site/robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
-    print("built:", ", ".join(BUILD + ["privacy", "404", "contact/thanks", "sitemap.xml", "robots.txt"]),
+    print("built:", ", ".join(BUILD + ["privacy", "404", "contact/thanks", "news", "sitemap.xml", "robots.txt"]),
           f"· insights: {len(ARTICLES)} approved article(s)")
     import subprocess
     subprocess.run([sys.executable, str(ROOT / "scripts/csp.py")], check=True)
